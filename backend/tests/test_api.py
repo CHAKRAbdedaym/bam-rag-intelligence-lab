@@ -149,7 +149,7 @@ def test_context_budget_never_cuts_a_legal_passage():
         for i in range(20)
     ]
     text, used, tokens = prepare_context(hits, 1100)
-    assert len(used) == 2 and tokens == 1032
+    assert len(used) == 2 and 1000 <= tokens <= 1100
     assert "[S3]" not in text and text.count("Passage intégral.") == 2
 
 

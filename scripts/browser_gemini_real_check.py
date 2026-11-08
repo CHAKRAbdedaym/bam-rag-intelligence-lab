@@ -11,9 +11,11 @@ from playwright.sync_api import sync_playwright
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--free-tier-confirmed',action='store_true',required=True)
 parser.add_argument('--method',choices=['fixed','recursive','semantic','hybrid'],default='fixed')
-method=parser.parse_args().method
+parser.add_argument('--artifact-prefix')
+args=parser.parse_args()
+method=args.method
 label={'fixed':'Découpage fixe','recursive':'Découpage récursif','semantic':'Découpage sémantique','hybrid':'Assistant hybride'}[method]
-artifact_prefix='browser-gemini-hybrid-real' if method=='hybrid' else 'browser-gemini-real'
+artifact_prefix=args.artifact_prefix or ('browser-gemini-hybrid-real' if method=='hybrid' else 'browser-gemini-real')
 question='Quel est l’objectif principal de Bank Al-Maghrib ?'
 errors=[]
 with sync_playwright() as p:
@@ -87,10 +89,11 @@ with sync_playwright() as p:
     assert '#page=21' in page.get_by_role('link',name='Consulter la page PDF').get_attribute('href')
     page.screenshot(path=f'experiments/{artifact_prefix}-citation.png')
     page.keyboard.press('Escape')
+    Path(f'experiments/{artifact_prefix}-in-progress.json').write_text(json.dumps(artifact|{'answer':text,'stream_completed':True},ensure_ascii=False,indent=2))
     page.reload(wait_until='domcontentloaded')
     page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
     page.locator('aside').get_by_role('button',name=label,exact=True).click()
-    page.get_by_role('button',name=question[:80],exact=True).click()
+    page.get_by_role('button',name=question[:80],exact=True).first.click()
     page.get_by_role('region',name='Réponse enregistrée',exact=True).wait_for()
     assert text in page.get_by_role('region',name='Réponse enregistrée',exact=True).inner_text()
     assert not errors,errors

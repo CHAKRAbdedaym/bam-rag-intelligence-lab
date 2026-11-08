@@ -1,0 +1,433 @@
+{
+  "cases": [
+    {
+      "comparison_id": "35048406-fe41-46fb-9d4c-fcfe7dc38047",
+      "mode": "baseline",
+      "top_k": 2,
+      "reference": {
+        "page": 21,
+        "start": 1043,
+        "end": 1116,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "L’objectif principal de la Banque est de maintenir la stabilité des prix.",
+        "source_verified": true,
+        "article_number": "6",
+        "legal_text_reference": "40-17",
+        "legal_text_title": "loi n°40-17 portant statut de Bank Al-Maghrib1",
+        "hierarchy_path": [
+          "STATUT DE BANK AL-MAGHRIB",
+          "Dahir n°1-19-82 du 21 juin 2019 portant promulgation de la loi",
+          "loi n°40-17 portant statut de Bank Al-Maghrib1",
+          "Chapitre II",
+          "Section première. – Missions fondamentales",
+          "Article 6"
+        ]
+      },
+      "methods": {
+        "fixed": {
+          "score": 0.0,
+          "metrics": {
+            "source_character_coverage": 0.0,
+            "precision_at_k": 0.0,
+            "novelty_precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit_rate": 0,
+            "chunk_precision_at_k": 0.0,
+            "first_relevant_rank": null
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": false,
+          "first_relevant_rank": null,
+          "latency_ms": 171.5736289988854
+        },
+        "recursive": {
+          "score": 0.0,
+          "metrics": {
+            "source_character_coverage": 0.0,
+            "precision_at_k": 0.0,
+            "novelty_precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "mrr": 0,
+            "ndcg": 0.0,
+            "hit_rate": 0,
+            "chunk_precision_at_k": 0.0,
+            "first_relevant_rank": null
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": false,
+          "first_relevant_rank": null,
+          "latency_ms": 397.4397530000715
+        },
+        "semantic": {
+          "score": 69.582541375001,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 2
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 2,
+          "latency_ms": 119.58241400134284
+        },
+        "hybrid": {
+          "score": 69.582541375001,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 2
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 2,
+          "latency_ms": 108.0058609986736
+        }
+      },
+      "leaders": [
+        "hybrid",
+        "semantic"
+      ],
+      "conclusion": "Égalité pour cette question : Hybride, Sémantique (note conventionnelle 69.58/100).",
+      "historical_difference": "Question actuelle : K=2. Benchmark historique : K=5, protocole source-coverage-v3 ; résultats distincts, non interchangeables."
+    },
+    {
+      "comparison_id": "71c83242-051f-4265-83dd-84611fb76b07",
+      "mode": "baseline",
+      "top_k": 5,
+      "reference": {
+        "page": 21,
+        "start": 1043,
+        "end": 1116,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "L’objectif principal de la Banque est de maintenir la stabilité des prix.",
+        "source_verified": true,
+        "article_number": "6",
+        "legal_text_reference": "40-17",
+        "legal_text_title": "loi n°40-17 portant statut de Bank Al-Maghrib1",
+        "hierarchy_path": [
+          "STATUT DE BANK AL-MAGHRIB",
+          "Dahir n°1-19-82 du 21 juin 2019 portant promulgation de la loi",
+          "loi n°40-17 portant statut de Bank Al-Maghrib1",
+          "Chapitre II",
+          "Section première. – Missions fondamentales",
+          "Article 6"
+        ]
+      },
+      "methods": {
+        "fixed": {
+          "score": 56.49999999999999,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 3
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 3,
+          "latency_ms": 32.82825499991304
+        },
+        "recursive": {
+          "score": 52.823679532568754,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 0.25,
+            "ndcg": 0.43067655807339306,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 4
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 4,
+          "latency_ms": 31.02989599938155
+        },
+        "semantic": {
+          "score": 63.582541375001014,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 2
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 2,
+          "latency_ms": 27.748939999582944
+        },
+        "hybrid": {
+          "score": 63.582541375001014,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 2
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 2,
+          "latency_ms": 71.57721100156778
+        }
+      },
+      "leaders": [
+        "hybrid",
+        "semantic"
+      ],
+      "conclusion": "Égalité pour cette question : Hybride, Sémantique (note conventionnelle 63.58/100).",
+      "historical_difference": "Question actuelle : K=5. Benchmark historique : K=5, protocole source-coverage-v3 ; résultats distincts, non interchangeables."
+    },
+    {
+      "comparison_id": "d7f03243-94c4-4cdd-83cc-f3200094679a",
+      "mode": "contextualized",
+      "top_k": 2,
+      "reference": {
+        "page": 21,
+        "start": 1043,
+        "end": 1116,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "L’objectif principal de la Banque est de maintenir la stabilité des prix.",
+        "source_verified": true,
+        "article_number": "6",
+        "legal_text_reference": "40-17",
+        "legal_text_title": "loi n°40-17 portant statut de Bank Al-Maghrib1",
+        "hierarchy_path": [
+          "STATUT DE BANK AL-MAGHRIB",
+          "Dahir n°1-19-82 du 21 juin 2019 portant promulgation de la loi",
+          "loi n°40-17 portant statut de Bank Al-Maghrib1",
+          "Chapitre II",
+          "Section première. – Missions fondamentales",
+          "Article 6"
+        ]
+      },
+      "methods": {
+        "fixed": {
+          "score": 89.99999999999999,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 33.15983100037556
+        },
+        "recursive": {
+          "score": 89.99999999999999,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 35.40608799812617
+        },
+        "semantic": {
+          "score": 89.99999999999999,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 37.656882999726804
+        },
+        "hybrid": {
+          "score": 89.99999999999999,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.5,
+            "novelty_precision_at_k": 0.5,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.5,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 50.525638998806244
+        }
+      },
+      "leaders": [
+        "fixed",
+        "hybrid",
+        "recursive",
+        "semantic"
+      ],
+      "conclusion": "Égalité pour cette question : Fixe, Hybride, Récursif, Sémantique (note conventionnelle 90.00/100).",
+      "historical_difference": "Question actuelle : K=2. Benchmark historique : K=5, protocole source-coverage-v3 ; résultats distincts, non interchangeables."
+    },
+    {
+      "comparison_id": "64d9dc27-148e-4e42-ad36-875e34c0459c",
+      "mode": "contextualized",
+      "top_k": 5,
+      "reference": {
+        "page": 21,
+        "start": 1043,
+        "end": 1116,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "L’objectif principal de la Banque est de maintenir la stabilité des prix.",
+        "source_verified": true,
+        "article_number": "6",
+        "legal_text_reference": "40-17",
+        "legal_text_title": "loi n°40-17 portant statut de Bank Al-Maghrib1",
+        "hierarchy_path": [
+          "STATUT DE BANK AL-MAGHRIB",
+          "Dahir n°1-19-82 du 21 juin 2019 portant promulgation de la loi",
+          "loi n°40-17 portant statut de Bank Al-Maghrib1",
+          "Chapitre II",
+          "Section première. – Missions fondamentales",
+          "Article 6"
+        ]
+      },
+      "methods": {
+        "fixed": {
+          "score": 84.0,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 91.17739500288735
+        },
+        "recursive": {
+          "score": 84.0,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 26.966105000610696
+        },
+        "semantic": {
+          "score": 84.0,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 42.72164999929373
+        },
+        "hybrid": {
+          "score": 84.0,
+          "metrics": {
+            "source_character_coverage": 1.0,
+            "precision_at_k": 0.2,
+            "novelty_precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0,
+            "hit_rate": 1,
+            "chunk_precision_at_k": 0.2,
+            "first_relevant_rank": 1
+          },
+          "question_id": "d43d28c7e1151c14995f38ac12b1bfb1",
+          "passage_correct": true,
+          "first_relevant_rank": 1,
+          "latency_ms": 50.93898300037836
+        }
+      },
+      "leaders": [
+        "fixed",
+        "hybrid",
+        "recursive",
+        "semantic"
+      ],
+      "conclusion": "Égalité pour cette question : Fixe, Hybride, Récursif, Sémantique (note conventionnelle 84.00/100).",
+      "historical_difference": "Question actuelle : K=5. Benchmark historique : K=5, protocole source-coverage-v3 ; résultats distincts, non interchangeables."
+    }
+  ],
+  "historical_hashes": {
+    "a4fb4e73-26a3-4c76-ab77-664933344ee7": "e520b6b3f0753274e82ee6108b81be541ce02518228519b14b86f0564935113c",
+    "880a6130-e19b-4840-a46e-e46e0f11f042": "00779fb8344796639ca9d1167e2492b79d244267ff361e32b2fdc4f8b2916984",
+    "c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2": "5ef1b4c3d51b3a52573454170fea3b58bc3f6760eb408cba3f993eae03357b91"
+  },
+  "historical_benchmarks_unchanged": true,
+  "qdrant_collections_unchanged": true,
+  "gemini_called": false,
+  "reference_association": "Variante explicitement associée par agent aux passages déjà relus, pas une validation humaine indépendante"
+}

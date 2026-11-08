@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from . import db
 from . import services as svc
 from .gemini_errors import DEFAULT_MODEL, report_generation_failure
+from .grounding import PROMPT_VERSION, quality_checks, source_map
 from .schemas import HierarchicalResponse, JobSummary, RetrievalResponse
 
 
@@ -322,24 +323,50 @@ def chat(id: str, q: Query, guard=Depends(conversation_guard)):
     )
     result = search(retrieval_query)
     result["retrieval_question"] = retrieval_query.question
-    if not os.getenv("GEMINI_API_KEY"):
-        raise HTTPException(409, "Gemini non configuré ; utilisez la recherche documentaire.")
-
-    _, used, context_tokens = svc.prepare_context(result["hits"])
+    try:
+        _, used, context_tokens = svc.prepare_context(result["hits"])
+    except ValueError:
+        used, context_tokens = [], 0
     result["generation_sources"] = [h["id"] for h in used]
+    result["generation_hits"] = used
+    result["source_map"] = source_map(used)
+    result["prompt_version"] = PROMPT_VERSION
     result["context_tokens_embedding_tokenizer"] = context_tokens
 
     def stream():
         answer = ""
         yield json.dumps({"sources": result}, ensure_ascii=False) + "\n"
+        if not os.getenv("GEMINI_API_KEY"):
+            yield (
+                json.dumps(
+                    {
+                        "error": "Clé Gemini non configurée. Les passages retrouvés restent consultables.",
+                        "error_code": "GEMINI_KEY_MISSING",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+            return
+        if not used:
+            yield (
+                json.dumps(
+                    {
+                        "error": "Les sources récupérées sont insuffisantes pour préparer une réponse. Aucune génération effectuée.",
+                        "error_code": "GEMINI_SOURCES_MISSING",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n"
+            )
+            return
         try:
             for part in svc.generate(retrieval_query.question, used):
                 if part.text:
                     answer += part.text
                     yield json.dumps({"text": part.text}, ensure_ascii=False) + "\n"
-            import re
-
-            invalid = [n for n in re.findall(r"\[S(\d+)\]", answer) if not 1 <= int(n) <= len(used)]
+            quality = quality_checks(answer, used)
+            invalid = quality["invalid_citations"]
             conv["messages"] += [
                 {"role": "user", "text": q.question, "mode": q.mode, "method": q.method},
                 {
@@ -349,7 +376,8 @@ def chat(id: str, q: Query, guard=Depends(conversation_guard)):
                     "text": answer,
                     "sources": result,
                     "invalid_citations": invalid,
-                    "support_checks": svc.citation_support_checks(answer, result["hits"]),
+                    "support_checks": quality["claims"],
+                    "answer_quality": quality,
                 },
             ]
             conv["mode"] = q.mode
@@ -360,7 +388,8 @@ def chat(id: str, q: Query, guard=Depends(conversation_guard)):
                     {
                         "done": True,
                         "invalid_citations": invalid,
-                        "support_checks": svc.citation_support_checks(answer, result["hits"]),
+                        "support_checks": quality["claims"],
+                        "answer_quality": quality,
                     }
                 )
                 + "\n"
@@ -418,6 +447,8 @@ def review_answer(review: AnswerReview):
 
 class ComparisonQuery(Query):
     generate: bool = False
+    reference_question_id: str | None = None
+    reference_confirmed: bool = False
 
 
 @app.post("/api/v1/comparisons")
@@ -441,19 +472,40 @@ def compare(q: ComparisonQuery):
     }
     if len(configs) != 1:
         raise HTTPException(409, "Index incompatibles : corpus, pages ou modèles différents")
+    from .scientific_scores import question_scores
+
+    science = question_scores(
+        q.question, results, q.top_k, q.filters, q.reference_question_id, q.reference_confirmed
+    )
     if q.generate:
-        if not os.getenv("GEMINI_API_KEY"):
-            raise HTTPException(409, "Gemini non configuré")
+        shared_failure = None
         for r in results.values():
+            if shared_failure:
+                r["generation_error"] = shared_failure["error"]
+                r["generation_failure"] = dict(shared_failure, skipped_after_shared_failure=True)
+                continue
+            if not os.getenv("GEMINI_API_KEY"):
+                r["generation_error"] = (
+                    "Clé Gemini non configurée ; résultats documentaires conservés."
+                )
+                r["generation_failure"] = {"error_code": "GEMINI_KEY_MISSING"}
+                continue
             try:
                 r["answer"] = svc.answer(q.question, r["hits"])
             except Exception as exc:  # noqa: BLE001 — diagnostic sans contenu sensible.
                 failure = report_generation_failure(exc)
                 r["generation_error"] = failure["error"]
                 r["generation_failure"] = failure
-    from .scientific_scores import question_scores
-
-    science = question_scores(q.question, results, q.top_k, q.filters)
+                if failure["error_code"] in {
+                    "GEMINI_QUOTA_EXHAUSTED",
+                    "GEMINI_AUTHENTICATION",
+                    "GEMINI_PERMISSION_DENIED",
+                    "GEMINI_MODEL_UNAVAILABLE",
+                    "GEMINI_NETWORK_ERROR",
+                    "GEMINI_PROXY_ERROR",
+                    "GEMINI_TIMEOUT",
+                }:
+                    shared_failure = failure
     data = {
         "scientific_scores": science,
         "question": q.question,
@@ -463,7 +515,7 @@ def compare(q: ComparisonQuery):
             "temperature": 0,
             "max_output_tokens": 1500,
             "context_budget_embedding_tokens": 4000,
-            "prompt_version": "bam-fr-v1",
+            "prompt_version": PROMPT_VERSION,
             "thinking_level": (
                 "low"
                 if os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
@@ -474,7 +526,7 @@ def compare(q: ComparisonQuery):
         },
         "analysis": svc.analyze_comparison(results),
         "results": results,
-        "conclusion": "Résultat non concluant : une vérité terrain est nécessaire.",
+        "conclusion": science["conclusion"],
     }
     id = str(uuid.uuid4())
     db.save(id, "comparison", data)
@@ -582,6 +634,26 @@ def export(id: str, format: Literal["json", "csv", "html", "pdf"] = "json"):
                 "pages": [h["pdf_page_start"] for h in result["hits"]],
                 "answer": result.get("answer", {}).get("text"),
                 "generation_ms": result.get("answer", {}).get("generation_ms"),
+                "top_k": data.get("configuration", {}).get("top_k"),
+                "passage_correct": data.get("scientific_scores", {})
+                .get("question", {})
+                .get(method, {})
+                .get("passage_correct"),
+                "first_relevant_rank": data.get("scientific_scores", {})
+                .get("question", {})
+                .get(method, {})
+                .get("first_relevant_rank"),
+                "scientific_score": data.get("scientific_scores", {})
+                .get("question", {})
+                .get(method, {})
+                .get("score"),
+                "metrics": data.get("scientific_scores", {})
+                .get("question", {})
+                .get(method, {})
+                .get("metrics"),
+                "question_conclusion": data.get("scientific_scores", {}).get("conclusion"),
+                "annotation_status": data.get("scientific_scores", {}).get("annotation_status"),
+                "answer_quality": result.get("answer", {}).get("answer_quality"),
             }
             for method, result in data["results"].items()
         ]

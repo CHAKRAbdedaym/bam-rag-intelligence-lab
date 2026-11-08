@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "question libre : aucune note individuelle ni gagnant ; historique K=5 disponible malgré K=2",
+    "question du dataset : texte attendu, loi/article/page et statut des références visibles",
+    "baseline K=2 : scores/rangs API = interface, égalités explicites",
+    "baseline K=5 : scores/rangs API = interface, égalités explicites",
+    "contextualized K=2 : scores/rangs API = interface, égalités explicites",
+    "contextualized K=5 : scores/rangs API = interface, égalités explicites",
+    "exports JSON/CSV/HTML/PDF actuels cohérents avec API et interface",
+    "quatre réponses simulées étiquetées, contrôles séparés du retrieval et citation vers la source réellement transmise",
+    "quota indisponible simulé : quatre retrievals conservés sans fausse réponse",
+    "responsive 1440",
+    "responsive 768",
+    "responsive 390"
+  ],
+  "page_errors": [],
+  "provider_called": false,
+  "generation_ui": "mocked, SDK simulated and labelled",
+  "retrieval_and_scores": "real",
+  "data_exports_verified": true
+}

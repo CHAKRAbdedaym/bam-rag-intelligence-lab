@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "method": "fixed",
+      "mode": "baseline",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "fixed",
+      "mode": "contextualized",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "recursive",
+      "mode": "baseline",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "recursive",
+      "mode": "contextualized",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "semantic",
+      "mode": "baseline",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "semantic",
+      "mode": "contextualized",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "hybrid",
+      "mode": "baseline",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    },
+    {
+      "method": "hybrid",
+      "mode": "contextualized",
+      "retrieved": 5,
+      "transmitted": 5,
+      "source_ids_match_sdk": true,
+      "persisted_mapping": true
+    }
+  ],
+  "retrieval": "real",
+  "postgres": "real",
+  "redis": "real",
+  "sdk_generation": "mocked, explicitly synthetic",
+  "provider_called": false,
+  "synthetic_records_cleaned": true
+}

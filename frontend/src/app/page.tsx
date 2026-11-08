@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { api } from '../lib/api';
+import { AnswerQualityDetails, type AnswerQuality } from '../features/comparison/answer-quality';
 import {
   ScientificScoreboard,
   type ComparisonScores,
@@ -70,7 +71,14 @@ type Result = {
   latency_ms: number;
   parents?: { title: string; source_text: string; truncated: boolean }[];
   neighbors?: Hit[];
-  answer?: { text: string; generation_ms: number; context_tokens_embedding_tokenizer?: number };
+  generation_hits?: Hit[];
+  answer?: {
+    text: string;
+    generation_ms: number;
+    context_tokens_embedding_tokenizer?: number;
+    generation_hits?: Hit[];
+    answer_quality?: AnswerQuality;
+  };
   generation_error?: string;
 };
 type EvaluationQuestion = {
@@ -85,7 +93,13 @@ type Conv = {
   title: string;
   method: string;
   mode?: string;
-  messages: { role: string; text: string; sources?: Result; invalid_citations?: string[] }[];
+  messages: {
+    role: string;
+    text: string;
+    sources?: Result;
+    invalid_citations?: (number | string)[];
+    answer_quality?: AnswerQuality;
+  }[];
 };
 const methods = ['fixed', 'recursive', 'semantic'];
 const assistantMethods = [...methods, 'hybrid'];
@@ -141,6 +155,14 @@ function Home() {
     [result, setResult] = useState<Result>(),
     [comparison, setComparison] = useState<Record<string, Result>>(),
     [comparisonScores, setComparisonScores] = useState<ComparisonScores>(),
+    [referenceQuestion, setReferenceQuestion] = useState(''),
+    [referenceConfirmed, setReferenceConfirmed] = useState(false),
+    [comparisonSnapshot, setComparisonSnapshot] = useState<{
+      question: string;
+      mode: string;
+      top_k: number;
+      embedding_model: string;
+    }>(),
     [selected, setSelected] = useState<Hit>(),
     [page, setPage] = useState(1),
     [pageText, setPageText] = useState(''),
@@ -212,6 +234,12 @@ function Home() {
   useEffect(() => {
     if (statusQuery.error) setError('Backend indisponible : ' + statusQuery.error.message);
   }, [statusQuery.error]);
+  useEffect(() => {
+    if (tab === 5)
+      api<EvaluationQuestion[]>('questions')
+        .then(setEvaluationQuestions)
+        .catch(() => setError('Impossible de charger les questions de référence.'));
+  }, [tab]);
   useEffect(() => {
     api<Conv[]>('conversations')
       .then(setConvs)
@@ -323,18 +351,27 @@ function Home() {
     setAnswer('');
   }
   function cited(text: string, sources: Hit[]) {
-    return text.split(/(\[S\d+\])/).map((part, i) => {
-      const m = part.match(/^\[S(\d+)\]$/);
-      const h = m ? sources[Number(m[1]) - 1] : undefined;
-      return h ? (
-        <Button className="citation" key={i} onClick={() => setSelected(h)}>
-          {part}
-        </Button>
-      ) : (
-        <span key={i}>{part}</span>
+    return text.split(/(\[(?:S|SOURCE_)\d+(?:\s*[,;]\s*(?:S|SOURCE_)?\d+)*\])/gi).map((part, i) => {
+      if (!/^\[(?:S|SOURCE_)\d+/i.test(part)) return <span key={i}>{part}</span>;
+      return (
+        <span key={i}>
+          {(part.match(/\d+/g) || []).map((n, j) => {
+            const h = sources[Number(n) - 1];
+            return h ? (
+              <Button className="citation" key={j} onClick={() => setSelected(h)}>
+                [S{n}]
+              </Button>
+            ) : (
+              <span key={j} title="Source non transmise au modèle">
+                [S{n} — hors contexte]
+              </span>
+            );
+          })}
+        </span>
       );
     });
   }
+
   function hits(r: Result) {
     return (
       <>
@@ -643,11 +680,61 @@ function Home() {
                     <Button onClick={() => setFilters({})}>Réinitialiser les filtres</Button>
                   </div>
                 </details>
+                {tab === 5 && (
+                  <>
+                    <label>
+                      Question du jeu d’évaluation
+                      <select
+                        value={referenceQuestion}
+                        onChange={(e) => {
+                          setReferenceQuestion(e.target.value);
+                          setReferenceConfirmed(false);
+                          const q = evaluationQuestions.find((q) => q.id === e.target.value);
+                          if (q) setQuestion(q.question);
+                        }}
+                      >
+                        <option value="">Question libre — sans référence sélectionnée</option>
+                        {evaluationQuestions
+                          .filter((q) => q.validated && q.references.length)
+                          .map((q) => (
+                            <option value={q.id} key={q.id}>
+                              {q.question}
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                    {referenceQuestion &&
+                      question !==
+                        evaluationQuestions.find((q) => q.id === referenceQuestion)?.question && (
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={referenceConfirmed}
+                            onChange={(e) => setReferenceConfirmed(e.target.checked)}
+                          />{' '}
+                          Je confirme que la référence sélectionnée convient à cette nouvelle
+                          formulation.
+                        </label>
+                      )}
+                    <Button
+                      disabled={busy}
+                      onClick={() => {
+                        setTab(7);
+                        setResult(undefined);
+                      }}
+                    >
+                      Vérifier ou corriger les références dans le laboratoire d’évaluation
+                    </Button>
+                  </>
+                )}
                 <label htmlFor="question">Votre question en français</label>
                 <textarea
                   id="question"
                   value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
+                  onChange={(e) => {
+                    setQuestion(e.target.value);
+                    setReferenceConfirmed(false);
+                  }}
                   placeholder="Quelles sont les obligations des établissements de crédit ?"
                 />
                 {errors.question && <p role="alert">{errors.question.message}</p>}
@@ -663,8 +750,19 @@ function Home() {
                             id: string;
                             analysis: typeof analysis;
                             scientific_scores: ComparisonScores;
-                          }>('comparisons', { ...payload, generate: generateComparison });
+                          }>('comparisons', {
+                            ...payload,
+                            generate: generateComparison,
+                            reference_question_id: referenceQuestion || null,
+                            reference_confirmed: referenceConfirmed,
+                          });
                           setComparison(r.results);
+                          setComparisonSnapshot({
+                            question,
+                            mode,
+                            top_k: top,
+                            embedding_model: status?.embedding_model || 'Non renseigné',
+                          });
                           setComparisonScores(r.scientific_scores);
                           setAnalysis(r.analysis);
                           setComparisonExportId(r.id);
@@ -787,9 +885,15 @@ function Home() {
                       <h2>{message.role === 'user' ? 'Vous' : 'Réponse Gemini enregistrée'}</h2>
                       <div className="answer">
                         {message.role === 'assistant'
-                          ? cited(message.text, message.sources?.hits || [])
+                          ? cited(
+                              message.text,
+                              message.sources?.generation_hits || message.sources?.hits || [],
+                            )
                           : message.text}
                       </div>
+                      {message.role === 'assistant' && (
+                        <AnswerQualityDetails quality={message.answer_quality} />
+                      )}
                       {message.role === 'assistant' && message.sources && (
                         <Button onClick={() => setResult(message.sources)}>
                           Consulter les sources de cette réponse
@@ -842,7 +946,22 @@ function Home() {
               )}
               {tab === 5 && comparison && (
                 <>
-                  <ScientificScoreboard key={mode} scores={comparisonScores} initialMode={mode} />
+                  <section aria-label="Configuration de la comparaison">
+                    <h2>Question comparée</h2>
+                    <p>{comparisonSnapshot?.question}</p>
+                    <p>
+                      Mode :{' '}
+                      {comparisonSnapshot?.mode === 'baseline' ? 'Original' : 'Contextualisé'} ·
+                      Top-K : {comparisonSnapshot?.top_k} · Embeddings :{' '}
+                      {comparisonSnapshot?.embedding_model} · Corpus BAM, édition fin 2023.
+                    </p>
+                  </section>
+                  <ScientificScoreboard
+                    key={comparisonSnapshot?.mode}
+                    scores={comparisonScores}
+                    initialMode={comparisonSnapshot?.mode || mode}
+                  />
+                  <h2>Réponses naturelles par stratégie</h2>
                   <div className="comparison-grid">
                     {assistantMethods.map((m, i) => (
                       <section key={m}>
@@ -850,8 +969,12 @@ function Home() {
                         {comparison[m].answer && (
                           <>
                             <p className="answer">
-                              {cited(comparison[m].answer!.text, comparison[m].hits)}
+                              {cited(
+                                comparison[m].answer!.text,
+                                comparison[m].answer!.generation_hits || comparison[m].hits,
+                              )}
                             </p>
+                            <AnswerQualityDetails quality={comparison[m].answer!.answer_quality} />
                             <small>
                               Génération : {comparison[m].answer!.generation_ms.toFixed(0)} ms
                             </small>
@@ -880,35 +1003,43 @@ function Home() {
                             son quota sont disponibles.
                           </p>
                         )}
-                        {hits(comparison[m])}
+                        <details>
+                          <summary>
+                            Détails techniques de la recherche — {comparison[m].hits.length}{' '}
+                            passages
+                          </summary>
+                          {hits(comparison[m])}
+                        </details>
                       </section>
                     ))}
                   </div>
                   <section>
-                    <h2>Analyse des sources</h2>
-                    {analysis && (
-                      <>
-                        <p>
-                          Caractères source communs aux quatre méthodes :{' '}
-                          {analysis.common_source_characters}
-                        </p>
-                        {assistantMethods.map((m) => (
-                          <p key={m}>
-                            Caractères source exclusifs · {methodLabel(m)} :{' '}
-                            {analysis.exclusive_source_characters[m]}
+                    <details>
+                      <summary>Analyse technique des sources communes et exclusives</summary>
+                      {analysis && (
+                        <>
+                          <p>
+                            Caractères source communs aux quatre méthodes :{' '}
+                            {analysis.common_source_characters}
                           </p>
-                        ))}
-                        <p>Pages communes : {analysis.common_pages.join(', ') || 'aucune'}</p>
-                        {assistantMethods.map((m, i) => (
-                          <p key={m}>
-                            Pages exclusives · {names[i]} :{' '}
-                            {analysis.exclusive_pages[m].join(', ') || 'aucune'}
-                          </p>
-                        ))}
-                        <p className="muted">{analysis.interpretation}</p>
-                      </>
-                    )}
-                    Résultat non concluant : la similarité ne permet pas de déclarer un gagnant.{' '}
+                          {assistantMethods.map((m) => (
+                            <p key={m}>
+                              Caractères source exclusifs · {methodLabel(m)} :{' '}
+                              {analysis.exclusive_source_characters[m]}
+                            </p>
+                          ))}
+                          <p>Pages communes : {analysis.common_pages.join(', ') || 'aucune'}</p>
+                          {assistantMethods.map((m, i) => (
+                            <p key={m}>
+                              Pages exclusives · {names[i]} :{' '}
+                              {analysis.exclusive_pages[m].join(', ') || 'aucune'}
+                            </p>
+                          ))}
+                          <p className="muted">{analysis.interpretation}</p>
+                        </>
+                      )}
+                      <p>Ces mesures de recouvrement ne déterminent pas la meilleure méthode.</p>
+                    </details>
                     {['json', 'csv', 'html', 'pdf'].map((format) => (
                       <a
                         key={format}
@@ -1499,9 +1630,10 @@ function Home() {
                   <p>Résultats descriptifs ; aucun gagnant statistiquement établi.</p>
                   <h3>Tailles des chunks des index actifs</h3>
                   <p className="muted">
-                    Hybrid réutilise ces trois segmentations et ne possède pas de distribution de chunks propre. Nombre de chunks par tranche de tokens du texte original. Le mode enrichi
-                    conserve les mêmes frontières. Ces index actifs peuvent différer des versions
-                    figées dans un ancien benchmark.
+                    Hybrid réutilise ces trois segmentations et ne possède pas de distribution de
+                    chunks propre. Nombre de chunks par tranche de tokens du texte original. Le mode
+                    enrichi conserve les mêmes frontières. Ces index actifs peuvent différer des
+                    versions figées dans un ancien benchmark.
                   </p>
                   <ResponsiveContainer width="100%" height={280}>
                     <BarChart

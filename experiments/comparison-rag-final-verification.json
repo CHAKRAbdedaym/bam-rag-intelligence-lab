@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-11-08T21:42:38.549816+00:00",
+  "backend_tests_passed": 135,
+  "backend_tests_failed": 0,
+  "backend_seconds": 7.66,
+  "typecheck_build": "passed, one build of modified backend/worker/frontend",
+  "deployed_source_sha256_matches": {
+    "backend/main.py": true,
+    "backend/services.py": true,
+    "backend/grounding.py": true,
+    "backend/scientific_scores.py": true,
+    "backend/reporting.py": true,
+    "worker/main.py": true,
+    "worker/services.py": true,
+    "worker/grounding.py": true,
+    "worker/scientific_scores.py": true,
+    "worker/reporting.py": true,
+    "frontend/src/app/page.tsx": true,
+    "frontend/src/features/comparison/scientific-scoreboard.tsx": true,
+    "frontend/src/features/comparison/answer-quality.tsx": true
+  },
+  "urls": {
+    "http://127.0.0.1:3000": 200,
+    "http://127.0.0.1:8000/api/v1/readiness": 200,
+    "http://127.0.0.1:8000/openapi.json": 200,
+    "http://127.0.0.1:8000/api/v1/scientific-scores": 200
+  },
+  "active_index_counts_unchanged": {
+    "semantic-contextualized": 4853,
+    "semantic-baseline": 4853,
+    "recursive-contextualized": 4635,
+    "recursive-baseline": 4635,
+    "fixed-contextualized": 4565,
+    "fixed-baseline": 4565
+  },
+  "three_historical_benchmark_hashes_unchanged": true,
+  "historical_benchmarks_rerun": false,
+  "corpus_reindexed": false,
+  "sdk_context_combinations_verified": 8,
+  "browser_comparison_checks": 12,
+  "history_browser_methods": 4,
+  "exports": [
+    "json",
+    "csv",
+    "html",
+    "pdf"
+  ],
+  "provider_generation_requests": 1,
+  "real_generation_success": true,
+  "real_generation_original_reload_verified": false,
+  "real_generation_limitation_artifact": "browser-grounded-gemini-real-check.json",
+  "mocked_history_reload_verified": true,
+  "synthetic_test_records_cleaned": true,
+  "github_pushed": false,
+  "limits": [
+    "Annotations agent, sans certification humaine indépendante",
+    "Contrôles génératifs formels ; absence universelle d’hallucinations non certifiée",
+    "Conversation réelle supprimée via frontend avant recontrôle de réouverture ; aucune nouvelle génération"
+  ]
+}

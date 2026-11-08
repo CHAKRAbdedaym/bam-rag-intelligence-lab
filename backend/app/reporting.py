@@ -231,43 +231,79 @@ def report(data):
 
 
 def comparison_report(data):
-    def escape(value):
+    def esc(value):
         return html.escape(str(value))
 
+    science = data.get("scientific_scores", {})
+
+    def number(value):
+        return "Non disponible" if value is None else f"{value:.4f}"
+
+    k = data.get("configuration", {}).get("top_k", 5)
+    references = "".join(
+        f"<blockquote>{esc(r.get('text') or 'Texte non disponible')}<p>Référence {esc(r.get('legal_text_reference'))} · Article {esc(r.get('article_number'))} · Page PDF {esc(r['page'])}</p></blockquote>"
+        for r in science.get("references", [])
+    )
+    rows = []
     cards = []
     for method, result in data.get("results", {}).items():
+        label = METHOD_LABELS.get(method, method)
+        value = science.get("question", {}).get(method, {})
+        rows.append(
+            "<tr>"
+            + "".join(
+                "<td>" + esc(v) + "</td>"
+                for v in [
+                    label,
+                    "Non évaluable"
+                    if value.get("passage_correct") is None
+                    else "Oui"
+                    if value["passage_correct"]
+                    else "Non",
+                    value.get("first_relevant_rank") or "—",
+                    number((value.get("metrics") or {}).get("recall_at_k")),
+                    number(value.get("score")),
+                ]
+            )
+            + "</tr>"
+        )
         answer = result.get("answer", {})
         sources = "".join(
-            "<li>Page "
-            + escape(h["pdf_page_start"])
-            + " · score "
-            + escape(round(h["score"], 4))
-            + "<blockquote>"
-            + escape(h["source_text"])
-            + "</blockquote></li>"
+            f"<li>Page {esc(h['pdf_page_start'])} · {esc('RRF' if h.get('score_type') == 'rrf' else 'cosinus')} {esc(h['score'])}<blockquote>{esc(h['source_text'])}</blockquote></li>"
             for h in result["hits"]
         )
         cards.append(
-            "<section><h2>"
-            + escape(method)
-            + "</h2><p>Recherche : "
-            + escape(round(result["latency_ms"], 2))
-            + " ms.</p><p>"
-            + escape(answer.get("text", result.get("generation_error", "Génération non demandée.")))
-            + "</p><ol>"
-            + sources
-            + "</ol></section>"
+            f"<section><h2>{esc(label)}</h2><p>Recherche : {esc(result['latency_ms'])} ms</p><p>Métriques individuelles : {esc(json.dumps(value.get('metrics'), ensure_ascii=False))}</p><p>{esc(answer.get('text', result.get('generation_error', 'Génération non demandée.')))}</p><p>Qualité générative, contrôles non certifiants : {esc(json.dumps(answer.get('answer_quality'), ensure_ascii=False))}</p><ol>{sources}</ol></section>"
         )
+    historical = science.get("historical", {})
+    history = "".join(
+        f"<li>{esc(METHOD_LABELS.get(r['method'], r['method']))} · {esc(MODE_LABELS.get(r['mode'], r['mode']))} · K=5 · {r['score']:.4f}/100 · {r['questions']} questions · P={r['precision_at_k']:.4f}, R={r['recall_at_k']:.4f}, MRR={r['mrr']:.4f}, nDCG={r['ndcg']:.4f}</li>"
+        for r in historical.get("rows", [])
+    )
     return (
-        '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Comparaison BAM RAG</title><style>body{font:15px system-ui;max-width:1000px;margin:40px auto}blockquote{white-space:pre-wrap}section{break-inside:avoid}</style><h1>Comparaison des trois méthodes</h1><p>'
-        + escape(data["question"])
-        + "</p><p>Corpus BAM édition fin 2023.</p>"
+        '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Comparaison BAM RAG</title><style>body{font:12px system-ui;max-width:1000px;margin:30px auto}blockquote,pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td,th{padding:5px;border:1px solid #ddd}</style><h1>Comparaison des quatre stratégies</h1><p>'
+        + esc(data["question"])
+        + f"</p><p>Corpus BAM édition fin 2023. Question actuelle : K={k}.</p><h2>Référence attendue</h2>"
+        + references
+        + "<p>"
+        + esc(science.get("annotation_status") or "Aucune référence de validation")
+        + "</p><h2>Pertinence par question</h2><table><tr><th>Méthode</th><th>Passage correct</th><th>Premier rang</th><th>Rappel@K</th><th>Note /100</th></tr>"
+        + "".join(rows)
+        + "</table><p>"
+        + esc(science.get("precision_definition", ""))
+        + "</p><p>Note = 100 × (0,35 nDCG + 0,30 Rappel + 0,20 Précision + 0,15 MRR).</p><h2>Conclusion pour cette question</h2><p>"
+        + esc(data["conclusion"])
+        + "</p><h2>Benchmark historique distinct, K=5</h2><p>"
+        + esc(science.get("historical_difference", ""))
+        + "</p><ul>"
+        + history
+        + "</ul><p>"
+        + esc(historical.get("notice", ""))
+        + "</p><p>"
+        + esc(json.dumps(historical.get("benchmark_ids", [])))
+        + "</p>"
         + "".join(cards)
-        + "<h2>Mesures de couverture</h2><pre>"
-        + escape(json.dumps(data.get("analysis", {}), ensure_ascii=False, indent=2))
-        + "</pre><p>"
-        + escape(data["conclusion"])
-        + "</p></html>"
+        + "</html>"
     )
 
 

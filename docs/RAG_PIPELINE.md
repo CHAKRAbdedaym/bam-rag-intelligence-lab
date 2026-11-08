@@ -23,3 +23,7 @@ La vue est consultable dans l’explorateur et via `/api/v1/documents/reading-vi
 ## Quatrième stratégie de retrieval
 
 Hybrid interroge les trois segmentations du même mode, fusionne les rangs (RRF k=60), regroupe les passages source substantiellement équivalents, sélectionne Top-K sous 4000 tokens et conserve toute la provenance. Les textes originaux et les index ne changent pas. Ce n’est pas un nouveau chunker. Les recherches originales restent distinctes. Voir HYBRID_RAG.md.
+
+## Contexte génératif version 2
+
+`grounding.py` construit les blocs structurés `bam-fr-grounded-v2`, sépare métadonnées et texte original, mesure leur budget et fige source_map/generation_hits. Les contrôles utilisent ce seul sous-ensemble, pas tous les hits retrouvés. Les références d’évaluation ne sont jamais injectées au modèle. Les erreurs conservent le retrieval ; la qualité générative reste une estimation distincte du score de recherche. Détails : COMPARISON_AND_GROUNDING.md.

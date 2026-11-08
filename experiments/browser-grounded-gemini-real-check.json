@@ -1,0 +1,26 @@
+{
+  "provider_requests_this_mission": 1,
+  "model": "gemini-3.6-flash",
+  "method": "hybrid",
+  "prompt_version": "bam-fr-grounded-v2",
+  "conversation_id": "35fa8cad-024f-433d-aeef-e33e808b33df",
+  "real_answer_observed": "L’objectif principal de Bank Al-Maghrib est de maintenir la stabilité des prix [S2].",
+  "generation_success": true,
+  "initial_stream_completed": true,
+  "initial_citation_link_verified": true,
+  "persisted_and_read_back_before_deletion": true,
+  "source_verification": {
+    "source_id": "S2",
+    "chunk_id": "854a2bd7792971192be08753bcdd504c",
+    "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+    "page": 21,
+    "legal_text_reference": "40-17",
+    "article_number": "6"
+  },
+  "original_conversation_reopened_after_reload": false,
+  "limitation": "Le premier script a terminé les assertions génération/stream/citations/persistance, puis son sélecteur de réouverture a rencontré deux titres identiques. Avant le second contrôle, une requête DELETE réussie via le frontend a supprimé cette conversation à 2026-11-08T20:53:37.723457757Z. Ne pas restaurer une suppression ni relancer Gemini. Réouverture vérifiée séparément avec données synthétiques clairement identifiées.",
+  "real_call_repeated": false,
+  "duration_seconds": null,
+  "event_count": null,
+  "qa_selector_fixed": true
+}

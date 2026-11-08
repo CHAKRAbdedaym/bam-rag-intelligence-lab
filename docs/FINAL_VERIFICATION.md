@@ -77,3 +77,19 @@ Minimal réel Bonjour en 1,868 s. RAG réel depuis Chromium en 3,418 s : stabili
 - Score /100 : fixe 53,43/54,19 ; récursif 54,52/55,44 ; sémantique 53,80/56,70 ; hybride 54,52/57,22 (Baseline/Contextualized). IC95 % des différences Hybrid−récursif original [-1,256 ; 1,256], Hybrid−sémantique enrichi [-1,910 ; 2,922] : pas de supériorité générale établie. Annotation agent, pas d’expertise humaine indépendante.
 
 La politique rrf-source-v1, la formule, les limites et les commandes ciblées sont décrites dans HYBRID_RAG.md. Le stockage et les migrations existants sont conservés. Aucun nouvel index, aucune dépense activée, aucun push ni déploiement public.
+
+## Mission finale : comparaison par question et contexte Gemini structuré
+
+**FONCTIONNEL AVEC LIMITATIONS SCIENTIFIQUES.** 135 tests backend réussis en 7,66 s (comparison-rag-pytest.log), Ruff et formatage conformes ; typecheck et une construction backend/worker/frontend réussis. Aucun modèle d’embeddings, index ou benchmark historique reconstruit.
+
+Correction du blocage K≠5 et du masquage de l’historique : question actuelle évaluée au K demandé, historique K=5 affiché séparément. Precision individuelle mesure les nouveaux passages pertinents, protocole source-novelty-question-v1 ; ancien protocole source-coverage-v3 conservé. Conclusion par maximum de la note avec égalités et absence de gagnant sans vérité terrain. Sources attendues exactes et statut visibles ; variantes associées seulement après confirmation explicite.
+
+Question réelle objectif BAM, Baseline K=2 : fixe/récursif absents ; sémantique et hybride pertinents au rang 2, 69,582541375/100. Baseline K=5 : rangs 3/4/2/2. Contextualisé K=2/5 : quatre rangs 1. Ces nouvelles recherches ciblées sont dans comparison-question-verification.json, les données scientifiques antérieures ne changent pas.
+
+grounded-contexts-verification.json : huit configurations avec Qdrant/SQL/Redis réels, SDK simulé ; contenu réellement soumis au SDK inspecté, IDs/texte/pages/modes et budget vérifiés. Contexte bam-fr-grounded-v2 avec métadonnées séparées. Citations et support contrôlés sur generation_hits, pas tous les résultats. Source_map conservé en historique. Pas de répétition des tentatives sur erreur commune de quota/modèle/clé.
+
+browser-comparison-grounding.json : douze contrôles réels de l’interface, scores API/UI, questions libres/dataset/variantes, modes et K, référence, égalité, benchmark historique, exports JSON/CSV/HTML/PDF et responsive. Réponses et quota simulés dans cette phase, zéro appel fournisseur. hybrid-history-check.json : quatre historiques et citations après reload, données de test supprimées.
+
+Un seul nouvel appel réel, Gemini 3.6 Flash : réponse française de stabilité des prix [S2], réellement transmise, loi 40-17/article 6/page 21. Streaming terminé, lien source et sauvegarde SQL contrôlés. Le sélecteur de réouverture du script QA a rencontré des titres identiques ; correction du sélecteur sans modifier l’application. Avant le recontrôle, la conversation a été supprimée par une requête DELETE du frontend (20:53:37 UTC), sans restauration ni nouvel appel. Les nombres de fragments et durée non récupérés ne sont pas inventés. Voir browser-grounded-gemini-real-check.json ; la réouverture est prouvée séparément avec génération simulée.
+
+Aucune certification générale de fidélité Gemini ni annotation humaine indépendante. La comparaison distingue entièrement qualité du retrieval, contrôles génératifs estimés et meilleur score global observé. Documentation : COMPARISON_AND_GROUNDING.md. Modifications locales, aucun push GitHub.

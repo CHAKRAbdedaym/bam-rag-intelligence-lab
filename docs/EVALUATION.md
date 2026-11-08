@@ -52,3 +52,7 @@ Le rapport calcule les meilleurs scores observés dans chaque mode, conserve tou
 ## Extension Hybrid et note /100
 
 Deux configurations supplémentaires réellement évaluées, 65 questions chacune, mêmes références source et index : benchmark c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2. Les six configurations vectorielles historiques sont réutilisées ; D historique reste intact. Note = 100 × (0,35 nDCG@5 + 0,30 Recall@5 + 0,20 Precision@5 + 0,15 MRR), convention explicite. Sans vérité terrain correspondante, pas de note individuelle ; référence historique distincte. Hybrid obtient 54,52 / 57,22 par mode ; intervalles des différences contenant zéro, annotations agent uniquement. Résultats et protocole complets : HYBRID_RAG.md.
+
+## Comparaison individuelle à K variable
+
+Le protocole `source-novelty-question-v1` calcule les métriques par question aux K demandés et évite de compter plusieurs fois une référence retrouvée par des chunks chevauchants. Le classement historique `source-coverage-v3` reste affiché séparément à K=5 et demeure inchangé. La référence d’une variante requiert une confirmation explicite ; aucun gagnant ni score sans annotation correspondante. Voir COMPARISON_AND_GROUNDING.md pour la formule, les limites et le cas réel à K=2.

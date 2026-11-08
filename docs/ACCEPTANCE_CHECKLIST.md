@@ -108,3 +108,29 @@ Complément Gemini : browser-gemini-real-check.json (réel), browser-gemini-stre
 | Documentation mise à jour | VALIDÉ | README, architecture, pipeline, évaluation, suivi, vérifications, HYBRID_RAG.md |
 
 Portée : aucune certification juridique générale ni validation humaine indépendante. Les meilleures notes observées et IC bootstrap sont descriptifs. Un seul nouvel appel Gemini réel Hybrid ; les tests d’historique utilisent un générateur simulé clairement identifié. Aucune publication publique ni push GitHub dans cette mission.
+
+## Mission comparaison pédagogique et RAG sourcé — 8 novembre 2026
+
+| Critère | État | Preuve / portée |
+|---|---|---|
+| Quatre retrievals, deux modes | VALIDÉ | grounded-contexts-verification.json : huit recherches réelles, SDK simulé inspecté |
+| Uniquement les chunks sélectionnés dans le contexte | VALIDÉ | IDs SDK = generation_hits ; métadonnées structurées et texte intégral ; budget testé |
+| Français et source juridique du cas réel | VALIDÉ | un appel 3.6 Flash, réponse sur stabilité des prix [S2], loi 40-17/article 6/page 21 |
+| Citations liées aux chunks transmis | VALIDÉ | source_map persistant, IDs hors sous-ensemble signalés ; groupes de citations reconnus |
+| Sources insuffisantes / voisines / contradictoires | VALIDÉ | fixtures déterministes, prudence demandée dans le prompt ; comportement universel du fournisseur non certifié |
+| Streaming et erreurs, retrieval conservé | VALIDÉ | sources avant erreurs, absence de faux échange terminé, clé manquante et quota testés |
+| Quatre méthodes dans la comparaison | VALIDÉ | Chromium et API réels |
+| Référence attendue, sélection et validation explicite des variantes | VALIDÉ | cache source exact, loi/article/page, annotation déclarée ; refus si confirmation absente |
+| Premier rang, Precision/Recall/MRR/nDCG à K variable | VALIDÉ | cas rang 1/2/absent, références multiples, doublons et calcul indépendant 69,582541375 |
+| Note individuelle et absence de note inventée | VALIDÉ | question connue/libre ; aucune conversion des cosinus/RRF en qualité |
+| Meilleure méthode par question / égalités | VALIDÉ | maximum de note, égalités conservées, aucun gagnant si zéro hit ou sans référence |
+| Historique global séparé même si K diffère | VALIDÉ | K=2 et K=5 actuels, historique K=5 toujours présent, versions et annotations affichées |
+| Limites statistiques visibles | VALIDÉ | meilleur score global observé, pas de supériorité générale ; annotations agent |
+| Qualité générative séparée de la note de retrieval | VALIDÉ | contrôles formels, alertes et éléments non certifiés ; aucune note générative inventée |
+| Exports JSON/CSV/HTML/PDF | VALIDÉ | scores/rangs/métriques comparés à l’API et l’interface, téléchargement PDF navigateur |
+| Tests, typecheck et build | VALIDÉ | 135 tests backend réussis ; une construction finale des images modifiées |
+| Chromium, responsive et erreurs | VALIDÉ | douze contrôles, viewports 390/768/1440, aucune exception JavaScript finale |
+| Historiques et anciennes fonctionnalités | VALIDÉ | quatre scénarios historiques SQL/sources réels, génération simulée, rôles/citations/modes/reload/CRUD et échecs |
+| Index et benchmarks préservés | VALIDÉ | hashes des trois benchmarks et collections comparés, aucune réindexation ni benchmark relancé |
+
+Limite particulière : la conversation de l’unique appel réel a été supprimée par une requête DELETE via l’interface pendant le contrôle. Génération, streaming, lien PDF et lecture SQL avant suppression sont vérifiés ; pas de seconde génération ni restauration de cette suppression. La réouverture a été vérifiée séparément avec les quatre historiques synthétiques. Détails : COMPARISON_AND_GROUNDING.md. Pas de push GitHub.

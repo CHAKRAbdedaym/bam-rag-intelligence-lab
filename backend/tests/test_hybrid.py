@@ -130,7 +130,7 @@ def test_individual_score_requires_exact_validated_question_and_k5(monkeypatch):
     matched = question_scores("Question connue", results, 5)["question"]["hybrid"]
     assert matched["score"] == pytest.approx(84)
     assert question_scores("Question libre", results, 5)["question"]["hybrid"]["score"] is None
-    assert question_scores("Question connue", results, 3)["question"]["hybrid"]["score"] is None
+    assert question_scores("Question connue", results, 3)["question"]["hybrid"]["score"] is not None
 
 
 def test_scoreboard_reuses_only_compatible_source_dataset(monkeypatch):
