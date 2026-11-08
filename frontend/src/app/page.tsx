@@ -2,6 +2,10 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { api } from '../lib/api';
+import {
+  ScientificScoreboard,
+  type ComparisonScores,
+} from '../features/comparison/scientific-scoreboard';
 import { readGenerationStream } from '../lib/generation-stream';
 import { ReadingView } from '../features/documents/reading-view';
 import { AnswerReview } from '../features/evaluation/answer-review';
@@ -37,6 +41,8 @@ type Hit = {
   tokens: number;
   hierarchy_path: string[];
   source_offsets: object[];
+  score_type?: string;
+  provenance?: { method: string; rank: number; cosine_score: number; chunk_id: string }[];
 };
 type Index = {
   status: string;
@@ -59,6 +65,7 @@ type Status = {
   embedding_model: string;
 };
 type Result = {
+  index?: Index;
   hits: Hit[];
   latency_ms: number;
   parents?: { title: string; source_text: string; truncated: boolean }[];
@@ -77,11 +84,13 @@ type Conv = {
   id: string;
   title: string;
   method: string;
+  mode?: string;
   messages: { role: string; text: string; sources?: Result; invalid_citations?: string[] }[];
 };
 const methods = ['fixed', 'recursive', 'semantic'];
-const names = ['Découpage fixe', 'Découpage récursif', 'Découpage sémantique'];
-const methodLabel = (value: string) => names[methods.indexOf(value)] || value;
+const assistantMethods = [...methods, 'hybrid'];
+const names = ['Découpage fixe', 'Découpage récursif', 'Découpage sémantique', 'Assistant hybride'];
+const methodLabel = (value: string) => names[assistantMethods.indexOf(value)] || value;
 const modeLabel = (value: string) => (value === 'baseline' ? 'Original' : 'Enrichi');
 export default function Application() {
   const [client] = useState(() => new QueryClient());
@@ -102,6 +111,7 @@ function Home() {
   const {
     watch,
     setValue,
+    clearErrors,
     formState: { errors },
   } = useForm<{ question: string }>({
     resolver: zodResolver(questionSchema),
@@ -109,7 +119,10 @@ function Home() {
     mode: 'onChange',
   });
   const question = watch('question');
-  const setQuestion = (v: string) => setValue('question', v, { shouldValidate: true });
+  const setQuestion = (v: string) => {
+    setValue('question', v, { shouldValidate: !!v });
+    if (!v) clearErrors('question');
+  };
   const statusQuery = useQuery({
     queryKey: ['status'],
     queryFn: () => api<Status>('status'),
@@ -127,6 +140,7 @@ function Home() {
     [top, setTop] = useState(5),
     [result, setResult] = useState<Result>(),
     [comparison, setComparison] = useState<Record<string, Result>>(),
+    [comparisonScores, setComparisonScores] = useState<ComparisonScores>(),
     [selected, setSelected] = useState<Hit>(),
     [page, setPage] = useState(1),
     [pageText, setPageText] = useState(''),
@@ -184,7 +198,7 @@ function Home() {
       exclusive_pages: Record<string, number[]>;
       interpretation: string;
     }>();
-  const method = methods[Math.min(2, Math.max(0, tab - 1))];
+  const method = assistantMethods[Math.min(3, Math.max(0, tab - 1))];
   useEffect(() => {
     if (!selected) return;
     const previous = document.activeElement as HTMLElement | null;
@@ -274,9 +288,11 @@ function Home() {
       const c = await api<{ id: string }>('conversations', {
         title: question.slice(0, 80),
         method,
+        mode,
       });
       id = c.id;
       setConv(id);
+      setConvs(await api<Conv[]>('conversations'));
     }
     const r = await fetch('/api/v1/conversations/' + id + '/messages', {
       method: 'POST',
@@ -329,16 +345,25 @@ function Home() {
           <Button className="source" key={h.id} onClick={() => setSelected(h)}>
             <div>
               <b>Page {h.pdf_page_start}</b>
-              <span>{h.score.toFixed(3)}</span>
+              <span>
+                {h.score_type === 'rrf' ? 'Fusion RRF : ' : 'Cosinus : '}
+                {h.score.toFixed(4)}
+              </span>
             </div>
             <p>{h.source_text.slice(0, 320)}…</p>
             <small>{h.hierarchy_path.join(' › ') || 'Structure non identifiée'}</small>
+            {h.provenance && (
+              <small>
+                Retrouvé par :{' '}
+                {h.provenance.map((p) => `${methodLabel(p.method)} rang ${p.rank}`).join(' · ')}
+              </small>
+            )}
           </Button>
         ))}
       </>
     );
   }
-  const chartRows = methods.flatMap((m) =>
+  const chartRows = assistantMethods.flatMap((m) =>
     ['baseline', 'contextualized'].flatMap((c) => {
       const group = rows.filter((r) => r.method === m && r.mode === c);
       if (!group.length) return [];
@@ -377,6 +402,7 @@ function Home() {
         </div>
         {nav.map((n, i) => (
           <Button
+            disabled={busy}
             title={n}
             key={n}
             className={tab === i ? 'active' : ''}
@@ -385,13 +411,17 @@ function Home() {
               setResult(undefined);
               setAnswer('');
               setConv('');
+              setQuestion('');
+              setError('');
+              setSelected(undefined);
+              setHierarchical(false);
             }}
           >
             {i === 0 ? (
               <LayoutDashboard size={18} />
-            ) : i < 4 ? (
+            ) : i < 5 ? (
               <MessageSquare size={18} />
-            ) : i === 7 ? (
+            ) : i === 8 ? (
               <Settings size={18} />
             ) : (
               <FlaskConical size={18} />
@@ -456,7 +486,7 @@ function Home() {
                 </p>
               </section>
               <div className="grid3">
-                {names.map((n, i) => (
+                {names.slice(0, 3).map((n, i) => (
                   <article key={n}>
                     <div className="tag">MÉTHODE 0{i + 1}</div>
                     <h2>{n}</h2>
@@ -493,8 +523,19 @@ function Home() {
               </section>
             </>
           )}
-          {tab >= 1 && tab <= 4 && (
+          {tab >= 1 && tab <= 5 && (
             <>
+              {method === 'hybrid' && tab === 4 && (
+                <section>
+                  <h2>Fusion des trois segmentations</h2>
+                  <p>
+                    Cette méthode combine les résultats des découpages fixe, récursif et sémantique
+                    grâce à une fusion des classements RRF. Il s’agit de retrieval hybride, pas d’un
+                    quatrième algorithme de découpage. Le score RRF n’est ni une probabilité ni une
+                    note scientifique.
+                  </p>
+                </section>
+              )}
               <section>
                 <div className="toolbar">
                   <label>
@@ -515,17 +556,17 @@ function Home() {
                     />
                   </label>
                 </div>
-                {tab === 4 && (
+                {tab === 5 && (
                   <label>
                     <input
                       type="checkbox"
                       checked={generateComparison}
                       onChange={(e) => setGenerateComparison(e.target.checked)}
                     />{' '}
-                    Générer les trois réponses Gemini
+                    Générer les quatre réponses Gemini
                   </label>
                 )}
-                {tab < 4 && (
+                {tab < 5 && method !== 'hybrid' && (
                   <label>
                     <input
                       type="checkbox"
@@ -616,19 +657,23 @@ function Home() {
                     className="primary"
                     onClick={() =>
                       run(async () => {
-                        if (tab === 4) {
+                        if (tab === 5) {
                           const r = await api<{
                             results: Record<string, Result>;
                             id: string;
                             analysis: typeof analysis;
+                            scientific_scores: ComparisonScores;
                           }>('comparisons', { ...payload, generate: generateComparison });
                           setComparison(r.results);
+                          setComparisonScores(r.scientific_scores);
                           setAnalysis(r.analysis);
                           setComparisonExportId(r.id);
                         } else
                           setResult(
                             await api<Result>(
-                              hierarchical ? 'retrieval/hierarchical' : 'retrieval',
+                              hierarchical && method !== 'hybrid'
+                                ? 'retrieval/hierarchical'
+                                : 'retrieval',
                               payload,
                             ),
                           );
@@ -638,26 +683,34 @@ function Home() {
                     <Search size={16} />
                     {busy
                       ? 'Traitement…'
-                      : tab === 4
-                        ? 'Comparer les trois méthodes'
+                      : tab === 5
+                        ? 'Comparer les quatre méthodes'
                         : 'Rechercher les passages'}
                   </Button>
-                  {tab < 4 && (
+                  {tab < 5 && (
                     <Button disabled={busy || question.trim().length < 2} onClick={() => run(chat)}>
                       Interroger Gemini
                     </Button>
                   )}
                 </div>
               </section>
-              {tab < 4 && (
+              {tab < 5 && (
                 <section>
                   <h2>Conversations</h2>
                   <Button
-                    onClick={() => {
-                      setConv('');
-                      setAnswer('');
-                      setResult(undefined);
-                    }}
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        const c = await api<{ id: string }>('conversations', { method, mode });
+                        setConvs(await api<Conv[]>('conversations'));
+                        setConv(c.id);
+                        setQuestion('');
+                        setAnswer('');
+                        setResult(undefined);
+                        setError('');
+                        setSelected(undefined);
+                      })
+                    }
                   >
                     Nouvelle conversation
                   </Button>
@@ -666,7 +719,17 @@ function Home() {
                     .map((c) => (
                       <div key={c.id} className="toolbar">
                         <Button
+                          disabled={busy}
                           onClick={() => {
+                            setMode(
+                              c.mode ||
+                                [...c.messages].reverse().find((m) => m.sources)?.sources?.index
+                                  ?.mode ||
+                                'baseline',
+                            );
+                            setQuestion('');
+                            setError('');
+                            setSelected(undefined);
                             setConv(c.id);
                             setAnswer('');
                             const latest = [...c.messages]
@@ -678,6 +741,7 @@ function Home() {
                           {c.title}
                         </Button>
                         <Button
+                          disabled={busy}
                           onClick={() =>
                             run(async () => {
                               const title = prompt('Nouveau titre', c.title);
@@ -691,11 +755,14 @@ function Home() {
                           Renommer
                         </Button>
                         <Button
+                          disabled={busy}
                           onClick={() =>
                             run(async () => {
                               await api('conversations/' + c.id, undefined, 'DELETE');
                               if (conv === c.id) {
                                 setConv('');
+                                setQuestion('');
+                                setSelected(undefined);
                                 setAnswer('');
                                 setResult(undefined);
                               }
@@ -709,7 +776,7 @@ function Home() {
                     ))}
                 </section>
               )}
-              {tab < 4 &&
+              {tab < 5 &&
                 convs
                   .find((c) => c.id === conv)
                   ?.messages.map((message, i) => (
@@ -773,10 +840,11 @@ function Home() {
                   )}
                 </section>
               )}
-              {tab === 4 && comparison && (
+              {tab === 5 && comparison && (
                 <>
-                  <div className="grid3">
-                    {methods.map((m, i) => (
+                  <ScientificScoreboard key={mode} scores={comparisonScores} initialMode={mode} />
+                  <div className="comparison-grid">
+                    {assistantMethods.map((m, i) => (
                       <section key={m}>
                         <h2>{names[i]}</h2>
                         {comparison[m].answer && (
@@ -821,17 +889,17 @@ function Home() {
                     {analysis && (
                       <>
                         <p>
-                          Caractères source communs aux trois méthodes :{' '}
+                          Caractères source communs aux quatre méthodes :{' '}
                           {analysis.common_source_characters}
                         </p>
-                        {methods.map((m) => (
+                        {assistantMethods.map((m) => (
                           <p key={m}>
                             Caractères source exclusifs · {methodLabel(m)} :{' '}
                             {analysis.exclusive_source_characters[m]}
                           </p>
                         ))}
                         <p>Pages communes : {analysis.common_pages.join(', ') || 'aucune'}</p>
-                        {methods.map((m, i) => (
+                        {assistantMethods.map((m, i) => (
                           <p key={m}>
                             Pages exclusives · {names[i]} :{' '}
                             {analysis.exclusive_pages[m].join(', ') || 'aucune'}
@@ -854,7 +922,7 @@ function Home() {
               )}
             </>
           )}
-          {tab === 5 && (
+          {tab === 6 && (
             <>
               <section>
                 <div className="toolbar">
@@ -1101,7 +1169,7 @@ function Home() {
               </section>
             </>
           )}
-          {tab === 6 && (
+          {tab === 7 && (
             <>
               <section>
                 <h2>Protocole reproductible</h2>
@@ -1270,7 +1338,7 @@ function Home() {
                 </label>
                 <fieldset>
                   <legend>Méthodes à évaluer</legend>
-                  {methods.map((m) => (
+                  {assistantMethods.map((m) => (
                     <label key={m}>
                       <input
                         type="checkbox"
@@ -1431,7 +1499,7 @@ function Home() {
                   <p>Résultats descriptifs ; aucun gagnant statistiquement établi.</p>
                   <h3>Tailles des chunks des index actifs</h3>
                   <p className="muted">
-                    Nombre de chunks par tranche de tokens du texte original. Le mode enrichi
+                    Hybrid réutilise ces trois segmentations et ne possède pas de distribution de chunks propre. Nombre de chunks par tranche de tokens du texte original. Le mode enrichi
                     conserve les mêmes frontières. Ces index actifs peuvent différer des versions
                     figées dans un ancien benchmark.
                   </p>
@@ -1506,9 +1574,10 @@ function Home() {
               )}
             </>
           )}
-          {tab === 6 && rows.length > 0 && <ScientificSummary benchmarkId={exportId} />}
-          {tab === 6 && <AnswerReview />}
-          {tab === 7 && (
+          {tab === 7 && rows.length > 0 && <ScientificSummary benchmarkId={exportId} />}
+          {tab === 7 && <ScientificScoreboard />}
+          {tab === 7 && <AnswerReview />}
+          {tab === 8 && (
             <>
               <JobMonitor />
               <section>
@@ -1589,7 +1658,8 @@ function Home() {
             <h2 id="source-dialog-title">Source · page {selected.pdf_page_start}</h2>
             <p>{selected.hierarchy_path.join(' › ')}</p>
             <p>
-              {selected.tokens} tokens · score {selected.score?.toFixed(3) ?? 'non classé'}
+              {selected.tokens} tokens · {selected.score_type === 'rrf' ? 'fusion RRF' : 'cosinus'}{' '}
+              {selected.score?.toFixed(4) ?? 'non classé'}
             </p>
             <h3>Texte original</h3>
             <pre>{selected.source_text}</pre>

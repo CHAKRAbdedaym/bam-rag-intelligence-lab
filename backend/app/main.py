@@ -2,6 +2,7 @@ import json
 import os
 import uuid
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -47,7 +48,7 @@ def redis():
 class Query(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     question: str = Field(min_length=2, max_length=4000)
-    method: Literal["fixed", "recursive", "semantic"] = "fixed"
+    method: Literal["fixed", "recursive", "semantic", "hybrid"] = "fixed"
     mode: Literal["baseline", "contextualized"] = "baseline"
     top_k: int = Field(default=5, ge=1, le=20)
     filters: dict[str, str] | None = None
@@ -235,18 +236,32 @@ def job(id: str):
 
 @app.get("/api/v1/conversations")
 def conversations():
-    return db.listing("conversation")
+    return sorted(
+        db.listing("conversation"),
+        key=lambda c: c.get("updated_at", c.get("created_at", "")),
+        reverse=True,
+    )
 
 
 class Conversation(BaseModel):
+    mode: Literal["baseline", "contextualized"] = "baseline"
     title: str = Field(default="Nouvelle conversation", min_length=1, max_length=150)
-    method: Literal["fixed", "recursive", "semantic"] = "fixed"
+    method: Literal["fixed", "recursive", "semantic", "hybrid"] = "fixed"
 
 
 @app.post("/api/v1/conversations")
 def create(c: Conversation):
     id = str(uuid.uuid4())
-    db.save(id, "conversation", dict(**c.model_dump(), messages=[]))
+    db.save(
+        id,
+        "conversation",
+        dict(
+            **c.model_dump(),
+            messages=[],
+            created_at=datetime.now(UTC).isoformat(),
+            updated_at=datetime.now(UTC).isoformat(),
+        ),
+    )
     return {"id": id}
 
 
@@ -256,6 +271,7 @@ def rename(id: str, c: Conversation):
     if not data:
         raise HTTPException(404, "Conversation absente")
     data["title"] = c.title
+    data["updated_at"] = datetime.now(UTC).isoformat()
     db.save(id, "conversation", data)
     return data
 
@@ -325,15 +341,19 @@ def chat(id: str, q: Query, guard=Depends(conversation_guard)):
 
             invalid = [n for n in re.findall(r"\[S(\d+)\]", answer) if not 1 <= int(n) <= len(used)]
             conv["messages"] += [
-                {"role": "user", "text": q.question},
+                {"role": "user", "text": q.question, "mode": q.mode, "method": q.method},
                 {
                     "role": "assistant",
+                    "mode": q.mode,
+                    "method": q.method,
                     "text": answer,
                     "sources": result,
                     "invalid_citations": invalid,
                     "support_checks": svc.citation_support_checks(answer, result["hits"]),
                 },
             ]
+            conv["mode"] = q.mode
+            conv["updated_at"] = datetime.now(UTC).isoformat()
             db.save(id, "conversation", conv)
             yield (
                 json.dumps(
@@ -404,7 +424,7 @@ class ComparisonQuery(Query):
 def compare(q: ComparisonQuery):
     results = {
         m: svc.search(q.question, m, q.mode, q.top_k, q.filters)
-        for m in ["fixed", "recursive", "semantic"]
+        for m in ["fixed", "recursive", "semantic", "hybrid"]
     }
     configs = {
         (
@@ -431,7 +451,11 @@ def compare(q: ComparisonQuery):
                 failure = report_generation_failure(exc)
                 r["generation_error"] = failure["error"]
                 r["generation_failure"] = failure
+    from .scientific_scores import question_scores
+
+    science = question_scores(q.question, results, q.top_k, q.filters)
     data = {
+        "scientific_scores": science,
         "question": q.question,
         "configuration": q.model_dump(),
         "generation_configuration": {
@@ -620,6 +644,11 @@ def microscope(
 
 @app.post("/api/v1/retrieval/hierarchical", response_model=HierarchicalResponse)
 def hierarchical(q: Query):
+    if q.method == "hybrid":
+        raise HTTPException(
+            409,
+            "Hybrid utilise déjà la fusion documentaire ; expansion hiérarchique distincte non disponible dans ce mode.",
+        )
     r = search(q)
     from qdrant_client import models
 
@@ -670,8 +699,8 @@ def keyword_search(q: str):
 
 
 class BenchmarkRequest(BaseModel):
-    methods: list[Literal["fixed", "recursive", "semantic"]] = Field(
-        default=["fixed", "recursive", "semantic"], min_length=1, max_length=3
+    methods: list[Literal["fixed", "recursive", "semantic", "hybrid"]] = Field(
+        default=["fixed", "recursive", "semantic"], min_length=1, max_length=4
     )
     modes: list[Literal["baseline", "contextualized"]] = Field(
         default=["baseline", "contextualized"], min_length=1, max_length=2
@@ -684,6 +713,11 @@ class BenchmarkRequest(BaseModel):
 
 @app.post("/api/v1/benchmark-jobs")
 def benchmark_job(request: BenchmarkRequest):
+    if "hybrid" in request.methods and request.retrieval_type == "hierarchical":
+        raise HTTPException(
+            409,
+            "Hybrid est évalué par fusion RRF vectorielle ; l’expansion hiérarchique constitue une expérience distincte des trois méthodes originales.",
+        )
     from .experiments import run_benchmark
 
     available = svc.active_indexes(db.listing("index"))
@@ -715,6 +749,12 @@ def benchmark_job(request: BenchmarkRequest):
         raise HTTPException(
             409, "Les index ne partagent pas le même corpus et les mêmes embeddings"
         )
+    if "hybrid" in request.methods:
+        from .hybrid import ensemble_index
+
+        for mode in request.modes:
+            parts = [i for i in indexes if i["mode"] == mode]
+            indexes.append(ensemble_index(parts))
     indexes = [i for i in indexes if i["method"] in request.methods and i["mode"] in request.modes]
     limit = indexes[0]["pages"]
     document_id = indexes[0]["document_id"]
@@ -817,3 +857,10 @@ def readiness():
         else 503,
         content={"services": state["services"]},
     )
+
+
+@app.get("/api/v1/scientific-scores")
+def scientific_scores():
+    from .scientific_scores import ranking
+
+    return ranking()

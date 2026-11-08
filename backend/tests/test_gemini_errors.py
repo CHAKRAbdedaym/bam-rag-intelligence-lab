@@ -116,7 +116,7 @@ def test_comparison_keeps_retrieval_when_model_refused(monkeypatch):
         "/api/v1/comparisons", json={"question": "Question commune", "generate": True}
     )
     assert response.status_code == 200
-    assert len(response.json()["results"]) == 3
+    assert len(response.json()["results"]) == 4
     for result in response.json()["results"].values():
         assert result["generation_failure"]["error_code"] == "GEMINI_MODEL_UNAVAILABLE"
         assert result["hits"] == []

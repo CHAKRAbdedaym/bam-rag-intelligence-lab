@@ -247,3 +247,21 @@ Correction des défauts : modèle réel/default/example alignés, diagnostics fr
 ### Livraison du correctif Gemini
 
 Correctif 237abf5c54c9d35cbba6c458738b1ee66731fb8e poussé et vérifié identique à main distant sur le dépôt privé existant. Preuve mise à jour dans experiments/github-delivery.json. Auteur unique CHAKRAbdedaym. La génération réelle est opérationnelle sur le parcours vérifié ; services sains, six index et benchmarks complets préservés. Aucun appel supplémentaire n’est requis pour finaliser cette correction.
+
+## Mission Hybrid terminée — checkpoint précis
+
+Trois objectifs implémentés et vérifiés : quatrième assistant de retrieval Hybrid, comparaison à quatre avec note expérimentale /100 et correction ciblée de l’historique. `backend/app/hybrid.py` : une embedding, trois collections du même mode, RRF k=60, regroupement source/contraintes juridiques, provenance détaillée, sélection déterministe sous 4000 tokens. Aucune collection physique créée, aucun index reconstruit.
+
+Bug reproduit : nouvelle conversation ne créait rien et conservait le brouillon. Correction React/API : création immédiate, réinitialisation, mode persistant par message/conversation, restauration du mode, updated_at/tri par activité, actions désactivées pendant réponse, liste actualisée même après première génération en échec. Politique conservée : couple question/réponse sauvegardé atomiquement seulement en réussite. Le suivi de conversation utilise uniquement les questions utilisateur antérieures.
+
+Benchmarks : job 69da459a-d4b0-48c9-a6f4-27a7ddeea30f terminé, benchmark c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2. 130 nouvelles lignes réelles ; anciens benchmarks et collections inchangés, hashes dans hybrid-benchmark-verification.json. Classement dans hybrid-score-ranking.json/CSV. Score Hybrid 54,52 original et 57,22 enrichi. Gain enrichi sur sémantique +0,515 point ; IC95 % [-1,910 ; 2,922], résultat général non concluant. 130 lignes, six métriques et RRF revérifiés indépendamment dans hybrid-independent-audit.json. Le script benchmark_hybrid.py détecte une exécution déjà persistée et ne lance pas de doublon.
+
+108 tests backend verts en 5,01 s. Typecheck/build final Next.js réussi ; images backend/worker actualisées, services opérationnels. Trois scripts QA ciblés : check_hybrid_history.py (quatre méthodes, génération simulée, données synthétiques supprimées), browser_hybrid_check.py (deux modes, scores question connue/libre, quatre stratégies et responsive), browser_rag_check.py (trois recherches originales, comparaison, graphes et exports). Premier build TypeScript échoué sur Result.index absent du type, corrigé ; dernier build vert.
+
+Un seul nouvel appel RAG Hybrid Gemini réel sur le projet Free confirmé : gemini-3.6-flash, 7,797 s, réponse française avec [S2], loi 40-17/article 6/page PDF 21 ; streaming, persistance et réouverture vérifiés. Conversation réelle conservée a52fb364-a456-462c-8002-f6527eb3cd4c. Aucun appel distant dans les 130 benchmarks ni dans les tests de persistance.
+
+Documentation mise à jour : README, ARCHITECTURE, RAG_PIPELINE, EVALUATION, HYBRID_RAG, ACCEPTANCE_CHECKLIST et FINAL_VERIFICATION. Références agent uniquement, aucun gagnant universel. Pas de push GitHub ni de déploiement public. Modifications locales non committées ; aucune indexation en attente. Pour reprendre, consulter ces artefacts et l’état réel des services ; ne pas relancer les benchmarks historiques ou le PDF. Les seules limites scientifiques restent la revue humaine indépendante et la faible taille/dispersion du dataset. L’expansion hiérarchique Hybrid est volontairement refusée : elle est distincte du protocole RRF évalué.
+
+## Publication de la mise à jour Hybrid
+
+Après le checkpoint local ci-dessus, l’utilisateur a explicitement demandé le push GitHub. La livraison regroupe Hybrid, la comparaison à quatre avec scores, les correctifs d’historique, les tests et les preuves de benchmark. Destination : dépôt privé CHAKRAbdedaym/bam-rag-intelligence-lab, branche main ; auteur CHAKRAbdedaym. Aucun changement applicatif supplémentaire ni nouvelle indexation pour cette publication.

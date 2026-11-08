@@ -19,3 +19,7 @@ La vérification finale parcourt tous les passages de la cohorte, reconstruit le
 `preprocessing.reading_view` produit un texte de lecture distinct du texte brut et une plage source pour chaque caractère produit. Les espaces insécables, espaces fines et tabulations deviennent des espaces ; les répétitions d’espaces sont réduites ; CRLF devient LF ; les tirets discrétionnaires sont retirés et leur position enregistrée. Les césures contenant un vrai tiret restent intactes car leur correction pourrait changer une référence juridique. Les marges répétées sont détectées par fréquence sur les lignes initiales/finales et seulement signalées. Cette heuristique peut signaler une ligne juridique répétée : elle ne déclenche donc aucune suppression automatique.
 
 La vue est consultable dans l’explorateur et via `/api/v1/documents/reading-view/{page}`. Les index actuels continuent d’utiliser les passages originaux traçables, ce choix étant consigné dans l’interface. Une expérience sur le texte normalisé nécessiterait des index et un protocole versionnés distincts ; aucun effet sur la qualité du retrieval n’est revendiqué sans cette expérience.
+
+## Quatrième stratégie de retrieval
+
+Hybrid interroge les trois segmentations du même mode, fusionne les rangs (RRF k=60), regroupe les passages source substantiellement équivalents, sélectionne Top-K sous 4000 tokens et conserve toute la provenance. Les textes originaux et les index ne changent pas. Ce n’est pas un nouveau chunker. Les recherches originales restent distinctes. Voir HYBRID_RAG.md.

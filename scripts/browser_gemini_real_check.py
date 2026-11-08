@@ -10,7 +10,10 @@ from playwright.sync_api import sync_playwright
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--free-tier-confirmed',action='store_true',required=True)
-parser.parse_args()
+parser.add_argument('--method',choices=['fixed','recursive','semantic','hybrid'],default='fixed')
+method=parser.parse_args().method
+label={'fixed':'Découpage fixe','recursive':'Découpage récursif','semantic':'Découpage sémantique','hybrid':'Assistant hybride'}[method]
+artifact_prefix='browser-gemini-hybrid-real' if method=='hybrid' else 'browser-gemini-real'
 question='Quel est l’objectif principal de Bank Al-Maghrib ?'
 errors=[]
 with sync_playwright() as p:
@@ -21,7 +24,7 @@ with sync_playwright() as p:
     page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
     status=page.request.get('http://127.0.0.1:8000/api/v1/status').json()
     assert status['gemini_model']=='gemini-3.6-flash',status['gemini_model']
-    page.locator('aside').get_by_role('button',name='Découpage fixe',exact=True).click()
+    page.locator('aside').get_by_role('button',name=label,exact=True).click()
     page.get_by_label('Votre question en français').fill(question)
     # Chromium ne garantit pas Network.getResponseBody pour une réponse fetch streamée.
     # Lire une copie du vrai flux dans le navigateur, sans interception ni réponse simulée.
@@ -56,10 +59,10 @@ with sync_playwright() as p:
     body=capture['body']
     events=[json.loads(line) for line in body.splitlines() if line.strip()]
     identity=response.url.split('/conversations/')[1].split('/')[0]
-    artifact={'gemini_real_call':True,'free_tier_confirmed_by_user':True,'model':status['gemini_model'],'conversation_id':identity,'question':question,'duration_seconds':round(time.monotonic()-started,3),'http_status':response.status,'event_count':len(events),'network_stream_reads':capture['reads']}
+    artifact={'gemini_real_call':True,'free_tier_confirmed_by_user':True,'model':status['gemini_model'],'method':method,'conversation_id':identity,'question':question,'duration_seconds':round(time.monotonic()-started,3),'http_status':response.status,'event_count':len(events),'network_stream_reads':capture['reads']}
     if any('error' in e for e in events):
         artifact['failure']=next(e for e in events if 'error' in e)
-        Path('experiments/browser-gemini-real-check.json').write_text(json.dumps(artifact,ensure_ascii=False,indent=2))
+        Path(f'experiments/{artifact_prefix}-check.json').write_text(json.dumps(artifact,ensure_ascii=False,indent=2))
         raise AssertionError(artifact['failure'])
     assert events[-1].get('done'),events[-1]
     assert not events[-1]['invalid_citations']
@@ -78,20 +81,20 @@ with sync_playwright() as p:
     page.get_by_role('region',name='Réponse enregistrée',exact=True).wait_for(timeout=15000)
     persisted=next(c for c in page.request.get('http://127.0.0.1:8000/api/v1/conversations').json() if c['id']==identity)
     assert persisted['messages'][-1]['text']==text
-    page.screenshot(path='experiments/browser-gemini-real-answer.png')
+    page.screenshot(path=f'experiments/{artifact_prefix}-answer.png')
     page.get_by_role('button',name=f'[S{refs[0]}]',exact=True).first.click()
     page.get_by_role('dialog').wait_for()
     assert '#page=21' in page.get_by_role('link',name='Consulter la page PDF').get_attribute('href')
-    page.screenshot(path='experiments/browser-gemini-real-citation.png')
+    page.screenshot(path=f'experiments/{artifact_prefix}-citation.png')
     page.keyboard.press('Escape')
     page.reload(wait_until='domcontentloaded')
     page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
-    page.locator('aside').get_by_role('button',name='Découpage fixe',exact=True).click()
+    page.locator('aside').get_by_role('button',name=label,exact=True).click()
     page.get_by_role('button',name=question[:80],exact=True).click()
     page.get_by_role('region',name='Réponse enregistrée',exact=True).wait_for()
     assert text in page.get_by_role('region',name='Réponse enregistrée',exact=True).inner_text()
     assert not errors,errors
     artifact.update(success=True,answer=text,citation_ranks=refs,source_verification='Loi 40-17, article 6, page PDF 21 : stabilité des prix',persisted=True,reopened_after_reload=True,page_errors=errors,stream_text_events=sum('text' in e for e in events))
-    Path('experiments/browser-gemini-real-check.json').write_text(json.dumps(artifact,ensure_ascii=False,indent=2))
+    Path(f'experiments/{artifact_prefix}-check.json').write_text(json.dumps(artifact,ensure_ascii=False,indent=2))
     print(json.dumps(artifact,ensure_ascii=False))
     browser.close()

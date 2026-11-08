@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Hybrid baseline : trois collections, provenance RRF et PDF",
+    "Hybrid contextualized : trois collections, provenance RRF et PDF",
+    "Comparaison quatre méthodes, score individuel validé",
+    "Comparaison quatre méthodes, score individuel absent et référence historique distincte",
+    "responsive 1440",
+    "responsive 768",
+    "responsive 390"
+  ],
+  "page_errors": [],
+  "gemini_called": false,
+  "scientific_values_match_api": true
+}

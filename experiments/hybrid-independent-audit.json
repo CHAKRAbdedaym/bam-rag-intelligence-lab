@@ -1,0 +1,32 @@
+{
+  "new_rows_independently_checked": 130,
+  "metrics_checked": 6,
+  "rrf_scores_checked": true,
+  "deduplicated_outputs_checked": true,
+  "original_benchmarks_retrieved_only": true,
+  "comparisons": [
+    {
+      "mode": "baseline",
+      "hybrid_minus": "recursive",
+      "mean_score_difference": 0.0,
+      "paired_bootstrap_95pct": [
+        -1.25645899230763,
+        1.25645899230763
+      ],
+      "resamples": 2000,
+      "seed": 2026
+    },
+    {
+      "mode": "contextualized",
+      "hybrid_minus": "semantic",
+      "mean_score_difference": 0.5147715653352467,
+      "paired_bootstrap_95pct": [
+        -1.909531457840414,
+        2.9218070557692157
+      ],
+      "resamples": 2000,
+      "seed": 2026
+    }
+  ],
+  "conclusion": "Classement descriptif uniquement ; différences faibles et absence de validation humaine indépendante."
+}

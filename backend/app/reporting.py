@@ -16,7 +16,12 @@ METRICS = {
     "latency_ms": "Latence (ms)",
 }
 
-METHOD_LABELS = {"fixed": "Fixe", "recursive": "Récursif", "semantic": "Sémantique"}
+METHOD_LABELS = {
+    "fixed": "Fixe",
+    "recursive": "Récursif",
+    "semantic": "Sémantique",
+    "hybrid": "Hybride",
+}
 MODE_LABELS = {"baseline": "Original", "contextualized": "Enrichi"}
 
 

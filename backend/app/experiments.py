@@ -21,13 +21,23 @@ def run_benchmark(request):
         services.rag.embed([item["question"]], True)
         query_embedding_ms = (time.perf_counter() - embedding_started) * 1000
         for idx in indexes:
-            result = services.search(
-                item["question"],
-                idx["method"],
-                idx["mode"],
-                request["top_k"],
-                collection=idx["collection"],
-            )
+            if idx["method"] == "hybrid":
+                from .hybrid import search as hybrid_search
+
+                result = hybrid_search(
+                    item["question"],
+                    idx["mode"],
+                    request["top_k"],
+                    collections=idx["component_collections"],
+                )
+            else:
+                result = services.search(
+                    item["question"],
+                    idx["method"],
+                    idx["mode"],
+                    request["top_k"],
+                    collection=idx["collection"],
+                )
             expansion_started = time.perf_counter()
             expansion = (
                 services.expand_context(result, request.get("context_token_budget", 2500))

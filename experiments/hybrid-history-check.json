@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "fixed: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+    "recursive: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+    "semantic: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+    "hybrid: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression"
+  ],
+  "page_errors": [],
+  "postgres": "real",
+  "qdrant": "real",
+  "redis": "real",
+  "gemini": "mocked",
+  "synthetic_records_cleaned": true
+}

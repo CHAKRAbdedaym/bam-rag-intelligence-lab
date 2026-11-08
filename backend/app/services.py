@@ -202,7 +202,19 @@ def _ingest_impl(
     return {"document_id": doc_id, "pages": len(pages)}
 
 
-def search(question, method="fixed", mode="baseline", top_k=5, filters=None, collection=None):
+def search(
+    question,
+    method="fixed",
+    mode="baseline",
+    top_k=5,
+    filters=None,
+    collection=None,
+    query_vector=None,
+):
+    if method == "hybrid":
+        from .hybrid import search as hybrid_search
+
+        return hybrid_search(question, mode, top_k, filters)
     start = time.perf_counter()
     available = db.listing("index")
     pool = available if collection else active_indexes(available)
@@ -224,7 +236,7 @@ def search(question, method="fixed", mode="baseline", top_k=5, filters=None, col
         for k, v in (filters or {}).items()
     ]
     embedding_start = time.perf_counter()
-    vector = rag.embed([question], True)[0].tolist()
+    vector = query_vector if query_vector is not None else rag.embed([question], True)[0].tolist()
     embedding_ms = (time.perf_counter() - embedding_start) * 1000
     retrieval_start = time.perf_counter()
     points = (

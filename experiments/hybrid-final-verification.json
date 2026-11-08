@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-11-08T19:47:40.977363+00:00",
+  "backend_tests_passed": 108,
+  "backend_tests_failed": 0,
+  "backend_seconds": 5.01,
+  "frontend_typecheck_and_build": "passed",
+  "deployed_hash_checks": {
+    "backend/main.py": true,
+    "backend/services.py": true,
+    "backend/hybrid.py": true,
+    "backend/scientific_scores.py": true,
+    "backend/experiments.py": true,
+    "worker/main.py": true,
+    "worker/services.py": true,
+    "worker/hybrid.py": true,
+    "worker/scientific_scores.py": true,
+    "worker/experiments.py": true,
+    "frontend/src/app/page.tsx": true,
+    "frontend/src/features/comparison/scientific-scoreboard.tsx": true
+  },
+  "urls": {
+    "http://127.0.0.1:3000": 200,
+    "http://127.0.0.1:8000/api/v1/readiness": 200,
+    "http://127.0.0.1:8000/openapi.json": 200
+  },
+  "physical_index_counts_unchanged": {
+    "semantic-contextualized": 4853,
+    "semantic-baseline": 4853,
+    "recursive-contextualized": 4635,
+    "recursive-baseline": 4635,
+    "fixed-contextualized": 4565,
+    "fixed-baseline": 4565
+  },
+  "historical_benchmarks_hashes_unchanged": true,
+  "new_benchmark_rows": 130,
+  "scientific_ranking_configurations": 8,
+  "synthetic_conversations_cleaned": true,
+  "browser_history_methods": 4,
+  "browser_hybrid_checks": 7,
+  "browser_rag_regression_checks": 10,
+  "gemini_hybrid_real_success": true,
+  "gemini_real_artifact": "browser-gemini-hybrid-real-check.json",
+  "github_pushed": false,
+  "limitations": [
+    "Annotations relues par agent sans validation humaine indépendante",
+    "Différences de notes non statistiquement concluantes",
+    "Latences historiques et nouvelles issues de sessions distinctes"
+  ]
+}

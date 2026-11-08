@@ -37,3 +37,5 @@ Présentation au professeur : [guide académique](docs/GUIDE_ACADEMIQUE.md), dé
 Auteur : **CHAKRAbdedaym**.
 
 Pour une installation sur un autre PC, suivre [le guide de votre ami](docs/INSTALLATION_AMI.md). Le dépôt privé ne contient aucune clé Gemini, aucun modèle téléchargé ni volume de base de données. Le PDF source et le dataset relu sont fournis ; les index peuvent être reconstruits localement. Les [résultats scientifiques complets](docs/SCIENTIFIC_RESULTS.md) distinguent mesures réelles et limites d’annotation.
+
+Hybrid : quatrième assistant, fusion RRF des trois index existants, comparaison à quatre et scores scientifiques /100. Les deux modes Hybrid ont été évalués sur les 65 questions : 130 nouvelles mesures, sans réindexation. Historique corrigé et testé sur les quatre assistants. Voir [la méthode, les résultats et les limites](docs/HYBRID_RAG.md).

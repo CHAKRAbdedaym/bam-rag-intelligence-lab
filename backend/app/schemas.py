@@ -31,7 +31,7 @@ class IndexInfo(BaseModel):
     model_config = ConfigDict(extra="allow")
     collection: str
     document_id: str
-    method: Literal["fixed", "recursive", "semantic"]
+    method: Literal["fixed", "recursive", "semantic", "hybrid"]
     mode: Literal["baseline", "contextualized"]
     model: str
     dimension: int
@@ -41,6 +41,7 @@ class IndexInfo(BaseModel):
 
 
 class RetrievalResponse(BaseModel):
+    model_config = ConfigDict(extra="allow")
     hits: list[RetrievedChunk]
     latency_ms: float
     embedding_ms: float

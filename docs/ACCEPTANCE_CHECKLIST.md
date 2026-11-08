@@ -75,3 +75,36 @@
 | Push GitHub privé | VALIDÉ | commit source bf28935 identique au SHA distant ; dépôt privé, auteur unique CHAKRAbdedaym ; github-delivery.json |
 
 Complément Gemini : browser-gemini-real-check.json (réel), browser-gemini-stream-check.json (six erreurs injectées, aucun appel fournisseur), frontend-gemini-stream-tests.log (cinq tests). Six index inchangés : gemini-fix-preservation-check.json.
+
+## Mission Hybrid / comparaison / historique — audit ciblé du 8 novembre
+
+| Critère de la mission | État | Preuve |
+|---|---|---|
+| Trois assistants originaux préservés | VALIDÉ | browser-rag-check.json : recherches réelles, sources PDF et comparaison |
+| Quatrième assistant visible | VALIDÉ | browser-hybrid-check.json : navigation Assistant hybride |
+| Trois collections interrogées, même mode | VALIDÉ | tests paramétrés des deux modes ; 130 nouvelles lignes réelles |
+| RRF réel et configurable dans le service | VALIDÉ | tests rangs/poids, audit indépendant des scores de fusion |
+| Doublons documentaires regroupés | VALIDÉ | intersection/max longueur ≥70 %, tests articles/documents ; audit des sorties réelles |
+| Références, hiérarchie, contexte et provenance | VALIDÉ | représentants originaux préservés, IDs/rangs/cosinus des contributeurs, lien PDF navigateur |
+| Hybrid Baseline | VALIDÉ | 65 questions réelles et navigation navigateur |
+| Hybrid Contextualized | VALIDÉ | 65 questions réelles et navigation navigateur |
+| Réponse Gemini Hybrid | VALIDÉ | browser-gemini-hybrid-real-check.json : véritable appel, français, citation loi 40-17/article 6/page 21 |
+| Retrieval-only indépendant de Gemini | VALIDÉ | benchmark et comparaison sans génération ; aucune dépendance à la clé pour chercher |
+| Quatre méthodes dans Comparison Lab | VALIDÉ | réponse API quatre stratégies et interface Chromium |
+| Note conventionnelle /100 | VALIDÉ | tests chiffrés connus, formule explicite et poids du service |
+| Scores issus de métriques réelles | VALIDÉ | historique compatible + 130 recherches Hybrid ; recalcul indépendant |
+| Absence de score individuel sans références | VALIDÉ | question libre API/UI testée, note absente, référence historique séparée |
+| Deux benchmarks Hybrid exécutés | VALIDÉ | benchmark c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2 : 130 lignes |
+| Graphiques et classement à quatre | VALIDÉ | huit configurations, valeurs UI comparées à l’API ; graphiques d’évaluation Hybrid corrigés |
+| Bug d’historique reproduit et corrigé | VALIDÉ | history-bug-reproduced.json ; ancienne question conservée/absence de création constatées avant correction |
+| Quatre historiques indépendants | VALIDÉ | hybrid-history-check.json : quatre méthodes et refus des méthodes incompatibles |
+| Persistance et ordre des messages | VALIDÉ | deux échanges, rôles et modes contrôlés dans PostgreSQL réel |
+| Réouverture, sources et citations | VALIDÉ | rechargement navigateur pour les quatre méthodes + véritable échange Hybrid Gemini |
+| Renommage, nouvelle conversation, suppression isolée | VALIDÉ | scénario Chromium par méthode, conversation B conservée après suppression A |
+| Échec de génération sans faux échange terminé | VALIDÉ | générateur en erreur, messages SQL inchangés ; politique atomique documentée |
+| Tests ciblés | VALIDÉ | 108 tests backend, trois scripts de QA et un parcours Gemini réel ; aucune erreur JavaScript finale |
+| Typecheck/build frontend | VALIDÉ | hybrid-frontend-build-final.log ; TypeScript strict, lint et build Next.js réussis |
+| Index et expériences préservés | VALIDÉ | listes Qdrant et hashes des deux benchmarks historiques identiques avant/après ; aucune ingestion |
+| Documentation mise à jour | VALIDÉ | README, architecture, pipeline, évaluation, suivi, vérifications, HYBRID_RAG.md |
+
+Portée : aucune certification juridique générale ni validation humaine indépendante. Les meilleures notes observées et IC bootstrap sont descriptifs. Un seul nouvel appel Gemini réel Hybrid ; les tests d’historique utilisent un générateur simulé clairement identifié. Aucune publication publique ni push GitHub dans cette mission.

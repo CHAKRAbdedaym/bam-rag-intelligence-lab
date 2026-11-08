@@ -54,3 +54,7 @@ Docker Compose regroupe six services et des volumes persistants. Les ports publi
 Le contrôleur scripts/complete_local_pipeline.py surveille un job existant, puis lance audit, recherches réelles, benchmarks et livraison scientifique. Son PID et les artefacts experiments/ servent de checkpoint ; ils doivent être comparés aux processus/RQ réels après interruption. Une mise à jour du frontend ou du backend pendant un calcul utilise --no-deps pour préserver le worker. L’image du worker est alignée une fois le traitement utile terminé.
 
 Les preuves courantes et blocages sont dans FINAL_VERIFICATION.md. Une génération simulée teste le code d’intégration sans valider Gemini ; une revue par agent ne devient pas une annotation humaine ; un audit de reconstruction ne certifie pas l’interprétation juridique. L’authentification multi-utilisateur et l’exposition publique ne font pas partie de ce mode local et doivent être conçues avant toute ouverture réseau.
+
+## Ensemble Hybrid
+
+`app/hybrid.py` réutilise les trois collections d’un mode avec une embedding partagée, regroupement par offsets et RRF. Aucun nouvel index physique. `scientific_scores.py` fournit la convention /100 et sélectionne des snapshots compatibles ; `/scientific-scores` expose le classement. L’historique existant conserve modes/messages/sources et dernière activité dans les payloads SQL, sans migration destructive. Voir HYBRID_RAG.md.

@@ -69,7 +69,7 @@ def test_comparison_separate_pipelines(monkeypatch):
         json={"question": "Question commune", "mode": "contextualized", "top_k": 3},
     )
     assert r.status_code == 200
-    assert {c[1] for c in calls} == {"fixed", "recursive", "semantic"}
+    assert {c[1] for c in calls} == {"fixed", "recursive", "semantic", "hybrid"}
     assert all(c[0] == "Question commune" and c[2] == "contextualized" and c[3] == 3 for c in calls)
 
 

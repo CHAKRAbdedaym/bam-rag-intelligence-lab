@@ -8,6 +8,7 @@ const methods: Record<string, string> = {
   fixed: 'Fixe',
   recursive: 'Récursif',
   semantic: 'Sémantique',
+  hybrid: 'Hybride',
 };
 const modes: Record<string, string> = { baseline: 'Original', contextualized: 'Enrichi' };
 const metrics: Record<string, string> = {

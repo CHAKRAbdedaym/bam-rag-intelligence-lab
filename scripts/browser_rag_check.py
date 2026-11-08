@@ -25,10 +25,11 @@ with sync_playwright() as p:
   page.get_by_role('button',name='Fermer',exact=True).click();checks.append(name+' : recherche et source PDF')
  page.locator('aside').get_by_role('button',name='Comparaison',exact=True).click()
  page.get_by_role('heading',name='Comparaison',level=1,exact=True).wait_for()
- page.get_by_role('button',name='Comparer les trois méthodes',exact=True).click()
+ page.get_by_label('Votre question en français').fill(question)
+ page.get_by_role('button',name='Comparer les quatre méthodes',exact=True).click()
  page.get_by_role('heading',name='Analyse des sources',exact=True).wait_for(timeout=120000)
- assert page.locator('button.source').count()==15
- page.screenshot(path='experiments/comparison-real-desktop.png',full_page=True);checks.append('comparaison trois recherches, 15 sources')
+ assert page.locator('button.source').count()==20
+ page.screenshot(path='experiments/comparison-real-desktop.png',full_page=True);checks.append('comparaison quatre stratégies, 20 sources')
  page.locator('aside').get_by_role('button',name='Évaluation scientifique',exact=True).click()
  page.get_by_role('button',name='Charger les derniers résultats enregistrés',exact=True).click()
  page.locator('table').first.locator('tbody tr').first.wait_for(timeout=60000)
