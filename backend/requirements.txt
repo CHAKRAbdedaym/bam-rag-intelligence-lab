@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy>=2
+psycopg[binary]
+alembic
+pymupdf
+numpy
+qdrant-client>=1.15,<1.16
+redis
+rq
+google-genai
+sentence-transformers
+pydantic-settings
+pytest
+httpx

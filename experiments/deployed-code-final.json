@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "services": "a961aaeaefd15fdedc1fd9efe6428a482e590ee9f46b71db98e4fdf399b5de1d",
+    "reporting": "ca86e6cf71684d941a5ac88e61d417bf1e8beaa1250ee47864ecf20f1e1f2737",
+    "experiments": "80adec66536d3d3ccdcce1b91ed6fc8db2a2cc76954eb12b60b884a3c22c05d7",
+    "main": "e05a70104051b75782b5e10e6cbda8ab01eadf7bd401b1bb31a0790cd8c0b06a",
+    "rag": "e02e4a8032bd7761be071e3fa05f9cfccfafb03b05a9b023cc5c57a35c9d69e5"
+  },
+  "worker": {
+    "services": "a961aaeaefd15fdedc1fd9efe6428a482e590ee9f46b71db98e4fdf399b5de1d",
+    "reporting": "ca86e6cf71684d941a5ac88e61d417bf1e8beaa1250ee47864ecf20f1e1f2737",
+    "experiments": "80adec66536d3d3ccdcce1b91ed6fc8db2a2cc76954eb12b60b884a3c22c05d7",
+    "main": "e05a70104051b75782b5e10e6cbda8ab01eadf7bd401b1bb31a0790cd8c0b06a",
+    "rag": "e02e4a8032bd7761be071e3fa05f9cfccfafb03b05a9b023cc5c57a35c9d69e5"
+  },
+  "urls": {
+    "http://127.0.0.1:3000": 200,
+    "http://127.0.0.1:8000/docs": 200,
+    "http://127.0.0.1:8000/openapi.json": 200,
+    "http://127.0.0.1:8000/api/v1/readiness": 200
+  }
+}

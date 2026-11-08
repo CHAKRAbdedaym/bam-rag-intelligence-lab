@@ -1,0 +1,12 @@
+{
+  "action": "Enregistrement RQ du worker vivant restauré via worker_registration.register",
+  "job_id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+  "job_heartbeat": "2026-11-07 21:57:52.741104+00:00",
+  "process_verified_alive": true,
+  "job_resubmitted": false,
+  "worker_restarted": false,
+  "execution_index_restored": true,
+  "execution_metadata_recovered_from_job": true,
+  "created_at_source": "job.started_at",
+  "live_execution_heartbeat": "2026-11-07 21:59:24.680059+00:00"
+}

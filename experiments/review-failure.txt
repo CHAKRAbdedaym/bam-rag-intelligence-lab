@@ -1,0 +1,64 @@
+ESPACE DE RECHERCHE / Évaluation scientifique
+BANK AL-MAGHRIB · INTELLIGENCE DOCUMENTAIRE
+Évaluation scientifique
+
+Explorez les textes. Comparez les approches. Mesurez les résultats.
+
+Protocole reproductible
+Recherche évaluée
+Vectorielle de référence
+Parents et voisins · couverture du contexte
+Charger les derniers résultats enregistrésConsulter et sélectionner les questions
+
+Six configurations, mêmes questions validées, mêmes embeddings et même Top-K. Les passages sources communs définissent la pertinence.
+
+Top-K
+Lancer le benchmark
+
+Évaluation des réponses générées
+
+Grille distincte des métriques de retrieval. Lisez la réponse et ses passages avant de noter chaque dimension de 0 (insatisfaisant) à 4 (entièrement satisfait). L’absence de note reste une absence de jugement.
+
+Ces notes sont des jugements déclarés par leur auteur, sans validation indépendante. Elles ne prouvent pas automatiquement une vérité juridique ni la supériorité d’une méthode.
+
+Réponse à examiner
+Sélectionner une réponse
+Contrôle navigateur historique simulé · réponse 2
+Auteur du jugement
+Pertinence de la réponse
+Non évalué
+0 / 4
+1 / 4
+2 / 4
+3 / 4
+4 / 4
+Fidélité aux sources
+Non évalué
+0 / 4
+1 / 4
+2 / 4
+3 / 4
+4 / 4
+Couverture des éléments attendus
+Non évalué
+0 / 4
+1 / 4
+2 / 4
+3 / 4
+4 / 4
+Exactitude des citations
+Non évalué
+0 / 4
+1 / 4
+2 / 4
+3 / 4
+4 / 4
+Absence d’affirmations non supportées
+Non évalué
+0 / 4
+1 / 4
+2 / 4
+3 / 4
+4 / 4
+Justification et limites
+Enregistrer le jugement

@@ -1,0 +1,9 @@
+{
+  "api": "TestClient r\u00e9el avec PostgreSQL",
+  "benchmark_id": "a456f5fc-6043-4c8d-a1a6-3d1900462055",
+  "questions": 12,
+  "measurements": 72,
+  "pages": 23,
+  "bytes": 354151,
+  "actual_stored_data": true
+}

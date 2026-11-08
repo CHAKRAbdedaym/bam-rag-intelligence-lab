@@ -1,0 +1,892 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Rapport scientifique BAM RAG</title>
+<style>body{font:15px system-ui;max-width:1100px;margin:40px auto;padding:20px;color:#203b31}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd8d0;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.bar{margin:12px 0}.bar span{display:inline-block;width:240px}meter{width:250px}@media print{body{margin:0}details{display:block}}</style>
+<h1>BAM RAG Intelligence Lab</h1><p>Rapport calculé à partir des résultats persistés. Corpus fourni : édition fin 2023.</p>
+<h2>Objectif et méthodologie</h2><p>Comparer le découpage fixe, récursif et sémantique, puis l’effet de la contextualisation avec des embeddings, pages, questions et Top-K identiques. Top-K : 5.</p>
+<h2>Algorithmes</h2><p>Fixe : fenêtres de tokens avec chevauchement. Récursif : séparateurs hiérarchisés. Sémantique : ruptures de similarité entre phrases et tailles bornées. Original et contexte enrichi sont conservés séparément.</p>
+<h2>Données de référence</h2><p>65 questions retenues ; 0 questions hors périmètre explicitement exclues.</p><ol><li>En matière de dimension genre, distinguez la périodicité du reporting à l’organe d’administration de celle de la publication des réalisations. — Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante</li><li>Pour un réseau d’investisseurs providentiels, comment déposer électroniquement le dossier et quel délai court pour l’avis sur le dossier complet ? — Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante</li><li>Quel délai est accordé à la Commission pour l’avis sur un dossier complet de réseau d’investisseurs providentiels ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Le dossier de déclaration d’un réseau d’investisseurs providentiels peut-il être déposé électroniquement ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Quel système permet aux entreprises CFC de démontrer le respect des conditions d’octroi du statut ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Qui tient la liste des entreprises bénéficiant du statut CFC et où est-elle publiée ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>À quelle périodicité les établissements publient-ils leurs réalisations en matière d’équité entre les genres ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>À quelle fréquence minimale le reporting sur la dimension genre est-il soumis à l’organe d’administration ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Quelle distinction la circulaire 2/G/10 fait-elle entre les informations positives et négatives de crédit ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Dans le service de centralisation des risques, que désignent les informations positives ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>À quelles catégories de dépôts la circulaire 2/G/11 réserve-t-elle les intérêts créditeurs ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Qui supporte les frais des dépositaires centraux pour les titres remis en garantie à Bank Al-Maghrib ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Quelles mesures de vigilance restent applicables au compte ouvert depuis l’étranger avant la présentation du client ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Pour une ouverture de compte depuis l’étranger, d’où doit provenir la première opération au crédit ? — Passage du PDF relu par l’agent ; aucune annotation humaine indépendante</li><li>Quels moyens de réalisation du projet sont cités dans le dossier d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le projet d’agrément doit-il préciser son organigramme ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel processus relatif aux conflits d’intérêt doit figurer dans la gouvernance du projet ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelles informations sont attendues sur les administrateurs indépendants dans le dossier d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Dans le dossier d’agrément, faut-il présenter les activités externalisées ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Que peut faire la banque en cas de désaccord entre les co-titulaires sur le fonctionnement du compte ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Comment sont répartis les avoirs à la clôture du compte collectif sauf accord écrit contraire ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quels événements peuvent entraîner la clôture d’un compte collectif dans le passage étudié ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelle responsabilité des co-titulaires est prévue pour le solde débiteur d’un compte collectif ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel est l’effet de l’annulation d’un mandat réciproque dans un compte collectif ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Sous quelles signatures le compte collectif fonctionne-t-il en l’absence de mandat ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Comment les intéressés demandent-ils le fonctionnement d’un compte collectif sous signatures séparées ou conjointes ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelles formes individuelles ou collectives peut prendre un compte à vue selon ce passage ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Qui supporte les frais de publication du jugement dans le passage sur la protection du consommateur ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le retrait de mandats arrête-t-il nécessairement l’action menée pour les consommateurs ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Un consommateur peut-il retirer à tout moment le mandat visé à l’article 158 ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le mandat de représentation du consommateur prévu dans ce passage est-il gratuit ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelle sanction d’émission Bank Al-Maghrib peut-elle appliquer à un émetteur de certificats de dépôt non conforme ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Les certificats de dépôt peuvent-ils être remboursés par anticipation ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel avis est exigé pour une émission de sukuk destinée aux investisseurs résidents ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel droit les certificats de sukuk représentent-ils dans le recueil ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quels titres de créances un FPCT peut-il émettre dans le passage relatif à la titrisation ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Bank Al-Maghrib peut-elle exiger une transmission plus fréquente des états de solvabilité ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelle périodicité de transmission des états du coefficient de solvabilité est prévue à l’article 28 de ce passage ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel facteur de soutien est prévu pour les exigences en fonds propres couvrant les créances sur TPE ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le dossier d’agrément doit-il décrire la protection des données personnelles ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel horizon stratégique est mentionné dans la présentation du projet d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelles informations relatives aux bénéficiaires effectifs sont demandées dans le dossier d’agrément ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Où la décision de retrait d’agrément est-elle publiée selon l’article 53 ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quels délais d’inactivité peuvent motiver un retrait d’agrément selon l’article 52 ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Qui prononce le retrait de l’agrément d’un établissement de crédit ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel délai maximum est prévu pour l’avis motivé du conseil de la concurrence ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Que fait Bank Al-Maghrib si une demande d’agrément risque de violer les règles de concentration économique ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le conseil approuve-t-il le rapport annuel destiné à Sa Majesté le Roi ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel avis est prévu pour les instruments adaptés aux banques participatives dans les missions du conseil ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Le conseil intervient-il dans la fixation du ratio et de la rémunération des réserves obligatoires ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel organe fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Selon l’article 9 du statut, quelles propriétés des systèmes de paiement la Banque doit-elle surveiller ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quelle mission de surveillance bancaire est décrite à l’article 8 du statut ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Selon l’article 7 du statut, quel est le rôle de la Banque sur le marché monétaire ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel est l’objectif principal de Bank Al-Maghrib dans le statut ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Quel privilège la Banque exerce-t-elle sur les billets et pièces ayant cours légal ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Selon le statut, où la Banque peut-elle établir des succursales et agences ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>Dans le statut de Bank Al-Maghrib, où se trouve le siège de la Banque ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li><li>À quelle date le recueil est-il mis à jour ? — Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine</li></ol>
+<h2>Définition des métriques</h2><p>Version : source-coverage-v3. Les archives version 2 utilisaient une précision de passages non redondants ; ne pas comparer directement cette colonne avec la version 3.</p><p>Pertinence sur passages source avec couverture minimale de 50 %. En version 3, Précision@K compte les chunks distincts pertinents ; la précision non redondante est conservée séparément. Le rappel et le nDCG reposent sur les passages de référence distincts pour éviter de récompenser plusieurs fois le même passage. MRR : inverse du premier rang pertinent ; nDCG : gain actualisé normalisé. Les latences incluent l’embedding de requête et l’accès vectoriel. Une couverture source ne garantit pas l’exactitude d’une réponse générée.</p>
+<h2>Résultats mesurés</h2><h3>Original</h3><table><tr><th>Mesure</th><th>Fixe</th><th>Récursif</th><th>Sémantique</th></tr><tr><th>Précision@K</th><td>0.1385</td><td>0.1415</td><td>0.1415</td></tr><tr><th>Rappel@K</th><td>0.6769</td><td>0.6923</td><td>0.6923</td></tr><tr><th>MRR</th><td>0.591</td><td>0.6013</td><td>0.5844</td></tr><tr><th>nDCG@K</th><td>0.614</td><td>0.6257</td><td>0.6125</td></tr><tr><th>Taux de succès</th><td>0.6769</td><td>0.6923</td><td>0.6923</td></tr><tr><th>Couverture des caractères source</th><td>0.6731</td><td>0.6881</td><td>0.6885</td></tr><tr><th>Latence (ms)</th><td>29.7092</td><td>32.3579</td><td>24.6314</td></tr></table><h3>Enrichi</h3><table><tr><th>Mesure</th><th>Fixe</th><th>Récursif</th><th>Sémantique</th></tr><tr><th>Précision@K</th><td>0.1477</td><td>0.1508</td><td>0.1508</td></tr><tr><th>Rappel@K</th><td>0.7231</td><td>0.7385</td><td>0.7385</td></tr><tr><th>MRR</th><td>0.5633</td><td>0.5767</td><td>0.6082</td></tr><tr><th>nDCG@K</th><td>0.6027</td><td>0.6176</td><td>0.6402</td></tr><tr><th>Taux de succès</th><td>0.7231</td><td>0.7385</td><td>0.7385</td></tr><tr><th>Couverture des caractères source</th><td>0.7193</td><td>0.7343</td><td>0.7346</td></tr><tr><th>Latence (ms)</th><td>32.1918</td><td>28.3482</td><td>30.5037</td></tr></table>
+<h2>Graphique MRR</h2><div class="bar"><span>Fixe / Original</span><meter min="0" max="1" value="0.5910256410256411"></meter> 0.591</div><div class="bar"><span>Fixe / Enrichi</span><meter min="0" max="1" value="0.5633333333333334"></meter> 0.563</div><div class="bar"><span>Récursif / Original</span><meter min="0" max="1" value="0.6012820512820513"></meter> 0.601</div><div class="bar"><span>Récursif / Enrichi</span><meter min="0" max="1" value="0.5766666666666667"></meter> 0.577</div><div class="bar"><span>Sémantique / Original</span><meter min="0" max="1" value="0.5843589743589743"></meter> 0.584</div><div class="bar"><span>Sémantique / Enrichi</span><meter min="0" max="1" value="0.6082051282051283"></meter> 0.608</div><h2>Analyse appariée</h2><pre>[
+  {
+    &quot;a&quot;: [
+      &quot;fixed&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;fixed&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: 0.027692307692307697,
+    &quot;ci95&quot;: [
+      -0.08308974358974358,
+      0.12770512820512817
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;fixed&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;recursive&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: -0.010256410256410258,
+    &quot;ci95&quot;: [
+      -0.05897435897435899,
+      0.028205128205128206
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;fixed&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;semantic&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: 0.006666666666666666,
+    &quot;ci95&quot;: [
+      -0.009230769230769232,
+      0.029756410256410185
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;fixed&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;recursive&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: -0.013333333333333336,
+    &quot;ci95&quot;: [
+      -0.061544871794871794,
+      0.032051282051282055
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;fixed&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;semantic&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: -0.04487179487179488,
+    &quot;ci95&quot;: [
+      -0.09487179487179488,
+      -0.001025641025641028
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;recursive&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;recursive&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: 0.02461538461538462,
+    &quot;ci95&quot;: [
+      -0.07923717948717948,
+      0.1248782051282051
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;recursive&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;semantic&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: 0.016923076923076926,
+    &quot;ci95&quot;: [
+      -0.021538461538461538,
+      0.06153846153846154
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;recursive&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;semantic&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: -0.031538461538461536,
+    &quot;ci95&quot;: [
+      -0.08358974358974358,
+      0.02333333333333333
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  },
+  {
+    &quot;a&quot;: [
+      &quot;semantic&quot;,
+      &quot;baseline&quot;
+    ],
+    &quot;b&quot;: [
+      &quot;semantic&quot;,
+      &quot;contextualized&quot;
+    ],
+    &quot;questions&quot;: 65,
+    &quot;mrr_difference&quot;: -0.023846153846153843,
+    &quot;ci95&quot;: [
+      -0.11360897435897437,
+      0.06564102564102563
+    ],
+    &quot;interpretation&quot;: &quot;Différence descriptive ; comparaisons multiples non corrigées.&quot;
+  }
+]</pre>
+<h2>Meilleurs scores observés par mode</h2><p>Les égalités sont conservées ; ce classement descriptif ne démontre pas une supériorité générale.</p><pre>[
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;precision_at_k&quot;,
+    &quot;value&quot;: 0.14153846153846153,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;recall_at_k&quot;,
+    &quot;value&quot;: 0.6923076923076923,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;mrr&quot;,
+    &quot;value&quot;: 0.6012820512820513,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;ndcg&quot;,
+    &quot;value&quot;: 0.625716015234805,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;hit_rate&quot;,
+    &quot;value&quot;: 0.6923076923076923,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;source_character_coverage&quot;,
+    &quot;value&quot;: 0.6884917551584218,
+    &quot;methods&quot;: [
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;metric&quot;: &quot;latency_ms&quot;,
+    &quot;value&quot;: 24.63141275384959,
+    &quot;methods&quot;: [
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;precision_at_k&quot;,
+    &quot;value&quot;: 0.15076923076923077,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;recall_at_k&quot;,
+    &quot;value&quot;: 0.7384615384615385,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;mrr&quot;,
+    &quot;value&quot;: 0.6082051282051283,
+    &quot;methods&quot;: [
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;ndcg&quot;,
+    &quot;value&quot;: 0.6402441712630355,
+    &quot;methods&quot;: [
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;hit_rate&quot;,
+    &quot;value&quot;: 0.7384615384615385,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;,
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;source_character_coverage&quot;,
+    &quot;value&quot;: 0.734645601312268,
+    &quot;methods&quot;: [
+      &quot;semantic&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  },
+  {
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;metric&quot;: &quot;latency_ms&quot;,
+    &quot;value&quot;: 28.348191030790286,
+    &quot;methods&quot;: [
+      &quot;recursive&quot;
+    ],
+    &quot;interpretation&quot;: &quot;Meilleur score observé dans ce mode ; aucune supériorité générale démontrée.&quot;
+  }
+]</pre>
+<h2>Résultats par type de question</h2><pre>[
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 173.0157510000936
+  },
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 19.190798999716208
+  },
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 14.899765000336629
+  },
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 13.227452000137419
+  },
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 11.912487000245164
+  },
+  {
+    &quot;question_type&quot;: &quot;contextual&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 1,
+    &quot;precision_at_k&quot;: 0.0,
+    &quot;recall_at_k&quot;: 0.0,
+    &quot;mrr&quot;: 0.0,
+    &quot;ndcg&quot;: 0.0,
+    &quot;hit_rate&quot;: 0.0,
+    &quot;source_character_coverage&quot;: 0.0,
+    &quot;latency_ms&quot;: 17.037510999671213
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.16666666666666666,
+    &quot;recall_at_k&quot;: 0.8333333333333334,
+    &quot;mrr&quot;: 0.7916666666666666,
+    &quot;ndcg&quot;: 0.8025774794642881,
+    &quot;hit_rate&quot;: 0.8333333333333334,
+    &quot;source_character_coverage&quot;: 0.8333333333333334,
+    &quot;latency_ms&quot;: 49.71548983329891
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.16666666666666666,
+    &quot;recall_at_k&quot;: 0.8333333333333334,
+    &quot;mrr&quot;: 0.7222222222222222,
+    &quot;ndcg&quot;: 0.75,
+    &quot;hit_rate&quot;: 0.8333333333333334,
+    &quot;source_character_coverage&quot;: 0.8333333333333334,
+    &quot;latency_ms&quot;: 24.59613116665575
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.16666666666666666,
+    &quot;recall_at_k&quot;: 0.8333333333333334,
+    &quot;mrr&quot;: 0.7916666666666666,
+    &quot;ndcg&quot;: 0.8025774794642881,
+    &quot;hit_rate&quot;: 0.8333333333333334,
+    &quot;source_character_coverage&quot;: 0.8333333333333334,
+    &quot;latency_ms&quot;: 62.69847983336755
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.18333333333333335,
+    &quot;recall_at_k&quot;: 0.9166666666666666,
+    &quot;mrr&quot;: 0.736111111111111,
+    &quot;ndcg&quot;: 0.7827324383928644,
+    &quot;hit_rate&quot;: 0.9166666666666666,
+    &quot;source_character_coverage&quot;: 0.9166666666666666,
+    &quot;latency_ms&quot;: 17.700070750000425
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.16666666666666666,
+    &quot;recall_at_k&quot;: 0.8333333333333334,
+    &quot;mrr&quot;: 0.7916666666666666,
+    &quot;ndcg&quot;: 0.8025774794642881,
+    &quot;hit_rate&quot;: 0.8333333333333334,
+    &quot;source_character_coverage&quot;: 0.8333333333333334,
+    &quot;latency_ms&quot;: 27.947907666581767
+  },
+  {
+    &quot;question_type&quot;: &quot;factual&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 12,
+    &quot;precision_at_k&quot;: 0.18333333333333335,
+    &quot;recall_at_k&quot;: 0.9166666666666666,
+    &quot;mrr&quot;: 0.861111111111111,
+    &quot;ndcg&quot;: 0.875,
+    &quot;hit_rate&quot;: 0.9166666666666666,
+    &quot;source_character_coverage&quot;: 0.9166666666666666,
+    &quot;latency_ms&quot;: 50.7847879999872
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.25,
+    &quot;ndcg&quot;: 0.3467132018086354,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 22.01512950000506
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.5,
+    &quot;ndcg&quot;: 0.4598603945740938,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 14.185989999987214
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.25,
+    &quot;ndcg&quot;: 0.3467132018086354,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 16.63792000022113
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.5,
+    &quot;ndcg&quot;: 0.5,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 17.318775499916228
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.25,
+    &quot;ndcg&quot;: 0.3467132018086354,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 17.394252500025686
+  },
+  {
+    &quot;question_type&quot;: &quot;multi_passage&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 2,
+    &quot;precision_at_k&quot;: 0.2,
+    &quot;recall_at_k&quot;: 0.5,
+    &quot;mrr&quot;: 0.5,
+    &quot;ndcg&quot;: 0.4598603945740938,
+    &quot;hit_rate&quot;: 0.5,
+    &quot;source_character_coverage&quot;: 0.5,
+    &quot;latency_ms&quot;: 18.66803050006638
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.132,
+    &quot;recall_at_k&quot;: 0.66,
+    &quot;mrr&quot;: 0.5683333333333332,
+    &quot;ndcg&quot;: 0.5917065065186137,
+    &quot;hit_rate&quot;: 0.66,
+    &quot;source_character_coverage&quot;: 0.6550392817059483,
+    &quot;latency_ms&quot;: 22.349308219972954
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.14400000000000002,
+    &quot;recall_at_k&quot;: 0.72,
+    &quot;mrr&quot;: 0.5389999999999999,
+    &quot;ndcg&quot;: 0.5851551330918794,
+    &quot;hit_rate&quot;: 0.72,
+    &quot;source_character_coverage&quot;: 0.7150392817059483,
+    &quot;latency_ms&quot;: 34.994984579998345
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.136,
+    &quot;recall_at_k&quot;: 0.68,
+    &quot;mrr&quot;: 0.5816666666666667,
+    &quot;ndcg&quot;: 0.606943696661472,
+    &quot;hit_rate&quot;: 0.68,
+    &quot;source_character_coverage&quot;: 0.6745454545454546,
+    &quot;latency_ms&quot;: 26.05417312001009
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.14400000000000002,
+    &quot;recall_at_k&quot;: 0.72,
+    &quot;mrr&quot;: 0.5529999999999999,
+    &quot;ndcg&quot;: 0.5950364040222827,
+    &quot;hit_rate&quot;: 0.72,
+    &quot;source_character_coverage&quot;: 0.7145454545454545,
+    &quot;latency_ms&quot;: 31.647331300027872
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.136,
+    &quot;recall_at_k&quot;: 0.68,
+    &quot;mrr&quot;: 0.5596666666666666,
+    &quot;ndcg&quot;: 0.5897992138794245,
+    &quot;hit_rate&quot;: 0.68,
+    &quot;source_character_coverage&quot;: 0.6750392817059483,
+    &quot;latency_ms&quot;: 24.379318900018916
+  },
+  {
+    &quot;question_type&quot;: &quot;non_renseigne&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 50,
+    &quot;precision_at_k&quot;: 0.14400000000000002,
+    &quot;recall_at_k&quot;: 0.72,
+    &quot;mrr&quot;: 0.564,
+    &quot;ndcg&quot;: 0.6039230068589824,
+    &quot;hit_rate&quot;: 0.72,
+    &quot;source_character_coverage&quot;: 0.7150392817059483,
+    &quot;latency_ms&quot;: 26.378996920002464
+  }
+]</pre>
+<h2>Effet de la récupération hiérarchique</h2><p>Comparaison de la couverture des graines et du contexte étendu dans le budget enregistré. Les mesures absentes des archives ne sont pas remplacées par zéro.</p><pre>[
+  {
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1107.4641195692145,
+    &quot;retrieval_with_expansion_ms&quot;: 1137.1733087845732,
+    &quot;seed_context_tokens&quot;: 1581.8153846153846,
+    &quot;expanded_context_tokens&quot;: 2282.876923076923,
+    &quot;coverage_difference&quot;: 0.03076923076923077,
+    &quot;baseline_context_coverage&quot;: 0.676923076923077,
+    &quot;expanded_reference_coverage&quot;: 0.7076923076923077
+  },
+  {
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1148.8614048769355,
+    &quot;retrieval_with_expansion_ms&quot;: 1181.053183061543,
+    &quot;seed_context_tokens&quot;: 1548.8307692307692,
+    &quot;expanded_context_tokens&quot;: 2254.923076923077,
+    &quot;coverage_difference&quot;: 0.0,
+    &quot;baseline_context_coverage&quot;: 0.7230769230769231,
+    &quot;expanded_reference_coverage&quot;: 0.7230769230769231
+  },
+  {
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1103.9347403845916,
+    &quot;retrieval_with_expansion_ms&quot;: 1136.2926791384639,
+    &quot;seed_context_tokens&quot;: 1448.323076923077,
+    &quot;expanded_context_tokens&quot;: 2287.3384615384616,
+    &quot;coverage_difference&quot;: 0.015384615384615385,
+    &quot;baseline_context_coverage&quot;: 0.6923076923076923,
+    &quot;expanded_reference_coverage&quot;: 0.7076923076923077
+  },
+  {
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1049.9758423846217,
+    &quot;retrieval_with_expansion_ms&quot;: 1078.324033415412,
+    &quot;seed_context_tokens&quot;: 1477.246153846154,
+    &quot;expanded_context_tokens&quot;: 2282.2,
+    &quot;coverage_difference&quot;: 0.015384615384615385,
+    &quot;baseline_context_coverage&quot;: 0.7384615384615385,
+    &quot;expanded_reference_coverage&quot;: 0.7538461538461538
+  },
+  {
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1083.6926935692572,
+    &quot;retrieval_with_expansion_ms&quot;: 1108.3241063231073,
+    &quot;seed_context_tokens&quot;: 1529.5692307692307,
+    &quot;expanded_context_tokens&quot;: 2288.6,
+    &quot;coverage_difference&quot;: 0.015384615384615385,
+    &quot;baseline_context_coverage&quot;: 0.6923076923076923,
+    &quot;expanded_reference_coverage&quot;: 0.7076923076923077
+  },
+  {
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;questions&quot;: 65,
+    &quot;expansion_ms&quot;: 1105.6818402307515,
+    &quot;retrieval_with_expansion_ms&quot;: 1136.1855459845942,
+    &quot;seed_context_tokens&quot;: 1513.6461538461538,
+    &quot;expanded_context_tokens&quot;: 2272.769230769231,
+    &quot;coverage_difference&quot;: 0.0,
+    &quot;baseline_context_coverage&quot;: 0.7384615384615385,
+    &quot;expanded_reference_coverage&quot;: 0.7384615384615385
+  }
+]</pre>
+<h2>Limites et conclusion</h2><p>Résultat non concluant pour une supériorité générale : échantillon non représentatif et comparaisons multiples non corrigées.</p><p>Références positives relues par l’agent ou validées dans l’interface ; elles ne sont pas présentées comme annotations humaines. Le dataset ne représente pas uniformément toutes les parties. Aucune évaluation générative humaine n’est déduite de ces mesures.</p>
+<details><summary>Configuration exacte et versions des index</summary><p>La distribution complète des tailles est disponible dans l’export JSON ; ses statistiques descriptives figurent ici. Les durées d’indexation incluent les effets du cache partagé et ne sont pas des coûts à froid comparables.</p><pre>[
+  {
+    &quot;collection&quot;: &quot;bam_20e6f5a80f341acb75d5af24a8a63e65&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4565,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 72.3074732669993,
+    &quot;preprocessing_seconds&quot;: 4.355233210999359,
+    &quot;model_loading_seconds&quot;: 54.870246009000766,
+    &quot;chunking_seconds&quot;: 34.32836543099984,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-07T16:48:10.675396+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_20e6f5a80f341acb75d5af24a8a63e65&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4565,
+      &quot;min&quot;: 3,
+      &quot;median&quot;: 128.0,
+      &quot;p90&quot;: 500.0,
+      &quot;max&quot;: 502
+    }
+  },
+  {
+    &quot;collection&quot;: &quot;bam_89df69fdc081749227c74179b054cefc&quot;,
+    &quot;method&quot;: &quot;fixed&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4565,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 1209.1901757289997,
+    &quot;preprocessing_seconds&quot;: 7.158235085000342,
+    &quot;model_loading_seconds&quot;: 28.730174614000134,
+    &quot;chunking_seconds&quot;: 35.208470163999664,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-07T17:16:09.922429+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_89df69fdc081749227c74179b054cefc&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4565,
+      &quot;min&quot;: 3,
+      &quot;median&quot;: 128.0,
+      &quot;p90&quot;: 500.0,
+      &quot;max&quot;: 502
+    }
+  },
+  {
+    &quot;collection&quot;: &quot;bam_0036ea4426c91dd4755495ca78827d29&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4635,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 112.41835075699998,
+    &quot;preprocessing_seconds&quot;: 11.396296296999992,
+    &quot;model_loading_seconds&quot;: 29.084193914000025,
+    &quot;chunking_seconds&quot;: 35.064820768999994,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-07T17:56:55.785052+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_0036ea4426c91dd4755495ca78827d29&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4635,
+      &quot;min&quot;: 3,
+      &quot;median&quot;: 131.0,
+      &quot;p90&quot;: 443.60000000000036,
+      &quot;max&quot;: 500
+    }
+  },
+  {
+    &quot;collection&quot;: &quot;bam_9e51079be3eded857aa679b71a3a2b08&quot;,
+    &quot;method&quot;: &quot;recursive&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4635,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 1080.5909233769999,
+    &quot;preprocessing_seconds&quot;: 6.01097953200042,
+    &quot;model_loading_seconds&quot;: 16.58013421599935,
+    &quot;chunking_seconds&quot;: 31.664066409999577,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-07T21:04:10.122518+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_9e51079be3eded857aa679b71a3a2b08&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4635,
+      &quot;min&quot;: 3,
+      &quot;median&quot;: 131.0,
+      &quot;p90&quot;: 443.60000000000036,
+      &quot;max&quot;: 500
+    }
+  },
+  {
+    &quot;collection&quot;: &quot;bam_ecf22621e71bd02ac08c7e7933027e52&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;baseline&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4853,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 750.0138262749997,
+    &quot;preprocessing_seconds&quot;: 6.892233342999816,
+    &quot;model_loading_seconds&quot;: 27.122405875999902,
+    &quot;chunking_seconds&quot;: 234.654042829,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-08T13:56:25.420241+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_ecf22621e71bd02ac08c7e7933027e52&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4853,
+      &quot;min&quot;: 1,
+      &quot;median&quot;: 123.0,
+      &quot;p90&quot;: 463.0,
+      &quot;max&quot;: 501
+    }
+  },
+  {
+    &quot;collection&quot;: &quot;bam_29a0bc5f995bfcda004b04db765aeb4b&quot;,
+    &quot;method&quot;: &quot;semantic&quot;,
+    &quot;mode&quot;: &quot;contextualized&quot;,
+    &quot;document_id&quot;: &quot;cfbf4811c431ea2f7ed2c386f3beb130&quot;,
+    &quot;count&quot;: 4853,
+    &quot;model&quot;: &quot;intfloat/multilingual-e5-base&quot;,
+    &quot;model_revision&quot;: &quot;d128750597153bb5987e10b1c3493a34e5a4502a&quot;,
+    &quot;semantic_threshold&quot;: 0.72,
+    &quot;semantic_min_tokens&quot;: 100,
+    &quot;semantic_window&quot;: 1,
+    &quot;dimension&quot;: 768,
+    &quot;pages&quot;: 1268,
+    &quot;seconds&quot;: 826.5711812290001,
+    &quot;preprocessing_seconds&quot;: 6.892233342999816,
+    &quot;model_loading_seconds&quot;: 27.122405875999902,
+    &quot;chunking_seconds&quot;: 234.654042829,
+    &quot;cache_policy&quot;: &quot;persistent shared; fixed, recursive, semantic; baseline then contextualized&quot;,
+    &quot;indexed_at&quot;: &quot;2026-11-08T14:10:12.220974+00:00&quot;,
+    &quot;embedding_policy&quot;: &quot;window-mean-v1&quot;,
+    &quot;chunking_version&quot;: &quot;multipage-v2&quot;,
+    &quot;hierarchy_version&quot;: &quot;legal-headings-v3&quot;,
+    &quot;status&quot;: &quot;ready&quot;,
+    &quot;size&quot;: 500,
+    &quot;overlap&quot;: 100,
+    &quot;id&quot;: &quot;bam_29a0bc5f995bfcda004b04db765aeb4b&quot;,
+    &quot;token_statistics&quot;: {
+      &quot;count&quot;: 4853,
+      &quot;min&quot;: 1,
+      &quot;median&quot;: 123.0,
+      &quot;p90&quot;: 463.0,
+      &quot;max&quot;: 501
+    }
+  }
+]</pre></details></html>

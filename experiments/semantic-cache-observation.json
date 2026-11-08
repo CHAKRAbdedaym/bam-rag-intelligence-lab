@@ -1,0 +1,8 @@
+{
+  "observed_at": "2026-11-08T13:46:30.243230+00:00",
+  "sentence_occurrences": 17464,
+  "unique_sentence_embeddings": 13454,
+  "cached_sentence_embeddings": 13454,
+  "missing_sentence_embeddings": 0,
+  "scope": "Phrases du corpus complet selon frontières juridiques courantes et méthode sémantique ; présence des fichiers uniquement, aucune validation de collection et aucune estimation du temps restant."
+}

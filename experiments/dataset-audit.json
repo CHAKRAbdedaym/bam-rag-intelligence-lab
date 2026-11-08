@@ -1,0 +1,57 @@
+{
+  "excluded_unbound_question_ids": [
+    "85fa71a1-071f-47e7-8df1-542d418d14b2"
+  ],
+  "questions": 65,
+  "reference_count": 67,
+  "all_offsets_checked": true,
+  "independent_human_validation_claimed": false,
+  "near_duplicates_to_review": [],
+  "parts": [
+    {
+      "title": "STATUT DE BANK AL-MAGHRIB",
+      "questions": 11
+    },
+    {
+      "title": "CADRE RELATIF AUX ETABLISSEMENTS DE CREDITS ET ORGANISMES ASSIMILES",
+      "questions": 19
+    },
+    {
+      "title": "LUTTE CONTRE LE BLANCHIMENT DES CAPITAUX ET LE FINANCEMENT DU TERRORISME",
+      "questions": 2
+    },
+    {
+      "title": "INSTRUMENTS DE POLITIQUE MONETAIRE ET PROGRAMMES DE REFINANCEMENT",
+      "questions": 2
+    },
+    {
+      "title": "TAUX D’INTERET",
+      "questions": 1
+    },
+    {
+      "title": "MARCHES DES TITRES, MONETAIRE ET DE CHANGE ET DE COTATION DE DEVISES ETRANGERES",
+      "questions": 7
+    },
+    {
+      "title": "RELATIONS ETABLISSEMENTS DE CREDIT / CLIENTELE",
+      "questions": 12
+    },
+    {
+      "title": "SERVICES D’INFORMATION FINANCIERE FOURNIS AU PUBLIC ET AUX TIERS",
+      "questions": 2
+    },
+    {
+      "title": "INCLUSION FINANCIERE",
+      "questions": 3
+    },
+    {
+      "title": "PLACES FINANCIERES",
+      "questions": 2
+    },
+    {
+      "title": "CADRE RELATIF AU FINANCEMENT COLLABORATIF",
+      "questions": 3
+    }
+  ],
+  "limits": "Références positives relues par l’agent, répartition inégale ; les exemples sans référence validée sont exclus."
+}

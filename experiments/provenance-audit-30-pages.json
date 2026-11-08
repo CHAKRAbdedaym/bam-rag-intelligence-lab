@@ -1,0 +1,120 @@
+{
+  "indexes": [
+    {
+      "collection": "bam_48767f2f12ef14bf0780459d920c6b23",
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages_requested": 30,
+      "chunks_checked": 84,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 167623,
+      "payload_json_utf8_bytes": 478700,
+      "dense_float32_vector_bytes": 258048,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    },
+    {
+      "collection": "bam_6c40d20e17b91066181040bd9a589df8",
+      "method": "semantic",
+      "mode": "baseline",
+      "pages_requested": 30,
+      "chunks_checked": 84,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 167623,
+      "payload_json_utf8_bytes": 478700,
+      "dense_float32_vector_bytes": 258048,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    },
+    {
+      "collection": "bam_9440f571e0c211b5dc43af36a5746a46",
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages_requested": 30,
+      "chunks_checked": 78,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 182227,
+      "payload_json_utf8_bytes": 497344,
+      "dense_float32_vector_bytes": 239616,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    },
+    {
+      "collection": "bam_3ecb458b207af2467203374a6d1c6e66",
+      "method": "recursive",
+      "mode": "baseline",
+      "pages_requested": 30,
+      "chunks_checked": 78,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 182227,
+      "payload_json_utf8_bytes": 497344,
+      "dense_float32_vector_bytes": 239616,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    },
+    {
+      "collection": "bam_e33314882a68d3a3a46bf688bfd2e6d3",
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages_requested": 30,
+      "chunks_checked": 74,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 175750,
+      "payload_json_utf8_bytes": 480700,
+      "dense_float32_vector_bytes": 227328,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    },
+    {
+      "collection": "bam_f183344de435b45fafacf3d41441e5c9",
+      "method": "fixed",
+      "mode": "baseline",
+      "pages_requested": 30,
+      "chunks_checked": 74,
+      "covered_pages": 29,
+      "first_source_page": 1,
+      "last_source_page": 30,
+      "pages_without_chunks": [
+        18
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 175750,
+      "payload_json_utf8_bytes": 480700,
+      "dense_float32_vector_bytes": 227328,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque."
+    }
+  ],
+  "all_source_offsets_checked": true,
+  "disk_cost_measured": false
+}

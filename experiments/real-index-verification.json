@@ -1,0 +1,85 @@
+{
+  "indexes": {
+    "fixed_baseline": {
+      "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+      "indexed_pages": 1268,
+      "chunks": 4565,
+      "latency_ms": 122.73772399976224,
+      "pages": [
+        516,
+        84,
+        21,
+        20,
+        516
+      ]
+    },
+    "fixed_contextualized": {
+      "collection": "bam_89df69fdc081749227c74179b054cefc",
+      "indexed_pages": 1268,
+      "chunks": 4565,
+      "latency_ms": 52.858619000289764,
+      "pages": [
+        21,
+        515,
+        722,
+        21,
+        22
+      ]
+    },
+    "recursive_baseline": {
+      "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+      "indexed_pages": 1268,
+      "chunks": 4635,
+      "latency_ms": 73.51973499999076,
+      "pages": [
+        516,
+        559,
+        706,
+        21,
+        20
+      ]
+    },
+    "recursive_contextualized": {
+      "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+      "indexed_pages": 1268,
+      "chunks": 4635,
+      "latency_ms": 72.64464799982306,
+      "pages": [
+        21,
+        515,
+        21,
+        22,
+        23
+      ]
+    },
+    "semantic_baseline": {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "indexed_pages": 1268,
+      "chunks": 4853,
+      "latency_ms": 66.88578800003597,
+      "pages": [
+        516,
+        21,
+        339,
+        20,
+        5
+      ]
+    },
+    "semantic_contextualized": {
+      "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+      "indexed_pages": 1268,
+      "chunks": 4853,
+      "latency_ms": 43.962918000033824,
+      "pages": [
+        21,
+        515,
+        722,
+        21,
+        22
+      ]
+    }
+  },
+  "benchmark_id": "a4fb4e73-26a3-4c76-ab77-664933344ee7",
+  "questions": 65,
+  "hierarchical_benchmark_id": "880a6130-e19b-4840-a46e-e46e0f11f042"
+}

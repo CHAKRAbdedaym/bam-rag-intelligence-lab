@@ -1,0 +1,19 @@
+services:
+  backend:
+    environment:
+      HF_HUB_OFFLINE: "1"
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.offline
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.offline
+    environment:
+      HF_HUB_OFFLINE: "1"
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.offline
+      additional_contexts:
+        frontend_deps: ./frontend/node_modules

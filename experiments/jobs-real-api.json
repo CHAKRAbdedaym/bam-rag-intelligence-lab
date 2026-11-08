@@ -1,0 +1,45 @@
+[
+  {
+    "id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+    "type": "index",
+    "status": "started",
+    "progress": {
+      "stage": "recursive / baseline",
+      "done": 3360,
+      "total": 4635,
+      "resume_count": 3,
+      "resumed_at": "2026-11-07T16:54:39.570871+00:00",
+      "previous_progress": {
+        "stage": "fixed / contextualized",
+        "done": 3136,
+        "total": 4565
+      }
+    },
+    "pages_requested": 1268,
+    "state_origin": "redis"
+  },
+  {
+    "id": "ce822cae-df51-4d06-8cd1-608aff7cd69e",
+    "type": "index",
+    "status": "finished",
+    "progress": {},
+    "pages_requested": 30,
+    "state_origin": "postgres_only"
+  },
+  {
+    "id": "e1c267c6-c51d-43cb-b7ae-d4a918299dd2",
+    "type": "index",
+    "status": "finished",
+    "progress": {},
+    "pages_requested": 30,
+    "state_origin": "postgres_only"
+  },
+  {
+    "id": "e8d9045f-6b21-49b7-acfc-ee98fad429c8",
+    "type": "index",
+    "status": "stopped",
+    "progress": {},
+    "pages_requested": 30,
+    "state_origin": "redis"
+  }
+]

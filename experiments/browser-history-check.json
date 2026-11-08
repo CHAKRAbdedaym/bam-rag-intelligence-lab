@@ -1,0 +1,13 @@
+{
+  "retrieval": "real",
+  "database": "PostgreSQL réel",
+  "generation": "réponse de test synthétique",
+  "gemini_called": false,
+  "reopen_after_reload": true,
+  "roles_separated": true,
+  "citations_pdf_page": 21,
+  "declared_answer_review_persisted": true,
+  "method_isolation": true,
+  "deletion_clears_messages": true,
+  "page_errors": []
+}

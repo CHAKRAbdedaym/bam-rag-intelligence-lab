@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Découpage fixe : recherche et source PDF",
+    "Découpage récursif : recherche et source PDF",
+    "Découpage sémantique : recherche et source PDF",
+    "comparaison trois recherches, 15 sources",
+    "graphiques latences, distribution des tokens et tableau de construction réels",
+    "benchmark enregistré, 390 mesures et graphique",
+    "rapport HTML réel",
+    "rapport PDF réel téléchargé depuis le navigateur",
+    "résultats responsive 768",
+    "résultats responsive 390"
+  ],
+  "page_errors": [],
+  "gemini_called": false
+}

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "question vide interdite",
+    "index absent, erreur 409 simulée",
+    "proxy indisponible, erreur HTML 502 simulée",
+    "connexion refusée simulée, message français",
+    "Gemini absent, réponse 409 simulée",
+    "erreur de génération NDJSON simulée",
+    "connexion de chat refusée simulée, message français"
+  ],
+  "injected_errors": true,
+  "gemini_called": false,
+  "page_errors": []
+}

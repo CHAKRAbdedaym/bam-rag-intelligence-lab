@@ -1,0 +1,15 @@
+{
+  "file": "benchmark-download.pdf",
+  "pages": 18,
+  "bytes": 368281,
+  "all_metrics_and_sections_visible": {
+    "Meilleurs scores observés": true,
+    "Résultats par type de question": true,
+    "Effet de la récupération hiérarchique": true,
+    "Non mesuré": true,
+    "Taux de succès": true,
+    "Couverture des caractères source": true,
+    "Latence (ms)": true
+  },
+  "gemini_real_call": false
+}

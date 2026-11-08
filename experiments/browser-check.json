@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "dashboard",
+    "Découpage fixe",
+    "Découpage récursif",
+    "Découpage sémantique",
+    "Comparaison",
+    "Explorateur documentaire",
+    "Évaluation scientifique",
+    "Paramètres",
+    "retrieval réel sur index actif",
+    "responsive 768",
+    "responsive 390"
+  ],
+  "page_errors": []
+}

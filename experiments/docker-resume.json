@@ -1,0 +1,6 @@
+{
+  "job_id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+  "status": "queued",
+  "resume_count": 2,
+  "reason": "DATA_DIR et EMBEDDING_CACHE explicites dans le conteneur"
+}

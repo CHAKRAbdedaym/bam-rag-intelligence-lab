@@ -1,0 +1,74 @@
+[
+  {
+    "id": "9e1a0fc70dfb1bf0e05beba5c472afe5",
+    "question": "Pour un réseau d’investisseurs providentiels, comment déposer électroniquement le dossier et quel délai court pour l’avis sur le dossier complet ?",
+    "references": [
+      {
+        "page": 1220,
+        "start": 627,
+        "end": 906,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+      },
+      {
+        "page": 1221,
+        "start": 1483,
+        "end": 1744,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+      }
+    ],
+    "passages": [
+      "Le dossier de la demande de déclaration du réseau d’investisseurs providentiels\n                          est déposé auprès du secrétariat de la Commission instituée par l’article 4 ci-\n                          après. Ce dossier peut être déposé également par voie électronique.",
+      "La commission rend son avis et le soumet à l’autorité gouvernementale\nchargée des finances, dans un délai de 25 jours ouvrables, à compter de la\ndate de réception par son secrétariat du dossier complet de la demande de\ndéclaration prévu à l’article 3 ci-dessus."
+    ],
+    "validated": true,
+    "dataset": "source-review-diversity-v2",
+    "question_type": "multi_passage",
+    "validation_method": "Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante"
+  },
+  {
+    "id": "393c90772f8106851baf32e7df768cad",
+    "question": "En matière de dimension genre, distinguez la périodicité du reporting à l’organe d’administration de celle de la publication des réalisations.",
+    "references": [
+      {
+        "page": 1173,
+        "start": 895,
+        "end": 1074,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+      },
+      {
+        "page": 1173,
+        "start": 1125,
+        "end": 1347,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+      }
+    ],
+    "passages": [
+      "Un reporting retraçant les éléments visés aux articles 13 et 14 sont transmis\nrégulièrement à l’organe de direction et soumis, au moins 2 fois par an, à\nl’organe d’administration.",
+      "Les établissements procèdent, annuellement, à  la publication de leurs\npratiques et réalisations en matière de promotion de l’équité entre les genres,\nde l’inclusion financière et de l’autonomisation économique des femmes."
+    ],
+    "validated": true,
+    "dataset": "source-review-diversity-v2",
+    "question_type": "multi_passage",
+    "validation_method": "Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante"
+  },
+  {
+    "id": "8a7ae9667c1036ec21c4c31c0105dd6f",
+    "question": "Quel est le taux directeur annoncé par Bank Al-Maghrib en novembre 2026 ?",
+    "references": [],
+    "validated": false,
+    "dataset": "challenge-examples-v1",
+    "question_type": "hors_perimetre_temporel",
+    "validation_method": "Exemple de difficulté proposé ; aucun passage de vérité terrain validé",
+    "expected_behavior": "Signaler la limite du corpus ou demander une précision ; ne pas inventer de référence"
+  },
+  {
+    "id": "d1f5e53ce44e9f0847f84f077937e8e6",
+    "question": "Dans ce recueil, quelle obligation vise « cet établissement » sans autre indication de texte ou d’article ?",
+    "references": [],
+    "validated": false,
+    "dataset": "challenge-examples-v1",
+    "question_type": "ambiguite_sans_referent",
+    "validation_method": "Exemple de difficulté proposé ; aucun passage de vérité terrain validé",
+    "expected_behavior": "Signaler la limite du corpus ou demander une précision ; ne pas inventer de référence"
+  }
+]

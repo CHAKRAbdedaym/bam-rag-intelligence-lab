@@ -1,0 +1,17 @@
+{
+  "backend": {
+    "command": "PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q",
+    "passed": 76,
+    "failed": 0,
+    "seconds": 2.42
+  },
+  "browser": {
+    "scripts": 10,
+    "all_passed": true,
+    "artifact": "browser-suite.json",
+    "additional_real_worker_roundtrip": "browser-benchmark-job-check.json",
+    "total_verified_scripts": 11
+  },
+  "scientific_rows_independently_checked": 780,
+  "gemini_real_generation_verified": false
+}

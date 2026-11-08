@@ -1,0 +1,15 @@
+{
+  "job_id": "69e37eea-2d02-4342-814b-86ce359a8b77",
+  "benchmark_id": "104485a8-7594-462d-b2fb-c0719102b115",
+  "full_corpus_pages": 1268,
+  "questions": 1,
+  "configurations": 1,
+  "real_worker_execution": true,
+  "metrics_match_full_reference_experiment": true,
+  "postgres_persistence": true,
+  "dashboard_and_exports_updated": true,
+  "temporary_test_record_removed": true,
+  "page_errors": [],
+  "gemini_real_call": false,
+  "cleanup_verified": true
+}

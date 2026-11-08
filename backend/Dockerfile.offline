@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.lock .
+RUN --mount=type=bind,source=wheelhouse,target=/wheels pip install --no-index --find-links=/wheels -r requirements.lock
+ENV HF_HOME=/app/data/models/huggingface
+ENV DATA_DIR=/app/data
+ENV EMBEDDING_CACHE=/app/data/processed/embeddings
+COPY app app
+COPY migrations migrations
+COPY alembic.ini .
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]

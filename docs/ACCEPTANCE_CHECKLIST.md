@@ -1,0 +1,75 @@
+# Audit d’acceptation final — 8 novembre 2026
+
+**APPLICATION FONCTIONNELLE AVEC LIMITATIONS.** VALIDÉ signifie uniquement le périmètre vérifié ci-dessous. Les états historiques sont conservés dans ACCEPTANCE_CHECKLIST_HISTORY.md. Aucun état ne certifie la justesse juridique de toutes les interprétations ou une annotation humaine indépendante.
+
+| Exigence | État | Preuve dans experiments/ ou périmètre |
+|---|---|---|
+| PDF original, 1268 pages, édition fin 2023 | VALIDÉ | fichier conservé ; extraction-audit.json |
+| Extraction complète texte/blocs/pages | VALIDÉ | pages.json, 18 pages sans texte, correspondance source |
+| Nettoyage conservateur et mapping de lecture | VALIDÉ | browser-reading-view-check.json ; texte brut conservé, césures ambiguës/tableaux non réécrits |
+| Hiérarchie détectée et persistée | VALIDÉ | onze parties, 3871 articles ; module heuristique et confiance déclarée |
+| Parents, articles et références cohérents | VALIDÉ | provenance-audit-1268-pages.json, 28106 chunks ; chaînes persistées sans cycle |
+| Métadonnées inconnues nulles | VALIDÉ | tests de hiérarchie et contexte ; aucun niveau manquant inventé |
+| Passages et articles multipages | VALIDÉ | tests de reconstruction et microscope article multipage |
+| ContextEnricher local et original préservé | VALIDÉ | contexte déterministe exact vérifié dans les six index |
+| Fixed-size réel | VALIDÉ | 4565 chunks complets par mode, tokens/overlap/configuration |
+| Recursive réel | VALIDÉ | 4635 chunks complets par mode, séparateurs hiérarchisés |
+| Semantic réel | VALIDÉ | 4853 chunks complets par mode, embeddings de phrases et ruptures |
+| Six configurations complètes | VALIDÉ | verification-1268-pages.json ; aucune collection partielle publiée comme complète |
+| Provenance exhaustive et couverture | VALIDÉ | 28106 chunks, zéro caractère alphanumérique extrait omis par collection |
+| Embeddings E5 et vecteurs compatibles | VALIDÉ | modèle/révision figés, 768 dimensions, Cosine, politiques versionnées |
+| Cache persistant/idempotence/reprise | VALIDÉ | même job terminé, reprise 6, caches réutilisés ; corruption et doublons testés |
+| Six index queryables/cohorte compatible | VALIDÉ | verification-1268-pages.json et parcours navigateur complets |
+| Retrieval vectoriel/filtres/Top-K | VALIDÉ | intégration réelle Qdrant et trois assistants |
+| Parents/voisins distincts, budget commun | VALIDÉ | D réel, 390 lignes, budgets revérifiés indépendamment |
+| Dashboard et statistiques réelles | VALIDÉ | browser-check.json et browser-rag-check.json |
+| Interface française et navigation | VALIDÉ | onze scripts contrôlés, aucune erreur JavaScript non gérée |
+| Responsive 768/390, clair/sombre, clavier | VALIDÉ | browser-check, microscope et synthèse ; périmètre de base, pas de certification WCAG |
+| Trois assistants et collections distinctes | VALIDÉ | trois recherches réelles sur cohorte complète |
+| Conversations CRUD et isolation | VALIDÉ | PostgreSQL, navigateur, suppression/renommage/réouverture |
+| Historique, rôles, sources et citations réouvertes | VALIDÉ | browser-history-check.json ; génération synthétique explicitement identifiée |
+| Suivi conversationnel | VALIDÉ | quatre messages persistés, dernières questions utilisateur reprises, réponses antérieures exclues des sources |
+| Reformulation linguistique avancée | PARTIEL | le contexte est une concaténation des questions précédentes ; aucune capacité avancée revendiquée |
+| SDK Gemini, streaming, erreurs, retries | VALIDÉ | tests avec mocks et intégration Redis/PostgreSQL ; NDJSON réel côté application |
+| Authentification/modèle Gemini | VALIDÉ | gemini-check.json : clé acceptée et modèle disponible |
+| Génération Gemini réelle gratuite | BLOQUÉ | plan/quota non établis par les accès disponibles ; aucune génération facturable tentée |
+| Réponses françaises et fidélité Gemini réelle | BLOQUÉ | dépend du test génératif réel ; mocks et contrôle d’IDs ne constituent pas cette preuve |
+| Citations et alertes de support | VALIDÉ | identifiants effectivement fournis, liens PDF, alertes lexicales ; absence de certification sémantique générale |
+| Comparaison trois pipelines | VALIDÉ | même question/configuration, 15 sources, temps et contexte ; mode sans génération opérationnel |
+| Sources communes/exclusives par offsets | VALIDÉ | test et navigateur ; ne confond pas page commune et passage commun |
+| Réponses Gemini côte à côte réelles | BLOQUÉ | intégration implémentée, service génératif réel non validé |
+| PDF.js, pages, recherche et texte | VALIDÉ | browser-pdf-check.json, PDF original et page 21 |
+| Microscope page/plage/section/article | VALIDÉ | offsets exacts, multipage, recalcul explicitement indiqué |
+| Dataset diversifié et source-grounded | VALIDÉ | dataset-audit.json : 65 questions, 67 références, onze parties, zéro paire proche au seuil 0,85 |
+| Annotation humaine indépendante | BLOQUÉ | aucune revue indépendante disponible ; revue agent clairement déclarée |
+| Défis négatifs/ambigus certifiés | PARTIEL | deux exemples non validés ; exclus des métriques positives |
+| Correction/validation des références | VALIDÉ | API offsets, interface et import portable avec contrôles |
+| Precision/Recall/MRR/nDCG/Hit Rate | VALIDÉ | tests chiffrés et recalcul indépendant des 780 lignes |
+| Couverture des passages et caractères | VALIDÉ | intervalles source communs ; pas de pertinence calculée uniquement par IDs de chunks |
+| Latences, durée, distributions et volume logique | VALIDÉ | mesures persistées, graphiques et audit ; coût disque physique non revendiqué |
+| Expérience A | VALIDÉ | trois méthodes originales, 65 questions, collections complètes |
+| Expérience B | VALIDÉ | trois méthodes enrichies, mêmes questions et configurations |
+| Expérience C | VALIDÉ | comparaisons appariées des deux modes ; A/B/C partagent 390 mesures |
+| Expérience D | VALIDÉ | 390 mesures, couverture/temps/tokens sous budget 2500 |
+| Conclusion fondée sur mesures/limites | VALIDÉ | SCIENTIFIC_RESULTS.md ; classements descriptifs, résultat global non concluant |
+| Laboratoire, choix, historique, graphiques | VALIDÉ | browser-benchmark-history-check et browser-scientific-summary-check |
+| Lancement UI → API → Redis/RQ → SQL → graphiques | VALIDÉ | browser-benchmark-job-check.json : vrai worker, mesure réelle sur index complet, fixture temporaire supprimée |
+| Exports CSV/JSON/HTML/PDF | VALIDÉ | rapports complets, téléchargement navigateur et CSV comparé à PostgreSQL |
+| Grille d’évaluation générative déclarative | VALIDÉ | cinq notes et snapshot enregistrés ; aucune note humaine certifiée inventée |
+| Évaluation réelle de réponses Gemini | BLOQUÉ | dépendance à la génération et à une annotation indépendantes |
+| Six services et connexions | VALIDÉ | tous healthy ; dix contrôles d’intégration réels |
+| Docker Compose, volumes, Redis AOF | VALIDÉ | restauration réelle sans perte ; redis-migration.json |
+| Alembic | VALIDÉ | 001 (head), migrations au démarrage |
+| Code réellement déployé | VALIDÉ | deployed-code-final.json, SHA-256 backend et worker identiques aux sources |
+| Extraction d’une installation vierge | VALIDÉ | vrais PDF temporaires, cache maître complet et réutilisation ; aucune version indexée existante changée |
+| Import du dataset dans Docker | VALIDÉ | dataset-docker-import.log : 67 questions, statuts conservés |
+| Installation physique sur un autre PC | IMPLÉMENTÉ NON TESTÉ | guide fourni ; image/profil local et import Docker testés, autre machine indisponible |
+| Contrôle de concurrence | VALIDÉ | garde d’indexation, worker séquentiel, verrou de conversation pendant le flux |
+| Validation, erreurs, payloads, secrets | VALIDÉ | tests API, erreurs françaises, 256 Kio, scan des sources/bundles et staging |
+| Authentification publique | NON COMMENCÉ | hors périmètre local autorisé ; aucune application exposée publiquement |
+| Tests backend | VALIDÉ | 76 réussis, zéro échec dans la dernière suite |
+| Tests navigateur | VALIDÉ | dix scripts en suite complète + parcours supplémentaire de lancement réel de benchmark ; onze scripts au total |
+| Build/TypeScript strict/Ruff/formatage | VALIDÉ | builds Docker et 20 fichiers Python conformes |
+| Second audit indépendant | VALIDÉ | scientific-independent-audit.json : 780 lignes et exports revérifiés, puis dernier parcours worker/UI |
+| Documentation française et partage | VALIDÉ | guides, architecture, algorithmes, métadonnées, rapport final et installation ami |
+| Push GitHub privé | PARTIEL | dépôt créé et auteur configuré ; preuve du SHA distant à enregistrer après push |

@@ -1,0 +1,13 @@
+{
+  "question": "À quelle date le recueil est-il mis à jour ?",
+  "references": [
+    {
+      "page": 1,
+      "start": 406,
+      "end": 435
+    }
+  ],
+  "validated": true,
+  "verification": "Couverture PDF page 1, contrôlée par pdftotext et API PyMuPDF",
+  "passage": "        Mis à jour à fin 2023"
+}

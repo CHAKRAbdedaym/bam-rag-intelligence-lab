@@ -1,0 +1,13 @@
+{
+  "benchmark_id": "fd45e85a-0b14-4994-8625-ca84c6a1e637",
+  "rows": 6,
+  "matches_recorded_summary": true,
+  "missing_historical_timings_not_invented": true,
+  "comparison_and_benchmark_exports_isolated": true,
+  "responsive_widths": [
+    768,
+    390
+  ],
+  "page_errors": [],
+  "gemini_real_call": false
+}

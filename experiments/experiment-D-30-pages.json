@@ -1,0 +1,8 @@
+{
+  "id": "736020bb-baf7-4fbd-85d1-45ddce8e7fbd",
+  "baseline_benchmark_id": "5d3fa1f7-c8aa-4374-8909-f2e5271efab0",
+  "questions": 12,
+  "rows": 72,
+  "mean_context_coverage_delta": 0.0,
+  "note": "Les métriques du classement vectoriel restent séparées de la couverture des sources ajoutées dans le budget de contexte."
+}

@@ -1,0 +1,10 @@
+{
+  "job_id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+  "previous_progress": {
+    "stage": "fixed / contextualized",
+    "done": 3136,
+    "total": 4565
+  },
+  "new_status": "queued",
+  "resume_count": 1
+}

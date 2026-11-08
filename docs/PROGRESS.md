@@ -1,0 +1,229 @@
+# Checkpoint courant — reprise du 7 novembre 2026
+
+**Projet en développement ; aucune validation globale annoncée.** Ce checkpoint remplace les états antérieurs.
+
+## Vérifié
+- PDF fourni : 1268 pages ; extraction brute complète persistée dans `data/processed/pages.json` et document enregistré dans PostgreSQL.
+- Hiérarchie revue : 11 grandes parties, 3871 articles détectés ; appels de notes distingués typographiquement des numéros d'articles. Audit corrigé dans `experiments/hierarchy-v3-audit.json`. Détection heuristique, pas de certification juridique exhaustive.
+- Chunks multipages avec reconstruction exacte depuis les offsets ; enrichissement déterministe séparé ; paramètres sémantiques exposés à l'API.
+- E5 `intfloat/multilingual-e5-base` réellement chargé sur CPU, dimension 768. Révision figée d128750597153bb5987e10b1c3493a34e5a4502a. Embeddings longs traités par fenêtres sans troncature silencieuse ; cache local.
+- PostgreSQL, Qdrant, Redis et worker répondent ; vrai job RQ de contrôle exécuté. Démarrage `scripts/start-local.sh` testé, Node 22.22.3 employé localement.
+- TypeScript strict, build Next.js et Ruff vérifiés ; tests backend dans `pytest.log` (contrôler le dernier nombre après modifications).
+- Navigation française et responsive 1440/768/390 vérifiés dans Chromium. PDF.js page 21, couche texte « Rabat » et recherche documentaire vérifiés. Captures et JSON dans experiments.
+- 50 questions avec références source relues par l'agent, offsets vérifiés ; `experiments/reviewed-questions.json`. Aucune annotation humaine revendiquée ; couverture thématique encore déséquilibrée.
+- Gemini : authentification et disponibilité du modèle vérifiées via la liste des modèles. Aucun appel de génération réel ; aucune dépense engagée. Secret dans `.env.local` ignoré, mode 600, jamais côté client.
+
+## État réel de la reprise
+- Les six index corrigés sur **30 pages** sont construits et vérifiés : fixe 74, récursif 78, sémantique 84 chunks par mode. Les anciens index aux métadonnées incorrectes sont conservés avec statut superseded et exclus des recherches actives.
+- Benchmark réel : 12 questions couvertes, 72 mesures. Les métriques version 3 distinguent précision des chunks et précision non redondante. Les anciens calculs restent archivés ; les recalculs indiquent explicitement qu'aucun retrieval n'a été refait (`metrics-v3-recalculation.json`).
+- Expérience D réellement exécutée : 72 mesures ; variation moyenne de couverture contextuelle 0 sur cet échantillon. Ce résultat n'établit aucune conclusion générale.
+- Les six services tournent maintenant dans Docker, avec contrôles de santé. Le worker Docker a exécuté worker_health avec succès. Les chemins DATA_DIR et EMBEDDING_CACHE ont été corrigés pour le conteneur et le PDF servi a été comparé au fichier fourni.
+- Construction hors réseau Python à partir des 97 archives publiques déjà téléchargées ; frontend construit à partir des dépendances locales. Commandes : `docker compose -f docker-compose.yml -f docker-compose.offline.yml build`, puis `up -d --no-build` avec les mêmes fichiers.
+- **46 tests backend réussis**. Une corruption réelle de cache NPY vide a été détectée : les entrées invalides sont désormais mises à l'écart et recalculées, et les écritures sont synchronisées avant renommage atomique. Les index complets vérifiés sont conservés lors d'une reprise.
+- L'indexation des **1268 pages** est en cours, job `8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64`. Le fixe/baseline complet a déjà 4565 chunks ; le fixe/enrichi est en traitement. **Le corpus complet n'est pas encore validé dans les six configurations.**
+- Les parcours réels de recherche, comparaison, tableaux et exports ont été ouverts dans Chromium. Deux débordements responsive ont été identifiés et corrigés ; le dernier retest doit être confirmé dans `browser-rag-check.json`. Ne pas déclarer ce parcours complet validé tant que cet artefact n'existe pas.
+
+Le contrôleur `scripts/complete_local_pipeline.py --resume-job 8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64` surveille la reprise et ne lance les vérifications finales du corpus qu'après succès du job. Son PID est dans `experiments/pipeline-controller.pid`. Lire `experiments/pipeline-state.json` et le statut RQ réel : le fichier d'état peut être ancien après une interruption.
+
+## Reprise précise
+1. Vérifier que les processus de l'application et du contrôleur sont vivants ; lire pipeline-state.json et les journaux. Ne pas soumettre un doublon d'indexation.
+2. Si le contrôleur est interrompu, inspecter le statut RQ et les collections avant de relancer. Les caches et identifiants rendent la réexécution idempotente. Le script de contrôleur attend le job contenu dans index-start.json : l'actualiser uniquement pour une nouvelle demande réelle.
+3. Après l'indexation du sous-ensemble, contrôler les résultats du script verify_real_indexes.py ; aucun embedding simulé dans ce script. Mesures et benchmarks sont persistés dans PostgreSQL.
+4. Le backend et le frontend sont maintenant des conteneurs indépendants du worker. Une mise à jour API peut recréer uniquement le backend ; ne pas recréer le worker pendant un job utile. Les collections actives sont choisies par cohortes complètes de six pour conserver un périmètre comparable pendant la réindexation.
+5. Les parcours retrieval/comparaison/microscope/benchmarks sont vérifiés sur les index réels. Contrôler maintenant les ajouts graphiques et la réouverture des historiques avec rôles et citations, puis les cas d’erreur navigateur. Le build concerné est docker-history-build.log.
+6. Revoir les 50 références, diversifier les parties et ajouter des questions multipassages, ambiguës et sans réponse. La revue agent n'équivaut pas à un corpus de référence annoté par des experts.
+7. Terminer les éléments partiels de la checklist : nettoyage traçable, évaluation générative, généralisation de l’expérience D au corpus complet, graphiques de distribution et latences, couverture complète des tests, migrations relationnelles plus spécialisées si nécessaire.
+8. Refaire l'audit d'acceptation et les tests après chaque correction ; ne pas remplacer les preuves par un build réussi.
+
+Aucun push ni déploiement public. La clé n'est pas à recopier dans les journaux, rapports ou commandes de diagnostic affichant l'environnement.
+
+## Suite de cette reprise
+- Six politiques Docker `unless-stopped` appliquées sans recréer le worker actif. Un redémarrage de machine n’a pas été provoqué.
+- Vérification des index renforcée : cohorte active complète, collection fixée pour chaque recherche, option `--pages` pour interdire la validation d’un mauvais périmètre.
+- Graphiques réels de latence et de distribution de tokens ajoutés ; cache et périmètre actif explicités. La durée de construction est présentée avec sa portée exacte.
+- Historique corrigé : rôles séparés, sources propres à chaque réponse, citations restaurées après réouverture, suppression vidant la conversation affichée. Script `browser_history_check.py` avec réponse synthétique identifiée, sans appel Gemini. Artefact historique à nouveau réussi, avec grille de jugement enregistrée et données synthétiques supprimées.
+- Les anciens états erronés de la checklist et de FINAL_VERIFICATION ont été remplacés par des preuves et limites actuelles.
+
+- `browser-errors-check.json` : six cas injectés (question vide, index absent, erreur proxy HTML, réseau refusé, Gemini absent, erreur NDJSON), messages français et aucune génération distante.
+- Nouvelle grille de jugement déclaratif à cinq dimensions, snapshots des sources et auteur ; deux nouveaux tests backend, total 45 réussis. Build et test navigateur de cette extension en cours, sans nouvelle annotation scientifique revendiquée.
+- Contrôle d’exposition du secret : scripts/check_secret_exposure.py, permissions 600 et absence dans les fichiers inspectés ; aucune valeur secrète écrite dans les résultats.
+
+## Audit de provenance renforcé
+
+`scripts/audit_real_provenance.py` a contrôlé tous les 472 chunks des six index actifs sur 30 pages : reconstruction exacte, bornes/pages/identités et couverture de tous les caractères alphanumériques extraits. Aucun caractère alphanumérique omis. Le script mesure les volumes logiques des payloads et vecteurs, sans les présenter comme occupation disque. Il est appelé par la vérification finale du pipeline complet. Un contrôle séparé des deux collections fixes complètes a vérifié 9130 chunks (`provenance-audit-full-fixed.json`) ; il ne prouve pas la disponibilité des quatre autres collections complètes.
+
+- L’audit complet des deux collections fixes a été régénéré avec le calcul d’union des plages : **4565 chunks par mode, zéro caractère alphanumérique extrait omis** sur les 1268 pages demandées. Les pages sans texte sont indiquées explicitement. Ce contrôle exhaustif ne dépend pas d’un modèle simulé et ne charge aucun embedding.
+
+## Extension validée de l’évaluation
+
+Le parcours `browser_history_check.py` est à nouveau réussi après correction des noms accessibles des sélecteurs. Il inclut maintenant l’enregistrement réel d’un jugement synthétique avec instantané des sources et auteur. L’artefact `browser-history-check.json` contient `declared_answer_review_persisted: true` ; les données de test ont été supprimées. La capture montre une réponse explicitement synthétique, pas un appel Gemini.
+
+## Ajout en cours de contrôle
+
+Suivi des jobs dans les paramètres après rechargement, via GET /api/v1/jobs : état Redis réel ou état PostgreSQL archivé clairement distingués. Aucun nouveau traitement n’est lancé par ce suivi. Le modèle Gemini configuré est également affiché. Test unitaire ajouté ; build `docker-jobs-build.log`, parcours `scripts/browser_jobs_check.py` à exécuter après déploiement ciblé du backend et frontend. Ne pas recréer le worker.
+
+Le contrôle final lancé par le contrôleur après réussite des six collections complètes exécutera désormais également D (expansion hiérarchique, budget 2500 tokens), après le benchmark vectoriel A/B/C, sur les mêmes questions et index figés. Les identifiants ne sont écrits qu’après les calculs. Aucun benchmark complet, vectoriel ou hiérarchique, n’est annoncé comme déjà exécuté.
+
+## Dernier état vérifié du suivi
+
+`browser-jobs-check.json` : statut Redis réel du job complet, progression visible après rechargement, largeur 390, aucune erreur JavaScript et aucun POST de soumission. Le contrôle API réel est conservé dans jobs-real-api.json. Un doublon de route ancien/nouveau a été détecté par Ruff/OpenAPI et supprimé ; le test OpenAPI transforme désormais cet avertissement en échec. **46 tests réussis sans avertissement**, Ruff et formatage réussis.
+
+Une régression navigateur séquentielle est en cours via `scripts/browser_suite.py`, sur l’image frontend incluant les erreurs de connexion du chat en français. Lire browser-suite.json et les journaux suite-browser_*.log avant d’annoncer la réussite des sept scripts. Les traitements GPU/CPU, les services et le contrôleur complet continuent indépendamment.
+
+## Reprise après redémarrage de l’environnement à 17:47 UTC
+
+Les six conteneurs ont redémarré. Le contrôleur et la suite navigateur avaient disparu ; le statut RQ réel était failed/AbandonedJobError, sans worker exécutant le job. Redis avait retrouvé une progression plus ancienne depuis son snapshot. Le même job a été remis en file via resume_index.py (resume_count 4), sans nouvelle identité ni suppression des index. Les caches et les deux collections fixes prêtes sont réutilisés.
+
+Le contrôleur et la suite navigateur ont été relancés en processus détachés ; PID dans pipeline-controller.pid et browser-suite.pid. Le premier parcours de navigation est à nouveau réussi. Ne pas se fier à l’ancien pipeline-state.json en cas de nouvel arrêt : comparer systématiquement avec RQ et les workers vivants.
+
+Redis AOF a été activé sur le service courant : aof_enabled=1, aof_rewrite_in_progress=0, aof_last_write_status=ok. **Cette activation à chaud n’ajoute pas un volume et ne modifie pas la commande de démarrage existante.** La persistance après recréation/redémarrage reste à finaliser et tester ; ne pas annoncer une garantie durable complète. Aucun benchmark complet n’a été annoncé ni simulé.
+
+## Régression terminée après la dernière reprise
+
+Les **sept scripts** de `browser_suite.py` sont réussis, `browser-suite.json` indique all_passed=true et gemini_real_call=false : navigation, RAG/comparaison/graphiques/exports, PDF.js, microscope, historique et grille déclarative, suivi des jobs, erreurs. Le dernier script vérifie **sept cas d’erreur injectés**, dont la connexion de chat interrompue avec message français. Aucune erreur JavaScript non gérée. Les données synthétiques de conversations/jugements ont été supprimées.
+
+Le job complet reprend désormais recursive/baseline à partir du cache ; les deux collections fixes complètes restent conservées après vérification. Le contrôleur est vivant et attend le résultat avant audit et benchmarks complets. Les prochaines actions sont : terminer récursif original/enrichi puis sémantique original/enrichi ; vérifier les six collections et tous les offsets ; exécuter A/B/C et D complets ; traiter les éléments partiels de la checklist. Aucun appel Gemini réel ni conclusion de gagnant n’est revendiqué.
+
+Précision Redis : Docker inspect révèle un **volume anonyme existant sur /data**. Il ne s’agit donc pas d’une absence totale de volume. L’AOF a été activé à chaud ; il reste à fixer explicitement le volume dans Compose et l’option appendonly au démarrage, puis tester la reprise sans perturber ce job actif. Ne pas supprimer le volume anonyme ni recréer Redis sans conservation explicite de ses fichiers.
+
+## Finalisation demandée — microscope étendu
+
+Ajout de la sélection par plage de caractères et par nœud section/article. Les fragments portent un source_start ; le moteur restitue les offsets dans la page originale et conserve les métadonnées des parents. Le comportement des pages entières reste inchangé. Trois nouveaux tests vérifient les fragments pour chacun des trois algorithmes ; **49 tests backend réussis**. Construction Docker en cours dans docker-microscope-scopes-build.log. Le script browser_microscope_check.py vérifie désormais page, plage 200–800 et article multipage avec reconstruction depuis chaque page originale. Attendre ce test avant de valider cette extension. Le worker actif n’est pas recréé.
+
+Prochaine finalisation indépendante : export PDF serveur, persistance Redis explicite, nettoyage traçable, diversification des références et contrôles de concurrence. Les fonctions de contexte conversationnel et de support des affirmations restent des aides dont les limites doivent être explicites, sans prétendre à une certification juridique.
+
+## Microscope et PDF — preuves actuelles
+
+Microscope page/plage/article multipage validé dans Chromium : range_scope_verified et article_scope_verified true, texte reconstruit exactement depuis les pages originales ; aucun pageerror. Un premier essai à froid a échoué côté proxy ; l’API directe répondait 200. Le proxy Next.js est porté à 180 secondes pour ces traitements locaux coûteux (option vérifiée dans les types de la version installée).
+
+**50 tests backend réussis.** Export PDF serveur ajouté avec PyMuPDF Story, sans nouvelle dépendance ni service payant. Test API réel sur PostgreSQL : experiments/report-real.pdf, 23 pages pour le benchmark enregistré de 72 mesures ; pdf-export-verification.json. Le contrôle navigateur du téléchargement suit le build docker-pdf-export-build.log. Ne pas le déclarer validé avant l’artefact correspondant.
+
+## Reprise du 7 novembre, 20:42 UTC
+
+Le téléchargement PDF a réussi : dix contrôles dans browser-rag-check.json, aucune erreur JavaScript. Un redémarrage de l’environnement à 18:12 a de nouveau laissé le job en failed/AbandonedJobError ; aucun worker actif. Les caches et index sont présents. La persistance Redis est migrée pendant cet arrêt utile vers le volume explicite bam-rag-redis, avec copie à froid du volume anonyme original conservé. La commande Compose active désormais AOF et fsync everysec à chaque démarrage. Voir redis-migration.json. Vérifier la présence du job après recréation puis reprendre avec resume_index.py avant le contrôleur.
+
+## Persistance et vue de lecture
+
+La migration Redis vers bam-rag-redis est testée par recréation réelle : job retrouvé et AOF actif (redis-migration.json). Job repris, contrôleur détaché relancé. Aucun volume original supprimé. Readiness réelle : quatre dépendances opérationnelles.
+
+Ajout d’une vue de lecture conservatrice : espaces normalisés, tirets discrétionnaires retirés, correspondance source pour chaque caractère ; marges répétées signalées sans suppression, césures ambiguës conservées. Module preprocessing.py et tests dédiés. API documents/reading-view/{page} et composant explorateur intégrés ; build docker-reading-view-build.log et contrôle navigateur à compléter. Cette vue ne change pas les embeddings déjà calculés et ne prétend pas corriger automatiquement les tableaux/césures ambiguës.
+
+## État de reprise exact
+
+Le contrôleur actuel est détaché (PID pipeline-controller.pid), job original inchangé, resume_count 5. Les index prêts sont vérifiés puis conservés ; le récursif enrichi a dépassé les embeddings précédemment en cache. Le build actuel peut être lent sous la charge CPU/RAM ; ne pas lancer plusieurs builds identiques ni un deuxième worker.
+
+Pour terminer la vue de lecture : attendre la fin réussie de docker-reading-view-build.log ; recréer seulement le frontend avec les deux fichiers Compose et --no-deps --no-build ; exécuter scripts/browser_reading_view_check.py ; mettre à jour la checklist avec son artefact. Le backend contenant l’endpoint a déjà été redémarré. Le PDF et le microscope étendu sont déjà validés par les artefacts cités.
+
+API de lecture vérifiée après readiness : page 21, 2194 caractères normalisés, chacun avec une plage source. Le premier essai pendant le redémarrage a échoué par connexion réinitialisée ; le nouvel appel après démarrage est réussi. Artefact reading-view-page21.json.
+
+## Validation de la vue de lecture
+
+Contrôle Chromium réussi : browser-reading-view-check.json, page 21, **2194 caractères avec correspondance source**, texte brut préservé, aucune erreur JavaScript. API et interface réellement utilisées après déploiement. Le build docker-reading-view-build.log est réussi ; Ruff et formatage passent. **52 tests backend réussis.**
+
+Le nettoyage reste volontairement conservateur : les vraies césures et les tableaux ne sont pas réécrits automatiquement, et la vue normalisée n’a pas remplacé les index scientifiques. Cette limitation est explicite dans l’interface et RAG_PIPELINE.md. L’indexation complète reste en cours sur recursive/contextualized ; consulter le statut RQ réel avant toute reprise. La génération Gemini réelle, l’annotation indépendante, la diversification du dataset et les derniers points de la checklist restent à traiter.
+
+## Mission finale — inspection du 7 novembre 21:07 UTC
+
+Worker et contrôleur vivants, même job 8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64, aucune nouvelle soumission. Quatre collections complètes prêtes : fixes 4565 chunks par mode, récursives 4635 par mode. Le worker calcule la segmentation sémantique ; son ancienne progression récursive peut rester visible pendant cette phase sans nouvelle mise à jour RQ. La cohorte active reste les six index de 30 pages. L’erreur AbandonedJobError historique est antérieure à la reprise courante ; elle n’est pas un nouvel échec. Aucun AGENTS.md trouvé dans le projet et les parents consultés ; le dossier n’est pas un dépôt Git (git status échoue explicitement), aucun reset ni initialisation forcée.
+
+13 questions supplémentaires relues et ancrées dans le texte réel ont été ajoutées via scripts/extend_reviewed_dataset.py : vigilance, garanties de refinancement, taux créditeurs, centralisation des risques, inclusion financière, CFC, financement collaboratif. Toutes les ancres sont vérifiées avant mutation ; artefact reviewed-diversity-v2.json. Statut agent-reviewed explicite, aucune annotation humaine indépendante. Les anciens jeux et benchmarks sont conservés.
+
+Évaluation complétée : couverture continue des caractères source par union des intervalles (sans double comptage), garde de document pour la pertinence ; latence d’expansion, temps total avec expansion et tailles des contextes conservés dans les prochains benchmarks D. Aucun ancien score réécrit. Test connu sur chevauchements et document incompatible ajouté ; suite en cours, lire pytest.log avant d’annoncer le nouveau total.
+
+Gemini : documentation officielle consultée, le plan de facturation et les quotas du projet sont visibles dans AI Studio. Aucun accès authentifié à cet état du compte n’est établi à ce stade ; ne pas déduire la gratuité de la simple présence d’une clé ou d’un modèle. Aucune génération n’a encore été exécutée lors de cette reprise.
+
+Complément dataset : deux questions multipassages relues, basées sur deux références distinctes déjà vérifiées, et deux exemples de difficulté (question hors édition 2023 et ambiguïté sans référent). Les défis restent non validés, sans références inventées et exclus du benchmark positif ; artefact multipassage-and-challenges.json. La couverture par parties a été calculée à partir des pages : les onze parties ont désormais au moins une question positive sourcée, avec un déséquilibre encore explicite. Le jeu positif attendu est de 65 questions distinctes ; confirmer dans la base avant benchmark. Les 13 nouvelles questions ont été importées avec succès. Suite backend : 53 tests réussis en 40,57 s.
+
+Audit terminé des quatre collections complètes : provenance-audit-full-four.json, **18400 chunks** (2×4565 fixes + 2×4635 récursifs), reconstruction exacte et zéro caractère alphanumérique extrait omis par collection. Toujours aucune validation des collections sémantiques complètes. Base contrôlée : 65 questions positives distinctes, les onze parties couvertes ; deux défis non validés séparés.
+
+Comparaison complétée : caractères source communs/exclusifs calculés à partir des offsets, contexte en tokens du modèle d’embeddings, somme des temps recherche/génération, indication explicite du mode sans génération. Test sur une page commune avec passages différents. Build docker-final-comparison-build.log ; déployer uniquement backend/frontend après réussite, puis browser_suite.py (désormais huit scripts, vue de lecture comprise). Ne pas recréer le worker actif.
+
+Gemini revérifié : authentification acceptée, modèle disponible ; free_tier_verified=false. Les accès disponibles ne donnent pas le plan/quota du projet AI Studio ; génération bloquée par l’exigence de zéro dépense. Aucun appel de génération tenté et aucune facturation activée. Preuve gemini-check.json, documentation officielle https://ai.google.dev/gemini-api/docs/billing et /rate-limits. Ne pas répéter des appels génératifs pour contourner ce blocage.
+
+Verrou conversationnel ajouté via dépendance FastAPI : verrou Redis par conversation, refus 409 d’un second envoi, maintien pendant le streaming et libération à la fermeture. Test unitaire ajouté. Déploiement backend à attendre après docker-conversation-lock-build.log ; conserver le worker actif. La suite pytest courante peut être lente sous la charge des builds ; lire son dernier résultat avant de compter les nouveaux tests.
+
+L’audit du dataset a détecté une référence historique sans document_id. Elle n’est pas assimilée automatiquement au PDF actuel. L’audit la conserve dans une liste excluded_unbound_question_ids et contrôle uniquement les références liées explicitement au hash du document ; même filtre que le benchmark. Aucune vérité terrain inventée pour corriger le record historique.
+
+Résultats courants : **55 tests réussis en 45,43 s**, Ruff et formatage de 17 fichiers Python réussis. L’intégration réelle retrieval/PostgreSQL/Redis et streaming à génération simulée est réussie après ajout du verrou (chat-lock-integration.log). La readiness des quatre dépendances est opérationnelle. Le cache comptait 12735 vecteurs avec 385 écritures dans les cinq minutes observées ; c’est une preuve de travail du calcul sémantique, pas une validation de sa collection.
+
+Dataset-audit.json est réussi : 65 questions, 67 références, zéro paire de questions avec similarité textuelle >=0,85 ; le record historique sans document_id est exclu explicitement. Aucun statut expert indépendant.
+
+## Défaut découvert par la régression finale
+
+La suite courante a réussi navigation, RAG/comparaison/exports et PDF, puis **échoué au microscope** : timeout de réponse à 120 secondes pendant le premier chargement sous charge. Cet échec est conservé dans browser-suite.json et suite-browser_microscope_check.log ; les anciennes suites vertes ne le remplacent pas.
+
+Correction en cours : séparation du tokenizer E5 et des poids du modèle via AutoTokenizer, même modèle et même révision. FixedChunker/RecursiveChunker n’ont plus à charger les poids pour calculer des offsets. Le worker déjà actif n’est pas modifié. Test interdisant le chargement des poids pour ces chunkers ajouté ; attendre pytest.log et docker-tokenizer-build.log puis déployer uniquement le backend. Le frontend de sélection historique est en construction (docker-benchmark-history-build.log) ; vérifier avec browser_benchmark_history_check.py après déploiement.
+
+Le build de l’analyse de comparaison précédente est réussi ; le verrou est déployé et son intégration réelle est réussie. L’historique de benchmarks ajouté permet de sélectionner les archives avec leur périmètre/version, sans lancer un nouveau benchmark. Dernière suite complètement achevée avant ces derniers changements : ne pas l’assimiler à une validation finale de cette version.
+
+## Retests ciblés réussis
+
+Le retest à froid du microscope après séparation du tokenizer est réussi : browser-microscope-cold-retest.log, page/plage/article, offsets exacts et aucune erreur JavaScript. L’historique des benchmarks est également vérifié : browser-benchmark-history-check.json, archive a456f5fc-6043-4c8d-a1a6-3d1900462055, 72 lignes, métriques source-coverage-v3, aucun nouveau benchmark soumis. Migrations revérifiées : alembic-current-final.log, 001 (head).
+
+Optimisation complémentaire : lecture directe du graphe tokenizer.json de la révision figée avec tokenizers, sans import de torch/transformers pour calculer les offsets. La parité IDs/offsets avec AutoTokenizer est contrôlée sur quatre extraits à accents/espaces dans tokenizer-parity.log. Attendre le résultat et docker-tokenizer-light-build.log avant déploiement final backend. La nouvelle suite globale comprendra neuf scripts, incluant historique des benchmarks et vue de lecture ; ne pas annoncer sa réussite avant son artefact daté.
+
+## Registre RQ réparé sans interrompre le calcul
+
+Vers 21:57, le conteneur worker est devenu unhealthy alors que son processus de calcul était vivant et le heartbeat du job récent. Le registre global des workers et des index d’exécution n’étaient plus complets ; les hashes renouvelés ne contenaient que le heartbeat. Après inspection du code RQ 3 installé et vérification du processus/heartbeat, le registre a été restauré pour l’exécution existante (pas de nouvelle exécution). Les champs d’exécution ont été récupérés depuis le job existant et son heartbeat ; created_at récupéré de job.started_at est explicitement documenté. Preuve worker-registration-repair.json. Aucune soumission, aucun redémarrage du worker ; readiness à nouveau opérationnelle.
+
+Le script resume_index.py diffère maintenant une reprise d’un job started si son heartbeat est récent, même si la découverte des workers est défaillante. Cette garde réduit le risque de double indexation lors d’une expiration partielle du registre ; elle n’est pas présentée comme un test de reprise complète après tous types de panne.
+
+La suite finale datée de 21:56 a déjà réussi navigation, RAG/comparaison/exports, PDF, microscope, historique et grille, jobs, erreurs. Les deux derniers scripts sont encore en contrôle. Le tokenizer léger a passé sa parité exacte et les 56 tests backend ; backend/frontend finaux sont déployés. Les indices sémantiques complets ne sont toujours pas déclarés prêts.
+
+## Dernière régression et contrôles conclusifs de cette reprise
+
+Neuf scripts Chromium réussis, suite datée 21:56–22:00 UTC (browser-suite.json, all_passed=true). Le timeout antérieur est corrigé et reste archivé. 56 tests backend réussis ; dix contrôles d’intégration réels réussis. Quatre recherches dirigées vers les quatre collections complètes réussies (full-four-retrieval.json), article 6/loi 40-17/page 21 retrouvé. Audit exhaustif de 18400 chunks réussi. Aucun appel Gemini réel.
+
+Rapport détaillé actuel : docs/FINAL_COMPLETION_REPORT.md, statut APPLICATION PARTIELLEMENT VALIDÉE. Les tâches restantes du corpus complet ne sont pas clôturées : deux collections sémantiques, benchmarks A/B/C/D complets, conclusion correspondante et dernier parcours avec cohorte complète. Le contrôleur original reste actif et n’écrit les preuves qu’après calcul réel. Ne pas lire ce rapport intermédiaire comme une fin de projet.
+
+Contrôle complémentaire de suivi conversationnel en cours dans chat-followup-integration.log : retrieval/PostgreSQL/Redis réels, génération toujours explicitement simulée. Le test ajoute une question de suivi, vérifie que la requête de recherche contient la question utilisateur précédente mais pas l’ancienne réponse assistant, vérifie quatre messages persistés et refuse une méthode d’assistant incompatible. Ne pas transformer ce test en preuve d’un appel Gemini réel.
+
+## Choix des configurations du benchmark
+
+L’API et le laboratoire permettent désormais de sélectionner un sous-ensemble des trois méthodes et des deux modes, tout en exigeant une cohorte compatible complète en amont. Les six configurations restent le défaut. Choix vides refusés, snapshot limité aux index choisis, tests d’API ajoutés. Le contrôleur scientifique complet conserve ses six configurations inchangées. Build docker-benchmark-selection-build.log en cours ; test frontend étendu dans browser_benchmark_history_check.py (choix et refus des sélections vides, aucun benchmark réellement soumis par ce test).
+
+Choix du benchmark : 57 tests globaux réussis avant ajout du test de snapshot ; puis 19 tests API réussis avec celui-ci. Relancer la suite globale pour obtenir le total exact final après le nouveau test (ne pas additionner arbitrairement les résultats). Observer sémantique à 22:10 : 5579 fichiers de phrases sur 13454 distinctes, 7875 manquants ; ce n’est pas un pourcentage d’indexation finale.
+
+Le contrôle de suivi conversationnel est maintenant réussi : quatre messages persistés, question précédente reprise et réponse précédente exclue de la requête, méthode incompatible refusée. Preuve chat-integration-mocked-generation.json ; génération simulée explicitement.
+
+Total backend actualisé : **58 tests réussis en 15,21 s** après ajout des choix de méthodes/modes et du test de snapshot. Build docker-benchmark-selection-build.log réussi. Déploiement ciblé backend/frontend lancé dans docker-benchmark-selection-start.log ; contrôle frontend browser-benchmark-selection.log en cours. Aucun worker recréé. La dernière suite globale complète réussie comprend neuf scripts ; cette extension finale nécessite encore son contrôle ciblé avant validation.
+
+## Reprise du 8 novembre — restauration et QA
+
+Constat réel : hôte redémarré (~13:14 UTC), conteneurs BAM absents, contrôleur PID précédent absent. Images et volumes bam-rag-lab_pg, bam-rag-lab_qd et bam-rag-redis présents. Dépendances restaurées sans reconstruction ni effacement. Redis AOF=yes, job original failed (AbandonedJobError enregistré le 7 novembre 22:56), heartbeat ancien 22:54, aucun worker/file active. Reprise contrôlée du même ID 8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64, compteur 6 ; worker démarré une seule fois, contrôleur PID 16244, journal pipeline-recovery-20261108.log. Quatre index terminés explicitement vérifiés et conservés. Cache sémantique : 12968/13454 fichiers de phrases présents au premier contrôle ; cela ne prouve pas que les index sémantiques sont prêts.
+
+Les neuf scripts Chromium ont réussi le 8 novembre 13:38–13:40 UTC, dont les nouveaux choix de méthodes/modes. 58 tests backend réussis avant modification des rapports. Rapports scientifiques étendus : meilleurs scores observés par mode/métrique (égalités conservées), analyse par type de question, effet hiérarchique et absence explicite de mesures historiques. Deux tests ajoutés ; total réel **60 réussis en 13,57 s**, pytest.log ; six tests reporting réussis dans reporting-final-test.log. Ruff et 17 fichiers formatés conformes. Dix contrôles d’intégration réels réussis après restauration.
+
+Backend reconstruit et déployé seul pour ces rapports ; worker actif préservé. Retest navigateur des exports en cours dans browser-reporting-final.log. Aucun appel Gemini réel, aucun changement du corpus ou des index existants. Les benchmarks complets restent en attente des deux collections sémantiques.
+
+### Audit renforcé et lisibilité des rapports
+
+Le calcul des 13454 embeddings de phrases est terminé ; le worker indexe réellement 4853 chunks sémantiques en baseline. Ne pas assimiler un nombre de points partiel à une collection prête. L’audit exhaustif a été renforcé : dimensions et Cosine Qdrant, chaîne de parents persistée, absence de cycles/parents d’un autre document, référence et article, contexte déterministe exact et couverture alphanumérique obligatoire. Les quatre collections complètes ont repassé cet audit : provenance-audit-recovery.json, 18400 chunks.
+
+Un contrôle PDF a découvert que les dernières colonnes d’un tableau large étaient coupées. Correction : tableaux par mode à quatre colonnes maximum ; distribution volumineuse remplacée dans le rapport par des statistiques calculées, liste intégrale conservée dans l’export JSON. Tests PDF sur la présence de toutes les métriques, avec normalisation Unicode des ligatures du moteur PDF. Retest navigateur en cours après déploiement backend ciblé.
+
+La vérification complète appellera désormais write_scientific_results.py après A/B/C et D réels pour générer la conclusion française, les classements descriptifs, effets du contexte, coût logique et rapports. Aucun résultat complet n’est écrit avant réussite des six collections et de leur audit.
+
+### Sémantique original complet et audit ciblé
+
+semantic-baseline-audit.json : **4853 chunks complets**, provenance/contexte/parents/vecteurs vérifiés et collection réellement interrogée. Cinq configurations complètes sont donc auditées ; contextualized reste en cours. Le contrôle initial exigeait à tort que le premier résultat soit page 21 ; son assertion a échoué, sans erreur de reconstruction. Inspection réelle : pages par rang [516, 21, 339, 20, 5], article 6/loi 40-17 attendu au rang 2. Le test navigateur vérifie maintenant sa présence dans Top-K et le bon lien PDF, sans imposer un classement artificiellement identique. Le journal d’échec initial semantic-baseline-audit.log est conservé ; le contrôle corrigé est dans semantic-baseline-audit-confirmed.log.
+
+Suite globale backend actuelle : **70 tests réussis en 9,76 s**, Ruff et formatage conformes (19 fichiers). Rapport PDF courant réellement téléchargé : 18 pages, toutes les métriques présentes ; pdf-export-current-verification.json et aperçu inspecté. La capture du dashboard d’évaluation est limitée au viewport pour éviter une image géante sur les 390 lignes attendues ; les 390 lignes restent vérifiées dans le DOM contre les données API lorsque le benchmark complet existera.
+
+## Clôture technique du 8 novembre — corpus complet et livraison
+
+Le job original a terminé le 8 novembre à 14:10 UTC, reprise 6. Six collections complètes queryables : fixes 4565, récursifs 4635, sémantiques 4853 par mode. Audit exhaustif renforcé de **28106 chunks**, zéro caractère alphanumérique omis ; provenance-audit-1268-pages.json. Cohorte active complète. Le contrôleur a terminé normalement à 14:19 après benchmarks et rapports.
+
+A/B/C : a4fb4e73-26a3-4c76-ab77-664933344ee7 ; D : 880a6130-e19b-4840-a46e-e46e0f11f042. 65 questions, 390 lignes chacun. SCIENTIFIC_RESULTS.md et rapports HTML/PDF générés sur les mesures réelles ; second audit indépendant de 780 lignes et du CSV réussi (scientific-independent-audit.json). Pas de gagnant général ; meilleurs MRR descriptifs récursif original 0,6013 et sémantique enrichi 0,6082.
+
+**76 tests backend réussis en 2,42 s**, Ruff/formatage de 20 fichiers conformes. Dix scripts Chromium réussis sur le corpus complet, suite du 8 novembre 14:33–14:38 UTC. Intégration dix contrôles réels et suivi de conversation avec génération simulée réussis. Backend/worker déployés identiques au code par SHA-256 ; quatre URLs HTTP 200 (deployed-code-final.json).
+
+Défaut d’installation vierge corrigé : extraction maître complète et durable créée avant index partiel, représentation JSON canonique des blocs ; cache valide existant conservé. Deux tests sur vrais PDF temporaires et contrôles d’import de références ajoutés. L’import Docker portable de 67 questions (65 positives + 2 défis non validés) a été exécuté ; aucun statut humain inventé. Guide INSTALLATION_AMI.md fourni.
+
+Échecs supplémentaires de QA : sélecteur de page avec frontière de mot incompatible avec score accolé ; test historique citant S1 malgré rang variable dans le corpus complet. Sélecteur corrigé sur le libellé exact, mocks/historique utilisant le rang réel et un passage effectivement supportant la réponse. Échecs conservés dans les journaux dédiés ; dernière suite complète verte. Le rapport PDF ne tronque plus les colonnes. Les exports de comparaison et de benchmark sont isolés, test navigateur dédié réussi.
+
+À votre nouvelle demande, dépôt Git initialisé sans perte d’historique préexistant (aucun dépôt avant cette action). Destination choisie explicitement : nouveau dépôt privé CHAKRAbdedaym/bam-rag-intelligence-lab ; compte SSH vérifié, auteur CHAKRAbdedaym sans co-auteur. Dépôt privé créé, commit/push en préparation après contrôle des secrets. Ne pas confondre création distante et push vérifié.
+
+État : APPLICATION FONCTIONNELLE AVEC LIMITATIONS. Restent externes/non revendiqués : génération Gemini réelle tant que la gratuité n’est pas établie, annotations indépendantes humaines et certification juridique exhaustive. Aucune indexation ou expérience complète n’est encore en attente. Prochaine action de livraison : finaliser archive sans secrets, contrôler le staging, committer et pousser vers le dépôt privé, vérifier le SHA distant et enregistrer la preuve.
+
+Contrôle complémentaire final : browser-benchmark-job-check.json vérifie un lancement réel dans le navigateur (une question existante, fixe/original, corpus complet) jusqu’au worker RQ, à PostgreSQL et aux graphiques/exports. Métriques identiques à la ligne correspondante du benchmark complet. Job et record temporaire supprimés, absence vérifiée ; aucun résultat de démonstration ajouté à la science. Onze scripts vérifiés au total (suite de dix + ce parcours). scripts/browser_suite.py inclut ce onzième scénario pour les prochaines régressions.

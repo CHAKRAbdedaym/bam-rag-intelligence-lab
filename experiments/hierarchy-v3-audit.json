@@ -1,0 +1,51 @@
+{
+  "nodes": 4343,
+  "parts": [
+    {
+      "title": "STATUT DE BANK AL-MAGHRIB",
+      "page": 20
+    },
+    {
+      "title": "CADRE RELATIF AUX ETABLISSEMENTS DE CREDITS ET ORGANISMES ASSIMILES",
+      "page": 42
+    },
+    {
+      "title": "LUTTE CONTRE LE BLANCHIMENT DES CAPITAUX ET LE FINANCEMENT DU TERRORISME",
+      "page": 602
+    },
+    {
+      "title": "INSTRUMENTS DE POLITIQUE MONETAIRE ET PROGRAMMES DE REFINANCEMENT",
+      "page": 686
+    },
+    {
+      "title": "TAUX D’INTERET",
+      "page": 750
+    },
+    {
+      "title": "MARCHES DES TITRES, MONETAIRE ET DE CHANGE ET DE COTATION DE DEVISES ETRANGERES",
+      "page": 766
+    },
+    {
+      "title": "RELATIONS ETABLISSEMENTS DE CREDIT / CLIENTELE",
+      "page": 962
+    },
+    {
+      "title": "SERVICES D’INFORMATION FINANCIERE FOURNIS AU PUBLIC ET AUX TIERS",
+      "page": 1152
+    },
+    {
+      "title": "INCLUSION FINANCIERE",
+      "page": 1170
+    },
+    {
+      "title": "PLACES FINANCIERES",
+      "page": 1180
+    },
+    {
+      "title": "CADRE RELATIF AU FINANCEMENT COLLABORATIF",
+      "page": 1202
+    }
+  ],
+  "articles": 3871,
+  "source_text_changed": false
+}

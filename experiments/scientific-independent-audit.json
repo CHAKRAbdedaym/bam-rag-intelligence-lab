@@ -1,0 +1,19 @@
+{
+  "independent_metric_calculation": "Ensembles de caractères ; aucune utilisation de app.evaluation.metrics",
+  "benchmarks": [
+    {
+      "benchmark_id": "a4fb4e73-26a3-4c76-ab77-664933344ee7",
+      "rows_checked": 390,
+      "questions": 65,
+      "retrieval_type": "vector"
+    },
+    {
+      "benchmark_id": "880a6130-e19b-4840-a46e-e46e0f11f042",
+      "rows_checked": 390,
+      "questions": 65,
+      "retrieval_type": "hierarchical"
+    }
+  ],
+  "csv_matches_database": true,
+  "human_validation_claimed": false
+}

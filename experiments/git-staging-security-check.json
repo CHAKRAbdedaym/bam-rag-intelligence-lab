@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-08T15:03:11.924106+00:00",
+  "staged_files_checked": 214,
+  "secret_found": false,
+  "private_ssh_key_found": false,
+  "local_environment_excluded": true,
+  "author": "CHAKRAbdedaym",
+  "remote": "git@github.com:CHAKRAbdedaym/bam-rag-intelligence-lab.git"
+}

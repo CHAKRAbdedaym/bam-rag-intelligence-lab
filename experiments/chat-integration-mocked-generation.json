@@ -1,0 +1,11 @@
+{
+  "retrieval": "real",
+  "postgres_persistence": "real",
+  "generation": "mocked",
+  "gemini_real_call": false,
+  "citations_valid": true,
+  "reopened_messages": 4,
+  "followup_user_context_verified": true,
+  "previous_assistant_answer_excluded_from_retrieval_query": true,
+  "assistant_method_isolation": true
+}

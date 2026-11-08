@@ -1,0 +1,56 @@
+{
+  "indexes": [
+    {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "method": "semantic",
+      "mode": "baseline",
+      "pages_requested": 1268,
+      "chunks_checked": 4853,
+      "covered_pages": 1250,
+      "first_source_page": 1,
+      "last_source_page": 1265,
+      "pages_without_chunks": [
+        18,
+        40,
+        599,
+        600,
+        683,
+        684,
+        748,
+        764,
+        960,
+        1149,
+        1150,
+        1168,
+        1178,
+        1199,
+        1200,
+        1266,
+        1267,
+        1268
+      ],
+      "uncovered_alphanumeric_characters": 0,
+      "uncovered_alphanumeric_pages": [],
+      "source_utf8_bytes_with_overlap": 4713824,
+      "payload_json_utf8_bytes": 18532403,
+      "dense_float32_vector_bytes": 14908416,
+      "storage_scope": "Volume logique ; exclut index HNSW, WAL, compression, réplication et allocation disque.",
+      "hierarchy_and_context_checked": true,
+      "vector_configuration_checked": true
+    }
+  ],
+  "retrieval_checks": [
+    {
+      "mode": "baseline",
+      "pages_by_rank": [
+        516,
+        21,
+        339,
+        20,
+        5
+      ],
+      "source_page_21_rank": 2
+    }
+  ],
+  "queryable": true
+}

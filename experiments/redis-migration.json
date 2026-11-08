@@ -1,0 +1,10 @@
+{
+  "original_volume_preserved": "55e811572c54e8f912037c745226453312baf3c6c84060be83ebc659846e63d4",
+  "new_volume": "bam-rag-redis",
+  "copied_while_stopped": true,
+  "aof_startup_configured": true,
+  "job_preserved_after_recreation": true,
+  "job_status": "started",
+  "aof_enabled": 1,
+  "aof_last_write_status": "ok"
+}

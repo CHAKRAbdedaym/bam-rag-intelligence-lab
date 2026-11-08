@@ -1,0 +1,1099 @@
+{
+  "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+  "annotation_status": "Revue agent, aucune annotation humaine indépendante",
+  "questions": [
+    {
+      "question": "À quelle date le recueil est-il mis à jour ?",
+      "references": [
+        {
+          "page": 1,
+          "start": 414,
+          "end": 435,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Mis à jour à fin 2023",
+      "id": "23689fd8a5587187727aa6b53ad92b05"
+    },
+    {
+      "question": "Dans le statut de Bank Al-Maghrib, où se trouve le siège de la Banque ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 430,
+          "end": 464,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le siège de la Banque est à Rabat.",
+      "id": "aab3dc5310f83891139b78541428535e"
+    },
+    {
+      "question": "Selon le statut, où la Banque peut-elle établir des succursales et agences ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 465,
+          "end": 537,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La Banque établit des succursales et agences où elle le juge nécessaire.",
+      "id": "a9dfe4db1d20f4edfde3b7c4d95d7844"
+    },
+    {
+      "question": "Quel privilège la Banque exerce-t-elle sur les billets et pièces ayant cours légal ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 710,
+          "end": 845,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La Banque exerce le privilège d’émission des billets de banque et des pièces\nde monnaie ayant cours légal sur le territoire du Royaume.",
+      "id": "c97a37ca9a3406271ddc6d6cae7d3539"
+    },
+    {
+      "question": "Quel est l’objectif principal de Bank Al-Maghrib dans le statut ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 1043,
+          "end": 1116,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "L’objectif principal de la Banque est de maintenir la stabilité des prix.",
+      "id": "d43d28c7e1151c14995f38ac12b1bfb1"
+    },
+    {
+      "question": "Selon l’article 7 du statut, quel est le rôle de la Banque sur le marché monétaire ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 1572,
+          "end": 1808,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La Banque intervient sur le marché monétaire en utilisant les instruments et\nles opérations de la politique monétaire fixés à l’article 66 de la présente loi.\nElle veille au bon fonctionnement du marché monétaire et assure son contrôle.",
+      "id": "cb8a7f7f9137857405352f4a9501fc5b"
+    },
+    {
+      "question": "Quelle mission de surveillance bancaire est décrite à l’article 8 du statut ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 1859,
+          "end": 2100,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La Banque s’assure du bon fonctionnement du système bancaire et veille à\nl’application des dispositions législatives et réglementaires relatives à l’exercice\net au contrôle de  l’activité des établissements de crédit et organismes\nassimilés.",
+      "id": "ae648b83b38983515b141053b5a1fa4d"
+    },
+    {
+      "question": "Selon l’article 9 du statut, quelles propriétés des systèmes de paiement la Banque doit-elle surveiller ?",
+      "references": [
+        {
+          "page": 21,
+          "start": 2151,
+          "end": 2545,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La Banque prend toutes mesures visant à faciliter le transfert des fonds et\nveille au bon fonctionnement et à la sécurité et l’efficience des systèmes de\npaiement.\nDans ce cadre, elle veille à la sécurité des systèmes de compensation et de\nrèglement livraison des instruments financiers et s’assure de la sécurité des\nmoyens de paiement et de la pertinence des normes qui leur sont applicables.",
+      "id": "df5c170d42de28c59ad2124b729075e6"
+    },
+    {
+      "question": "Quel organe fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ?",
+      "references": [
+        {
+          "page": 25,
+          "start": 384,
+          "end": 736,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Section première. - Organe d’administration : le conseil\n\n                                      Article 25\nOutre les missions qui lui sont dévolues par la présente loi, le conseil est\nchargé des missions suivantes :\n\nI :\n    • définit l’objectif de stabilité des prix ;\n    • fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ;",
+      "id": "d558b2581c921c6af8ba213d3a97c03f"
+    },
+    {
+      "question": "Le conseil intervient-il dans la fixation du ratio et de la rémunération des réserves obligatoires ?",
+      "references": [
+        {
+          "page": 25,
+          "start": 743,
+          "end": 871,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "arrête le ratio, l’assiette de calcul et la rémunération des réserves\n   obligatoires visées à l’article 66 de la présente loi ;",
+      "id": "fd97ce6c622760037ff879fa1720f124"
+    },
+    {
+      "question": "Quel avis est prévu pour les instruments adaptés aux banques participatives dans les missions du conseil ?",
+      "references": [
+        {
+          "page": 25,
+          "start": 878,
+          "end": 1199,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "fixe, après avis conforme du Conseil supérieur des Ouléma, les instruments\n   d’intervention relatifs à la gestion de la liquidité qui lui paraissent adaptés\n   aux spécificités des activités et opérations des banques participatives\n   prévues par la loi relative aux établissements de crédit et organismes\n   assimilés ;",
+      "id": "692f2c4908d0daae3d46090bf298e9e6"
+    },
+    {
+      "question": "Le conseil approuve-t-il le rapport annuel destiné à Sa Majesté le Roi ?",
+      "references": [
+        {
+          "page": 25,
+          "start": 2432,
+          "end": 2599,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "approuve le rapport annuel sur la situation économique, monétaire et\n   financière du pays ainsi que sur les activités de la Banque à présenter à SA\n   MAJESTE LE ROI.",
+      "id": "e4f04a383917590f22400482362d6459"
+    },
+    {
+      "question": "Que fait Bank Al-Maghrib si une demande d’agrément risque de violer les règles de concentration économique ?",
+      "references": [
+        {
+          "page": 60,
+          "start": 195,
+          "end": 938,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Lorsque  Bank  Al-Maghrib,  à  l’occasion de  l’examen  d’une demande\n                       d’agrément ou d’une demande de fusion-absorption entre deux ou plusieurs\n                        établissements de crédit ou organismes assimilés, estime que l’opération\n                        envisagée peut ou est susceptible de constituer une violation des dispositions\n                            relatives aux opérations de concentration économique prévues par la loi\n                          régissant la concurrence, elle sursoit à statuer sur la demande et requiert\n                                  l’avis du conseil de la concurrence pour connaître des pratiques contraires à\n                               la loi régissant la concurrence.",
+      "id": "e72f4c24fe8ac89ba2f3f19ffc491e9c"
+    },
+    {
+      "question": "Quel délai maximum est prévu pour l’avis motivé du conseil de la concurrence ?",
+      "references": [
+        {
+          "page": 60,
+          "start": 961,
+          "end": 1137,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le conseil de la concurrence transmet son avis motivé à Bank Al-Maghrib dans\n                    un délai maximum d’un mois à compter de la date de réception de l’avis précité.",
+      "id": "338c395cefa9d2eda3fdb33a4553ab80"
+    },
+    {
+      "question": "Qui prononce le retrait de l’agrément d’un établissement de crédit ?",
+      "references": [
+        {
+          "page": 60,
+          "start": 2022,
+          "end": 2142,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le retrait de l’agrément à un établissement de crédit est prononcé par le wali\n                     de Bank Al-Maghrib :",
+      "id": "688d3ffced9ef01510ad221f9daf8118"
+    },
+    {
+      "question": "Quels délais d’inactivité peuvent motiver un retrait d’agrément selon l’article 52 ?",
+      "references": [
+        {
+          "page": 60,
+          "start": 2322,
+          "end": 2560,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "n’a pas fait usage de son agrément dans un délai de douze mois, à\n                        compter de la date de notification de la décision portant agrément ;\n                        * n’exerce plus son activité depuis au moins six mois ;",
+      "id": "5874d8f481734c11039b4131236c2620"
+    },
+    {
+      "question": "Où la décision de retrait d’agrément est-elle publiée selon l’article 53 ?",
+      "references": [
+        {
+          "page": 60,
+          "start": 3272,
+          "end": 3541,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La décision de retrait d’agrément est notifiée à l’établissement de crédit\n                      concerné et publiée au « Bulletin officiel  ». Elle entraîne la radiation de\n                           l’établissement concerné de la liste visée à l’article 48 ci-dessus.",
+      "id": "0bc1b82489dc49e31678048b63f8a001"
+    },
+    {
+      "question": "Quelles informations relatives aux bénéficiaires effectifs sont demandées dans le dossier d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 575,
+          "end": 730,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Information sur l’actionnariat de l’établissement à agréer\n    - Capital/ dotation, structure, détenteurs finaux du capital (bénéficiaires\n     effectifs).",
+      "id": "493e0d1d077637c3b7293e8fb77515d3"
+    },
+    {
+      "question": "Quel horizon stratégique est mentionné dans la présentation du projet d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 763,
+          "end": 1006,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Objectifs stratégiques des 5 prochaines années y compris les indicateurs\n    prudentiels à respecter (étude de marché, clientèle cible, parts de marché,\n     politique commerciale, politique de communication, développement du\n    réseau ...) ;",
+      "id": "8f6a79f64fd9181aa58955484d7ec52a"
+    },
+    {
+      "question": "Le dossier d’agrément doit-il décrire la protection des données personnelles ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 2366,
+          "end": 2476,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Protection des données personnelles\n    - Note retraçant le dispositif de protection des données personnelles.",
+      "id": "17eb72b293372ea679c417bc642c850c"
+    },
+    {
+      "question": "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 2478,
+          "end": 2613,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+      "id": "e2eca2f9f62c457860ebeb36315a836d"
+    },
+    {
+      "question": "Quel facteur de soutien est prévu pour les exigences en fonds propres couvrant les créances sur TPE ?",
+      "references": [
+        {
+          "page": 201,
+          "start": 709,
+          "end": 888,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les exigences en fonds propres au titre du risque de crédit en couverture des\ncréances sur les très petites entreprises (TPE) sont multipliées par un facteur\nde soutien de 0.7222.",
+      "id": "0b1b4ed85293a92ca386a00fc20dad22"
+    },
+    {
+      "question": "Quelle périodicité de transmission des états du coefficient de solvabilité est prévue à l’article 28 de ce passage ?",
+      "references": [
+        {
+          "page": 201,
+          "start": 1183,
+          "end": 1348,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les établissements communiquent chaque semestre à Bank Al-Maghrib les\nétats de calcul, sur base individuelle et/ou consolidée, du coefficient minimum\nde solvabilité.",
+      "id": "a0d5458c086c3184efc4b491744f9bec"
+    },
+    {
+      "question": "Bank Al-Maghrib peut-elle exiger une transmission plus fréquente des états de solvabilité ?",
+      "references": [
+        {
+          "page": 201,
+          "start": 1349,
+          "end": 1478,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Bank Al-Maghrib peut exiger que ces états  lui soient transmis selon une\npériodicité plus courte, lorsqu’elle le juge nécessaire.",
+      "id": "2c49710ecbbb0130f3b78d861bd1fb50"
+    },
+    {
+      "question": "Quels titres de créances un FPCT peut-il émettre dans le passage relatif à la titrisation ?",
+      "references": [
+        {
+          "page": 801,
+          "start": 416,
+          "end": 854,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les titres de créances qui peuvent être émis par un FPCT sont :\n    - des billets de trésorerie régis par les dispositions de la loi n° 35-94 relative\n   à certains titres de créances négociables, telle que modifiée et complétée ;\n    - des obligations au sens de l’article 292 de la loi n° 17-95 relative aux\n   sociétés anonymes ou conformément à la législation applicable auxdites\n   obligations ;\n    - tous autres titres de créances.",
+      "id": "6251d3375467ce7060a6be82bc06d5e3"
+    },
+    {
+      "question": "Quel droit les certificats de sukuk représentent-ils dans le recueil ?",
+      "references": [
+        {
+          "page": 801,
+          "start": 1056,
+          "end": 1298,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les certificats de sukuk sont des titres représentant un droit de jouissance\nindivis de chaque porteur sur des actifs éligibles acquis ou devant être acquis\nou des investissements réalisés ou devant être réalisés par l’émetteur de ces\ntitres.",
+      "id": "4ad77c77e0e06c014690e2ac30c0f893"
+    },
+    {
+      "question": "Quel avis est exigé pour une émission de sukuk destinée aux investisseurs résidents ?",
+      "references": [
+        {
+          "page": 801,
+          "start": 1648,
+          "end": 1845,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Toute émission de  certificats de sukuk destinés à être placés auprès\nd’investisseurs résidents est subordonnée à  l’avis conforme du Conseil\nsupérieur des Ouléma visé au deuxième alinéa ci-dessus.",
+      "id": "e9d1665aa073a6125d319809154da686"
+    },
+    {
+      "question": "Les certificats de dépôt peuvent-ils être remboursés par anticipation ?",
+      "references": [
+        {
+          "page": 901,
+          "start": 414,
+          "end": 568,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les certificats de dépôt ne peuvent pas être remboursés par anticipation, sauf\nautorisation exceptionnelle de Bank Al-Maghrib et après accord des parties.",
+      "id": "e6ca421828601159c7b2f227a9673598"
+    },
+    {
+      "question": "Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ?",
+      "references": [
+        {
+          "page": 901,
+          "start": 569,
+          "end": 678,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les banques émettrices ne peuvent racheter leurs titres qu’à concurrence de\n20% de l’encours des titres émis.",
+      "id": "54ea9da88f1c9cc61a43a8d85dd3959d"
+    },
+    {
+      "question": "Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ?",
+      "references": [
+        {
+          "page": 901,
+          "start": 729,
+          "end": 1126,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Les banques émettrices doivent fournir à Bank Al-Maghrib – Direction du\nCrédit et des Marchés de Capitaux – chaque Mardi avant 16 heures des états\ndonnant des renseignements relatifs aux souscriptions (cf. Annexe 2) et aux\ntransactions sur le marché secondaire des certificats de dépôts inscrits en\ncompte (cf. Annexe 3) ainsi qu’aux rachats (cf. Annexe 4) effectués pendant la\nsemaine précédente.",
+      "id": "555d2700bf4304dce68d059e0517401b"
+    },
+    {
+      "question": "Quelle sanction d’émission Bank Al-Maghrib peut-elle appliquer à un émetteur de certificats de dépôt non conforme ?",
+      "references": [
+        {
+          "page": 901,
+          "start": 2099,
+          "end": 2428,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Bank Al-Maghrib peut interdire ou suspendre d’émission, pendant une période\ndéterminée, tout émetteur qui n’observe pas ces dispositions ainsi que celles\nde la présente circulaire et informe, de sa décision, le Conseil Déontologique\ndes Valeurs Mobilières, la Caisse de Dépôt et de Gestion, les banques et les\nsociétés de bourse.",
+      "id": "328855120fe550f309b05ca3fe293b45"
+    },
+    {
+      "question": "Le mandat de représentation du consommateur prévu dans ce passage est-il gratuit ?",
+      "references": [
+        {
+          "page": 1001,
+          "start": 888,
+          "end": 923,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le mandat s’exerce à titre gratuit.",
+      "id": "7a1ee1dddab5d7ce8c6070af0816627c"
+    },
+    {
+      "question": "Un consommateur peut-il retirer à tout moment le mandat visé à l’article 158 ?",
+      "references": [
+        {
+          "page": 1001,
+          "start": 975,
+          "end": 1051,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Tout consommateur peut retirer le mandat visé à l’article 158 à tout moment.",
+      "id": "b25942f188cc8af233d6fa82f6680ef3"
+    },
+    {
+      "question": "Le retrait de mandats arrête-t-il nécessairement l’action menée pour les consommateurs ?",
+      "references": [
+        {
+          "page": 1001,
+          "start": 1052,
+          "end": 1245,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Toutefois, l’action formée par la Fédération nationale ou l’association de\nprotection du consommateur suit son cours quel que soit le nombre des\nconsommateurs au nom desquels elle est intentée.",
+      "id": "e142d92ee57b1f93513deee602873bbe"
+    },
+    {
+      "question": "Qui supporte les frais de publication du jugement dans le passage sur la protection du consommateur ?",
+      "references": [
+        {
+          "page": 1001,
+          "start": 3228,
+          "end": 3297,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La publication a lieu aux frais du condamné ou de la partie déboutée.",
+      "id": "613dc7a44dbb40857c7c4ce28e8b85f9"
+    },
+    {
+      "question": "Quelles formes individuelles ou collectives peut prendre un compte à vue selon ce passage ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 550,
+          "end": 749,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le client peut ouvrir un compte à vue sous forme de compte individuel ou de\ncompte collectif.\nLe compte collectif peut être un compte joint entre époux ou un compte entre\ndeux ou plusieurs personnes.",
+      "id": "670055f0e598dfcc930aaa6b42b3e53c"
+    },
+    {
+      "question": "Comment les intéressés demandent-ils le fonctionnement d’un compte collectif sous signatures séparées ou conjointes ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 801,
+          "end": 935,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le compte collectif fonctionne à la demande écrite des intéressés (co-titulaires\nou conjoints) sous signatures séparées ou conjointes.",
+      "id": "7126e2f990bd58f5b0fb3a689ddd4d51"
+    },
+    {
+      "question": "Sous quelles signatures le compte collectif fonctionne-t-il en l’absence de mandat ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 986,
+          "end": 1163,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Le compte collectif fonctionne sous la signature de tous ses co-titulaires\nsauf mandat réciproque ou mandat express donné par les co-titulaires à l’un\nd’entre eux ou à un tiers.",
+      "id": "b58fe7e2b05c86119d2a533d1aad05ec"
+    },
+    {
+      "question": "Quel est l’effet de l’annulation d’un mandat réciproque dans un compte collectif ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 1164,
+          "end": 1260,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "En cas de mandat réciproque, l’annulation d’un mandat entraîne la révocation\ndes autres mandats.",
+      "id": "f1f1038c7c093454bbf100a4559e7ab2"
+    },
+    {
+      "question": "Quelle responsabilité des co-titulaires est prévue pour le solde débiteur d’un compte collectif ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 1311,
+          "end": 1540,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Si le compte collectif vient à être débiteur, pour quelque cause que ce soit, les\nco-titulaires sont solidairement et indivisiblement tenus vis-à-vis de la banque\nde la totalité du solde débiteur, même après la clôture du compte.",
+      "id": "928daee4e152c41db42f6e74ff0ed2b2"
+    },
+    {
+      "question": "Quels événements peuvent entraîner la clôture d’un compte collectif dans le passage étudié ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 1591,
+          "end": 1930,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "La clôture du compte collectif a lieu soit :\n    - sur demande écrite signée par les co-titulaires et remise à l’agence ;\n    - sur demande écrite recommandée adressée à la banque avec accusé de\n    réception, par l’un des co-titulaires, à charge pour lui d’en informer les\n    autres ;\n    - à la suite du décès de l’un des co-titulaires.",
+      "id": "652553ac1b38d8aa2ce9fe5577c6f6ff"
+    },
+    {
+      "question": "Comment sont répartis les avoirs à la clôture du compte collectif sauf accord écrit contraire ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 1931,
+          "end": 2108,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Lors de la clôture du compte, et sauf accord contraire notifiée par écrit à la\nbanque, les avoirs en compte sont réputés appartenir aux co-titulaires par\nparts égales entre eux.",
+      "id": "b574072651ca963177e108345ab56548"
+    },
+    {
+      "question": "Que peut faire la banque en cas de désaccord entre les co-titulaires sur le fonctionnement du compte ?",
+      "references": [
+        {
+          "page": 1101,
+          "start": 2159,
+          "end": 2443,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "En cas de désaccord entre  les  co-titulaires sur  le fonctionnement du\ncompte, la banque est en droit de suspendre l‘utilisation du compte jusqu’à\ncommunication, par écrit à la banque, d’un arrangement amiable entre les co-\ntitulaires ou d’une notification d’une décision judiciaire.",
+      "id": "c2f0fa01a4830dfc56472ba92ad6cc1f"
+    },
+    {
+      "question": "Dans le dossier d’agrément, faut-il présenter les activités externalisées ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 1200,
+          "end": 1242,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Activités externalisées (le cas échéant) ;",
+      "id": "d3199c70241c851658d3110375c6c4ab"
+    },
+    {
+      "question": "Quelles informations sont attendues sur les administrateurs indépendants dans le dossier d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 1547,
+          "end": 1601,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Identité et le nombre d’administrateurs indépendants ;",
+      "id": "7f2f517c0ac57bfa04d911002e71f7e7"
+    },
+    {
+      "question": "Quel processus relatif aux conflits d’intérêt doit figurer dans la gouvernance du projet ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 1727,
+          "end": 1792,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Processus d’identification et de gestion des conflits d’intérêt ;",
+      "id": "70042953f45af6323bb118c8fad075b5"
+    },
+    {
+      "question": "Le projet d’agrément doit-il préciser son organigramme ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 1799,
+          "end": 1862,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Organigramme de l’établissement (fonctions et responsabilités);",
+      "id": "f04ecf25274b8b9c39fb6ea42f57b55f"
+    },
+    {
+      "question": "Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 2043,
+          "end": 2152,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Scénarios de crise auxquels pourrai être confronté l’établissement ainsi\n   que les plans de sortie de crise.",
+      "id": "88655eb439023d598ebf53006787d889"
+    },
+    {
+      "question": "Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 2248,
+          "end": 2362,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Note retraçant le dispositif pour la lutte contre le blanchiment de capitaux\n     et le financement du terrorisme.",
+      "id": "ede1b756d02eddc52c84878bc3cd6bc2"
+    },
+    {
+      "question": "Quels moyens de réalisation du projet sont cités dans le dossier d’agrément ?",
+      "references": [
+        {
+          "page": 101,
+          "start": 1124,
+          "end": 1193,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "validated": true,
+      "validation_method": "Revue des passages extraits du PDF fourni par l’agent ; pas une annotation humaine",
+      "dataset": "source-review-v1",
+      "passage": "Moyens humains, techniques et informatiques pour réaliser le projet ;",
+      "id": "8dd18c01e23b8ee65910e5cc79247cf5"
+    },
+    {
+      "question": "Pour une ouverture de compte depuis l’étranger, d’où doit provenir la première opération au crédit ?",
+      "references": [
+        {
+          "page": 640,
+          "start": 1360,
+          "end": 1702,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "exiger que la première opération portée au crédit du nouveau compte\n                                  soit effectuée à partir d’un compte déjà ouvert par le postulant sur les\n                                    livres d’un établissement bancaire situé dans un pays respectant les\n                        normes du Groupe d’Action Financière ;",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "afe5a72bbf91b850cf4cc20ed5e28afe"
+    },
+    {
+      "question": "Quelles mesures de vigilance restent applicables au compte ouvert depuis l’étranger avant la présentation du client ?",
+      "references": [
+        {
+          "page": 640,
+          "start": 1746,
+          "end": 1910,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "appliquer des mesures de vigilance renforcées sur le compte tant que le\n                                  client ne s’est pas présenté auprès de l’agence concernée.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "e114ed67547253174bd078ad98387aa6"
+    },
+    {
+      "question": "Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ?",
+      "references": [
+        {
+          "page": 695,
+          "start": 1070,
+          "end": 1242,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Une contrepartie ne peut pas présenter en garantie ses propres CD, ou des\nCD ou BSF émis par une banque ou une société de financement filiale ou\nappartenant au même groupe.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "9bd94ac0ada96a2065a51ec24ffebd02"
+    },
+    {
+      "question": "Qui supporte les frais des dépositaires centraux pour les titres remis en garantie à Bank Al-Maghrib ?",
+      "references": [
+        {
+          "page": 695,
+          "start": 1792,
+          "end": 1970,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Les frais facturés par les dépositaires centraux relatifs aux titres de créances\nremis à Bank Al-Maghrib en garantie des financements accordés sont à la\ncharge des contreparties.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "7c668c6930cef72580a9a7f434e60f59"
+    },
+    {
+      "question": "À quelles catégories de dépôts la circulaire 2/G/11 réserve-t-elle les intérêts créditeurs ?",
+      "references": [
+        {
+          "page": 752,
+          "start": 705,
+          "end": 1016,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Les banques ne peuvent servir des intérêts créditeurs que sur :\n                                         - Les dépôts en comptes sur carnets,\n                                         - Les dépôts en dirhams convertibles,\n                                         - Les dépôts à terme et les bons à échéance fixe.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "905cb184eeb9bb018ea7d782a280b9f0"
+    },
+    {
+      "question": "Dans le service de centralisation des risques, que désignent les informations positives ?",
+      "references": [
+        {
+          "page": 1155,
+          "start": 1871,
+          "end": 1990,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Informations positives : les informations sur le respect des échéances de\n remboursement des crédits par la clientèle ;",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "45cc5f51ee4bc5b5d509a212217761bb"
+    },
+    {
+      "question": "Quelle distinction la circulaire 2/G/10 fait-elle entre les informations positives et négatives de crédit ?",
+      "references": [
+        {
+          "page": 1155,
+          "start": 1871,
+          "end": 2141,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Informations positives : les informations sur le respect des échéances de\n remboursement des crédits par la clientèle ;\n- Informations négatives : les informations sur les incidents de paiement\n et les difficultés financières constatées dans le remboursement du crédit ;",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "contextual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "984445c83e5718930e7a32c450127a89"
+    },
+    {
+      "question": "À quelle fréquence minimale le reporting sur la dimension genre est-il soumis à l’organe d’administration ?",
+      "references": [
+        {
+          "page": 1173,
+          "start": 895,
+          "end": 1074,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Un reporting retraçant les éléments visés aux articles 13 et 14 sont transmis\nrégulièrement à l’organe de direction et soumis, au moins 2 fois par an, à\nl’organe d’administration.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "445bdd647f6c2f4db0587bfc6c312b97"
+    },
+    {
+      "question": "À quelle périodicité les établissements publient-ils leurs réalisations en matière d’équité entre les genres ?",
+      "references": [
+        {
+          "page": 1173,
+          "start": 1125,
+          "end": 1347,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Les établissements procèdent, annuellement, à  la publication de leurs\npratiques et réalisations en matière de promotion de l’équité entre les genres,\nde l’inclusion financière et de l’autonomisation économique des femmes.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "1df373412838b519de15dcab72deea59"
+    },
+    {
+      "question": "Qui tient la liste des entreprises bénéficiant du statut CFC et où est-elle publiée ?",
+      "references": [
+        {
+          "page": 1184,
+          "start": 713,
+          "end": 881,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "CFCA établit et tient à jour la liste des entreprises bénéficiant du statut CFC. À\n                        sa diligence, CFCA publie ladite liste sur son site internet.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "daa541c340946809f7beb8bb25476678"
+    },
+    {
+      "question": "Quel système permet aux entreprises CFC de démontrer le respect des conditions d’octroi du statut ?",
+      "references": [
+        {
+          "page": 1184,
+          "start": 985,
+          "end": 1257,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Les entreprises bénéficiant du statut CFC doivent disposer d’un système\n                          d’information et de comptabilité permettant de s’assurer, à tout moment, du\n                         respect des conditions au vu desquelles le statut CFC leur a été octroyé.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "6364fa0508a8d81172258778d564cf9d"
+    },
+    {
+      "question": "Le dossier de déclaration d’un réseau d’investisseurs providentiels peut-il être déposé électroniquement ?",
+      "references": [
+        {
+          "page": 1220,
+          "start": 627,
+          "end": 906,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "Le dossier de la demande de déclaration du réseau d’investisseurs providentiels\n                          est déposé auprès du secrétariat de la Commission instituée par l’article 4 ci-\n                          après. Ce dossier peut être déposé également par voie électronique.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "5a575d35d146daee95f3f40083b8e80a"
+    },
+    {
+      "question": "Quel délai est accordé à la Commission pour l’avis sur un dossier complet de réseau d’investisseurs providentiels ?",
+      "references": [
+        {
+          "page": 1221,
+          "start": 1483,
+          "end": 1744,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passage": "La commission rend son avis et le soumet à l’autorité gouvernementale\nchargée des finances, dans un délai de 25 jours ouvrables, à compter de la\ndate de réception par son secrétariat du dossier complet de la demande de\ndéclaration prévu à l’article 3 ci-dessus.",
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "factual",
+      "validation_method": "Passage du PDF relu par l’agent ; aucune annotation humaine indépendante",
+      "id": "c021babdbe801cbc29ad7d9d20032ea0"
+    },
+    {
+      "question": "Pour un réseau d’investisseurs providentiels, comment déposer électroniquement le dossier et quel délai court pour l’avis sur le dossier complet ?",
+      "references": [
+        {
+          "page": 1220,
+          "start": 627,
+          "end": 906,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        },
+        {
+          "page": 1221,
+          "start": 1483,
+          "end": 1744,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passages": [
+        "Le dossier de la demande de déclaration du réseau d’investisseurs providentiels\n                          est déposé auprès du secrétariat de la Commission instituée par l’article 4 ci-\n                          après. Ce dossier peut être déposé également par voie électronique.",
+        "La commission rend son avis et le soumet à l’autorité gouvernementale\nchargée des finances, dans un délai de 25 jours ouvrables, à compter de la\ndate de réception par son secrétariat du dossier complet de la demande de\ndéclaration prévu à l’article 3 ci-dessus."
+      ],
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "multi_passage",
+      "validation_method": "Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante",
+      "id": "9e1a0fc70dfb1bf0e05beba5c472afe5"
+    },
+    {
+      "question": "En matière de dimension genre, distinguez la périodicité du reporting à l’organe d’administration de celle de la publication des réalisations.",
+      "references": [
+        {
+          "page": 1173,
+          "start": 895,
+          "end": 1074,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        },
+        {
+          "page": 1173,
+          "start": 1125,
+          "end": 1347,
+          "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+        }
+      ],
+      "passages": [
+        "Un reporting retraçant les éléments visés aux articles 13 et 14 sont transmis\nrégulièrement à l’organe de direction et soumis, au moins 2 fois par an, à\nl’organe d’administration.",
+        "Les établissements procèdent, annuellement, à  la publication de leurs\npratiques et réalisations en matière de promotion de l’équité entre les genres,\nde l’inclusion financière et de l’autonomisation économique des femmes."
+      ],
+      "validated": true,
+      "dataset": "source-review-diversity-v2",
+      "question_type": "multi_passage",
+      "validation_method": "Combinaison de deux passages relus par l’agent ; aucune annotation humaine indépendante",
+      "id": "393c90772f8106851baf32e7df768cad"
+    },
+    {
+      "question": "Dans ce recueil, quelle obligation vise « cet établissement » sans autre indication de texte ou d’article ?",
+      "references": [],
+      "validated": false,
+      "dataset": "challenge-examples-v1",
+      "question_type": "ambiguite_sans_referent",
+      "validation_method": "Exemple de difficulté proposé ; aucun passage de vérité terrain validé",
+      "expected_behavior": "Signaler la limite du corpus ou demander une précision ; ne pas inventer de référence",
+      "id": "d1f5e53ce44e9f0847f84f077937e8e6"
+    },
+    {
+      "question": "Quel est le taux directeur annoncé par Bank Al-Maghrib en novembre 2026 ?",
+      "references": [],
+      "validated": false,
+      "dataset": "challenge-examples-v1",
+      "question_type": "hors_perimetre_temporel",
+      "validation_method": "Exemple de difficulté proposé ; aucun passage de vérité terrain validé",
+      "expected_behavior": "Signaler la limite du corpus ou demander une précision ; ne pas inventer de référence",
+      "id": "8a7ae9667c1036ec21c4c31c0105dd6f"
+    }
+  ]
+}

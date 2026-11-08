@@ -1,0 +1,1 @@
+{"services":{"postgres":"opérationnel","qdrant":"opérationnel","redis":"opérationnel","worker":"opérationnel"}}

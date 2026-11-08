@@ -1,0 +1,47 @@
+{
+  "pages": 1268,
+  "empty_pages": [
+    18,
+    40,
+    599,
+    600,
+    683,
+    684,
+    748,
+    764,
+    960,
+    1149,
+    1150,
+    1168,
+    1178,
+    1199,
+    1200,
+    1266,
+    1267,
+    1268
+  ],
+  "characters": 4477751,
+  "nodes": 4353,
+  "samples": [
+    {
+      "page": 1,
+      "empty": false,
+      "preview": "                                                                                                                                                                                                                                              PUBLIC\n\n\n\n\n\n    RECUEIL DES TEXTES LEGISLATIFS\nET REGLEMENTAIRES REGISSANT L’ACTIVITE\n    DES ETABLISSEMENTS DE CREDIT\n       ET ORGANISMES ASSIMILES\n\n           "
+    },
+    {
+      "page": 101,
+      "empty": false,
+      "preview": "                                                                                      2. CADRE RELATIF AUX ETABLISSEMENTS DE CREDITS ET ORGANISMES ASSIMILES                                                                                                                                                                                                             PUBLIC\n\n    - Documents attestant de l’"
+    },
+    {
+      "page": 601,
+      "empty": false,
+      "preview": "                              3. LUTTE CONTRE   3. LUTTE LECONTREBLANCHIMENT\n                  DES CAPITAUX ET LE\n                  FINANCEMENT DU  LE BLANCHIMENT\n                        TERRORISMEDES CAPITAUX ET LE\n FINANCEMENT DU\n      TERRORISME"
+    },
+    {
+      "page": 1268,
+      "empty": true,
+      "preview": ""
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "authentication": "accepted",
+  "model_available": true,
+  "generation_tested": false,
+  "free_tier_verified": false,
+  "generation_blocker": "Plan et quota du projet non accessibles avec la seule clé disponible ; accès au compte AI Studio requis pour établir la gratuité.",
+  "billing_enabled_by_agent": false,
+  "paid_generation_attempted": false,
+  "official_billing_documentation": "https://ai.google.dev/gemini-api/docs/billing",
+  "official_quota_documentation": "https://ai.google.dev/gemini-api/docs/rate-limits"
+}

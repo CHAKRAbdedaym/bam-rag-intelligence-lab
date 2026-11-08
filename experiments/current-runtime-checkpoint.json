@@ -1,0 +1,162 @@
+{
+  "observed_at": "2026-11-08T14:34:51.878433+00:00",
+  "job": {
+    "id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+    "status": "finished",
+    "last_heartbeat": "2026-11-08 14:10:12.765960+00:00",
+    "progress": {
+      "stage": "semantic / contextualized",
+      "done": 4853,
+      "total": 4853,
+      "resume_count": 6,
+      "resumed_at": "2026-11-08T13:37:10.970784+00:00",
+      "previous_progress": {
+        "stage": "fixed / contextualized",
+        "done": 3136,
+        "total": 4565
+      }
+    }
+  },
+  "controller": {
+    "pid": 16244,
+    "process_exists": false
+  },
+  "full_indexes": [
+    {
+      "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4853,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "method": "semantic",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4853,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4635,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+      "method": "recursive",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4635,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_89df69fdc081749227c74179b054cefc",
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4565,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+      "method": "fixed",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4565,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    }
+  ],
+  "active_indexes": [
+    {
+      "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4853,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "method": "semantic",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4853,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4635,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+      "method": "recursive",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4635,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_89df69fdc081749227c74179b054cefc",
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages": 1268,
+      "count": 4565,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    },
+    {
+      "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+      "method": "fixed",
+      "mode": "baseline",
+      "pages": 1268,
+      "count": 4565,
+      "model": "intfloat/multilingual-e5-base",
+      "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+      "dimension": 768,
+      "status": "ready"
+    }
+  ],
+  "gemini_real_generation_validated": false,
+  "complete_project_validated": false
+}

@@ -1,0 +1,20 @@
+{
+  "job_id": "8cfdf7cc-db1d-4cb3-b85e-d4c475f3aa64",
+  "real_status": "finished",
+  "real_progress": {
+    "stage": "semantic / contextualized",
+    "done": 4853,
+    "total": 4853,
+    "resume_count": 6,
+    "resumed_at": "2026-11-08T13:37:10.970784+00:00",
+    "previous_progress": {
+      "stage": "fixed / contextualized",
+      "done": 3136,
+      "total": 4565
+    }
+  },
+  "survives_page_reload": true,
+  "mobile_width": 390,
+  "new_jobs_submitted": false,
+  "page_errors": []
+}

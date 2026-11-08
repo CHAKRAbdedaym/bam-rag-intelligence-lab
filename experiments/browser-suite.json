@@ -1,0 +1,68 @@
+{
+  "started_at": "2026-11-08T14:33:41.103991+00:00",
+  "updated_at": "2026-11-08T14:38:13.979323+00:00",
+  "results": [
+    {
+      "script": "browser_check.py",
+      "returncode": 0,
+      "seconds": 9.77,
+      "log": "suite-browser_check.log"
+    },
+    {
+      "script": "browser_rag_check.py",
+      "returncode": 0,
+      "seconds": 206.26,
+      "log": "suite-browser_rag_check.log"
+    },
+    {
+      "script": "browser_pdf_check.py",
+      "returncode": 0,
+      "seconds": 5.56,
+      "log": "suite-browser_pdf_check.log"
+    },
+    {
+      "script": "browser_microscope_check.py",
+      "returncode": 0,
+      "seconds": 9.03,
+      "log": "suite-browser_microscope_check.log"
+    },
+    {
+      "script": "browser_history_check.py",
+      "returncode": 0,
+      "seconds": 4.22,
+      "log": "suite-browser_history_check.log"
+    },
+    {
+      "script": "browser_jobs_check.py",
+      "returncode": 0,
+      "seconds": 2.04,
+      "log": "suite-browser_jobs_check.log"
+    },
+    {
+      "script": "browser_errors_check.py",
+      "returncode": 0,
+      "seconds": 2.27,
+      "log": "suite-browser_errors_check.log"
+    },
+    {
+      "script": "browser_reading_view_check.py",
+      "returncode": 0,
+      "seconds": 3.15,
+      "log": "suite-browser_reading_view_check.log"
+    },
+    {
+      "script": "browser_benchmark_history_check.py",
+      "returncode": 0,
+      "seconds": 15.37,
+      "log": "suite-browser_benchmark_history_check.log"
+    },
+    {
+      "script": "browser_scientific_summary_check.py",
+      "returncode": 0,
+      "seconds": 15.21,
+      "log": "suite-browser_scientific_summary_check.log"
+    }
+  ],
+  "all_passed": true,
+  "gemini_real_call": false
+}

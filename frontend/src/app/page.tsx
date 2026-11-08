@@ -1,0 +1,1617 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { Button } from '../components/ui/button';
+import { api } from '../lib/api';
+import { ReadingView } from '../features/documents/reading-view';
+import { AnswerReview } from '../features/evaluation/answer-review';
+import { ScientificSummary } from '../features/evaluation/scientific-summary';
+import { JobMonitor, formatJobStage } from '../features/settings/job-monitor';
+import dynamic from 'next/dynamic';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+const PdfViewer = dynamic(() => import('../components/pdf-viewer'), {
+  ssr: false,
+  loading: () => <p>Chargement du lecteur PDF…</p>,
+});
+import {
+  BookOpen,
+  FlaskConical,
+  LayoutDashboard,
+  MessageSquare,
+  Settings,
+  Search,
+  Menu,
+  Moon,
+  ArrowUpRight,
+} from 'lucide-react';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+type Hit = {
+  id: string;
+  source_text: string;
+  contextualized_text: string;
+  pdf_page_start: number;
+  score: number;
+  tokens: number;
+  hierarchy_path: string[];
+  source_offsets: object[];
+};
+type Index = {
+  status: string;
+  collection: string;
+  active?: boolean;
+  method: string;
+  mode: string;
+  count: number;
+  model: string;
+  pages: number;
+  seconds?: number;
+  token_distribution?: number[];
+};
+type Status = {
+  services: Record<string, string>;
+  documents: { name: string; pages: number; processed_pages: number }[];
+  indexes: Index[];
+  gemini_configured: boolean;
+  gemini_model: string;
+  embedding_model: string;
+};
+type Result = {
+  hits: Hit[];
+  latency_ms: number;
+  parents?: { title: string; source_text: string; truncated: boolean }[];
+  neighbors?: Hit[];
+  answer?: { text: string; generation_ms: number; context_tokens_embedding_tokenizer?: number };
+  generation_error?: string;
+};
+type EvaluationQuestion = {
+  id: string;
+  question: string;
+  validated: boolean;
+  validation_method?: string;
+  references: { page: number; start: number; end: number }[];
+};
+type Conv = {
+  id: string;
+  title: string;
+  method: string;
+  messages: { role: string; text: string; sources?: Result; invalid_citations?: string[] }[];
+};
+const methods = ['fixed', 'recursive', 'semantic'];
+const names = ['Découpage fixe', 'Découpage récursif', 'Découpage sémantique'];
+const methodLabel = (value: string) => names[methods.indexOf(value)] || value;
+const modeLabel = (value: string) => (value === 'baseline' ? 'Original' : 'Enrichi');
+export default function Application() {
+  const [client] = useState(() => new QueryClient());
+  return (
+    <QueryClientProvider client={client}>
+      <Home />
+    </QueryClientProvider>
+  );
+}
+const questionSchema = z.object({
+  question: z
+    .string()
+    .trim()
+    .min(2, 'Saisissez au moins deux caractères.')
+    .max(4000, 'La question dépasse 4 000 caractères.'),
+});
+function Home() {
+  const {
+    watch,
+    setValue,
+    formState: { errors },
+  } = useForm<{ question: string }>({
+    resolver: zodResolver(questionSchema),
+    defaultValues: { question: '' },
+    mode: 'onChange',
+  });
+  const question = watch('question');
+  const setQuestion = (v: string) => setValue('question', v, { shouldValidate: true });
+  const statusQuery = useQuery({
+    queryKey: ['status'],
+    queryFn: () => api<Status>('status'),
+    retry: 1,
+    refetchInterval: 15000,
+  });
+  const status = statusQuery.data;
+  const [tab, setTab] = useState(0),
+    [collapsed, setCollapsed] = useState(false),
+    [dark, setDark] = useState(false),
+    [error, setError] = useState(''),
+    [busy, setBusy] = useState(false),
+    [mode, setMode] = useState('baseline'),
+    [filters, setFilters] = useState<Record<string, string>>({}),
+    [top, setTop] = useState(5),
+    [result, setResult] = useState<Result>(),
+    [comparison, setComparison] = useState<Record<string, Result>>(),
+    [selected, setSelected] = useState<Hit>(),
+    [page, setPage] = useState(1),
+    [pageText, setPageText] = useState(''),
+    [convs, setConvs] = useState<Conv[]>([]),
+    [conv, setConv] = useState(''),
+    [answer, setAnswer] = useState(''),
+    [job, setJob] = useState(''),
+    [jobState, setJobState] = useState(''),
+    [pages, setPages] = useState(20),
+    [rows, setRows] = useState<
+      {
+        question_id?: string;
+        hits?: Hit[];
+        latency_ms: number;
+        method: string;
+        mode: string;
+        precision_at_k: number;
+        recall_at_k: number;
+        mrr: number;
+        ndcg: number;
+      }[]
+    >([]),
+    [benchmarkHistory, setBenchmarkHistory] = useState<
+      {
+        id: string;
+        metric_version: string;
+        indexes: { pages: number }[];
+        dataset: EvaluationQuestion[];
+      }[]
+    >([]),
+    [evaluationMethods, setEvaluationMethods] = useState(methods),
+    [evaluationModes, setEvaluationModes] = useState(['baseline', 'contextualized']),
+    [exportId, setExportId] = useState(''),
+    [comparisonExportId, setComparisonExportId] = useState(''),
+    [refStart, setRefStart] = useState(0),
+    [refEnd, setRefEnd] = useState(100),
+    [validated, setValidated] = useState(false),
+    [microscope, setMicroscope] = useState<Record<string, Hit[]>>(),
+    [microscopeScope, setMicroscopeScope] = useState('page'),
+    [microscopeNode, setMicroscopeNode] = useState(''),
+    [keywords, setKeywords] = useState(''),
+    [matches, setMatches] = useState<{ page: number; snippet: string }[]>([]),
+    [tree, setTree] = useState<
+      { id: string; title: string; page_start: number; level: number; type: string }[]
+    >([]),
+    [hierarchical, setHierarchical] = useState(false),
+    [generateComparison, setGenerateComparison] = useState(false),
+    [evaluationQuestions, setEvaluationQuestions] = useState<EvaluationQuestion[]>([]),
+    [questionIds, setQuestionIds] = useState<string[]>([]),
+    [editingQuestion, setEditingQuestion] = useState(''),
+    [analysis, setAnalysis] = useState<{
+      common_pages: number[];
+      common_source_characters: number;
+      exclusive_source_characters: Record<string, number>;
+      exclusive_pages: Record<string, number[]>;
+      interpretation: string;
+    }>();
+  const method = methods[Math.min(2, Math.max(0, tab - 1))];
+  useEffect(() => {
+    if (!selected) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const frame = requestAnimationFrame(() => document.getElementById('close-source')?.focus());
+    return () => {
+      cancelAnimationFrame(frame);
+      previous?.focus();
+    };
+  }, [selected]);
+  const { refetch: refresh } = statusQuery;
+  useEffect(() => {
+    if (statusQuery.error) setError('Backend indisponible : ' + statusQuery.error.message);
+  }, [statusQuery.error]);
+  useEffect(() => {
+    api<Conv[]>('conversations')
+      .then(setConvs)
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!job) return;
+    const t = setInterval(() => {
+      api<{
+        status: string;
+        progress: { stage?: string; done?: number; total?: number };
+        result?: { id: string; rows: typeof rows; dataset?: EvaluationQuestion[] };
+      }>('jobs/' + job)
+        .then((r) => {
+          setJobState(
+            ({
+              queued: 'En attente',
+              started: 'En cours',
+              finished: 'Terminé',
+              failed: 'Échec',
+              stopped: 'Interrompu',
+              canceled: 'Annulé',
+            }[r.status] || 'Traitement') +
+              ' — ' +
+              formatJobStage(r.progress.stage || '') +
+              ' ' +
+              (r.progress.done ?? 0) +
+              ' / ' +
+              (r.progress.total ?? '—'),
+          );
+          if (r.status === 'finished' && r.result?.rows) {
+            setRows(r.result.rows);
+            if (r.result.dataset) setEvaluationQuestions(r.result.dataset);
+            setExportId(r.result.id);
+          }
+          if (['finished', 'failed', 'stopped', 'canceled'].includes(r.status)) {
+            clearInterval(t);
+            refresh();
+          }
+        })
+        .catch((e) => setError(e.message));
+    }, 3000);
+    return () => clearInterval(t);
+  }, [job, refresh]);
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError('');
+    try {
+      await action();
+    } catch (e) {
+      setError(
+        e instanceof TypeError
+          ? 'Connexion interrompue. Vérifiez la disponibilité du serveur.'
+          : e instanceof SyntaxError
+            ? 'Réponse du serveur illisible. Réessayez dans quelques instants.'
+            : e instanceof Error
+              ? e.message
+              : 'Erreur inconnue',
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  const payload = {
+    question,
+    method,
+    mode,
+    top_k: top,
+    filters: Object.fromEntries(Object.entries(filters).filter(([, v]) => v.trim())),
+  };
+  async function chat() {
+    let id = conv;
+    if (!id) {
+      const c = await api<{ id: string }>('conversations', {
+        title: question.slice(0, 80),
+        method,
+      });
+      id = c.id;
+      setConv(id);
+    }
+    const r = await fetch('/api/v1/conversations/' + id + '/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!r.ok) {
+      const failure = await r.json().catch(() => null);
+      throw Error(
+        typeof failure?.detail === 'string'
+          ? failure.detail
+          : 'Le serveur ne peut pas traiter cette demande pour le moment.',
+      );
+    }
+    const reader = r.body!.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    setAnswer('');
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() || '';
+      for (const line of lines) {
+        if (!line) continue;
+        const d = JSON.parse(line);
+        if (d.text) setAnswer((a) => a + d.text);
+        if (d.sources) setResult(d.sources);
+        if (d.error) throw Error(d.error);
+      }
+    }
+    setConvs(await api<Conv[]>('conversations'));
+    setAnswer('');
+  }
+  function cited(text: string, sources: Hit[]) {
+    return text.split(/(\[S\d+\])/).map((part, i) => {
+      const m = part.match(/^\[S(\d+)\]$/);
+      const h = m ? sources[Number(m[1]) - 1] : undefined;
+      return h ? (
+        <Button className="citation" key={i} onClick={() => setSelected(h)}>
+          {part}
+        </Button>
+      ) : (
+        <span key={i}>{part}</span>
+      );
+    });
+  }
+  function hits(r: Result) {
+    return (
+      <>
+        <p className="muted">
+          {r.hits.length} passages · {r.latency_ms.toFixed(0)} ms
+        </p>
+        {r.hits.map((h) => (
+          <Button className="source" key={h.id} onClick={() => setSelected(h)}>
+            <div>
+              <b>Page {h.pdf_page_start}</b>
+              <span>{h.score.toFixed(3)}</span>
+            </div>
+            <p>{h.source_text.slice(0, 320)}…</p>
+            <small>{h.hierarchy_path.join(' › ') || 'Structure non identifiée'}</small>
+          </Button>
+        ))}
+      </>
+    );
+  }
+  const chartRows = methods.flatMap((m) =>
+    ['baseline', 'contextualized'].flatMap((c) => {
+      const group = rows.filter((r) => r.method === m && r.mode === c);
+      if (!group.length) return [];
+      return [
+        {
+          label: methodLabel(m) + ' · ' + modeLabel(c),
+          precision_at_k: group.reduce((s, r) => s + r.precision_at_k, 0) / group.length,
+          recall_at_k: group.reduce((s, r) => s + r.recall_at_k, 0) / group.length,
+          mrr: group.reduce((s, r) => s + r.mrr, 0) / group.length,
+          ndcg: group.reduce((s, r) => s + r.ndcg, 0) / group.length,
+          latency_ms: group.reduce((s, r) => s + r.latency_ms, 0) / group.length,
+        },
+      ];
+    }),
+  );
+  const nav = [
+    'Tableau de bord',
+    ...names,
+    'Comparaison',
+    'Explorateur documentaire',
+    'Évaluation scientifique',
+    'Paramètres',
+  ];
+  return (
+    <div className={dark ? 'app dark' : 'app'}>
+      <aside className={collapsed ? 'collapsed' : ''}>
+        <div className="brand">
+          <BookOpen />
+          <strong>
+            {!collapsed && (
+              <>
+                BAM <em>RAG LAB</em>
+              </>
+            )}
+          </strong>
+        </div>
+        {nav.map((n, i) => (
+          <Button
+            title={n}
+            key={n}
+            className={tab === i ? 'active' : ''}
+            onClick={() => {
+              setTab(i);
+              setResult(undefined);
+              setAnswer('');
+              setConv('');
+            }}
+          >
+            {i === 0 ? (
+              <LayoutDashboard size={18} />
+            ) : i < 4 ? (
+              <MessageSquare size={18} />
+            ) : i === 7 ? (
+              <Settings size={18} />
+            ) : (
+              <FlaskConical size={18} />
+            )}
+            <span>{!collapsed && n}</span>
+          </Button>
+        ))}
+        <footer>
+          Édition du corpus · fin 2023
+          <br />
+          Recherche académique
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <Button aria-label="Réduire la navigation" onClick={() => setCollapsed(!collapsed)}>
+            <Menu />
+          </Button>
+          <span>ESPACE DE RECHERCHE / {nav[tab]}</span>
+          <Button aria-label="Changer le thème" onClick={() => setDark(!dark)}>
+            <Moon />
+          </Button>
+        </header>
+        <div className="content">
+          <div className="eyebrow">BANK AL-MAGHRIB · INTELLIGENCE DOCUMENTAIRE</div>
+          <h1>{nav[tab]}</h1>
+          <p className="intro">
+            Explorez les textes. Comparez les approches. Mesurez les résultats.
+          </p>
+          {error && (
+            <div role="alert" className="error">
+              {error}
+            </div>
+          )}
+          {tab === 0 && (
+            <>
+              <div className="stats">
+                {[
+                  ['Pages du corpus', status?.documents[0]?.pages ?? '—'],
+                  ['Pages traitées', status?.documents[0]?.processed_pages ?? '—'],
+                  [
+                    'Index disponibles',
+                    status?.indexes.filter((i) => i.active === true).length ?? '—',
+                  ],
+                  ['Génération IA', status?.gemini_configured ? 'Configurée' : 'Non configurée'],
+                ].map(([n, v]) => (
+                  <article key={n}>
+                    <small>{n}</small>
+                    <h2>{v}</h2>
+                  </article>
+                ))}
+              </div>
+              <section>
+                <h2>Votre corpus réglementaire</h2>
+                <p>
+                  {status?.documents[0]?.name ||
+                    'PDF fourni · ingestion à lancer dans les paramètres'}
+                </p>
+                <p className="muted">
+                  Le corpus correspond à l’édition fin 2023. Il ne garantit pas l’état actuel du
+                  droit.
+                </p>
+              </section>
+              <div className="grid3">
+                {names.map((n, i) => (
+                  <article key={n}>
+                    <div className="tag">MÉTHODE 0{i + 1}</div>
+                    <h2>{n}</h2>
+                    <p>
+                      {
+                        [
+                          'Fenêtres de tokens et chevauchement contrôlé.',
+                          'Séparateurs successifs et frontières documentaires.',
+                          'Ruptures fondées sur les similarités entre phrases.',
+                        ][i]
+                      }
+                    </p>
+                    {status?.indexes
+                      .filter((idx) => idx.method === methods[i] && idx.active === true)
+                      .map((idx) => (
+                        <p key={idx.collection}>
+                          <b>{idx.count}</b> chunks ·{' '}
+                          {idx.mode === 'baseline' ? 'Original' : 'Enrichi'} · {idx.pages} pages
+                        </p>
+                      ))}
+                    <Button className="primary" onClick={() => setTab(i + 1)}>
+                      Explorer <ArrowUpRight size={16} />
+                    </Button>
+                  </article>
+                ))}
+              </div>
+              <section>
+                <h2>État des services</h2>
+                {Object.entries(status?.services || {}).map(([k, v]) => (
+                  <p key={k}>
+                    {k} <b className="badge">{v}</b>
+                  </p>
+                ))}
+              </section>
+            </>
+          )}
+          {tab >= 1 && tab <= 4 && (
+            <>
+              <section>
+                <div className="toolbar">
+                  <label>
+                    Contexte
+                    <select value={mode} onChange={(e) => setMode(e.target.value)}>
+                      <option value="baseline">Texte original · baseline</option>
+                      <option value="contextualized">Contexte enrichi</option>
+                    </select>
+                  </label>
+                  <label>
+                    Top-K
+                    <input
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={top}
+                      onChange={(e) => setTop(+e.target.value)}
+                    />
+                  </label>
+                </div>
+                {tab === 4 && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={generateComparison}
+                      onChange={(e) => setGenerateComparison(e.target.checked)}
+                    />{' '}
+                    Générer les trois réponses Gemini
+                  </label>
+                )}
+                {tab < 4 && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={hierarchical}
+                      onChange={(e) => setHierarchical(e.target.checked)}
+                    />{' '}
+                    Ajouter les parents et voisins à la recherche documentaire
+                  </label>
+                )}
+                <details>
+                  <summary>Filtres documentaires</summary>
+                  <Button
+                    onClick={() =>
+                      run(async () => setTree(await api<typeof tree>('documents/hierarchy')))
+                    }
+                  >
+                    Charger les parties et textes juridiques
+                  </Button>
+                  <div className="toolbar">
+                    {[
+                      ['part_id', 'Partie', ['partie']],
+                      ['section_id', 'Section', ['section']],
+                      [
+                        'legal_text_id',
+                        'Texte juridique',
+                        ['loi', 'dahir', 'circulaire', 'directive', 'décision'],
+                      ],
+                    ].map(([key, label, types]) => (
+                      <label key={String(key)}>
+                        {String(label)}
+                        <select
+                          value={filters[String(key)] || ''}
+                          onChange={(e) =>
+                            setFilters((f) => ({ ...f, [String(key)]: e.target.value }))
+                          }
+                        >
+                          <option value="">Tous</option>
+                          {tree
+                            .filter((n) => (types as string[]).includes(n.type))
+                            .map((n) => (
+                              <option key={n.id} value={n.id}>
+                                {n.title.slice(0, 120)} · p. {n.page_start}
+                              </option>
+                            ))}
+                        </select>
+                      </label>
+                    ))}
+                    <label>
+                      Article
+                      <input
+                        value={filters.article_number || ''}
+                        onChange={(e) =>
+                          setFilters((f) => ({ ...f, article_number: e.target.value }))
+                        }
+                        placeholder="6, premier, 27 bis…"
+                      />
+                    </label>
+                    <label>
+                      Nature
+                      <select
+                        value={filters.legal_text_type || ''}
+                        onChange={(e) =>
+                          setFilters((f) => ({ ...f, legal_text_type: e.target.value }))
+                        }
+                      >
+                        <option value="">Toutes</option>
+                        <option value="loi">Loi</option>
+                        <option value="dahir">Dahir</option>
+                        <option value="circulaire">Circulaire</option>
+                        <option value="directive">Directive</option>
+                        <option value="décision">Décision</option>
+                      </select>
+                    </label>
+                    <Button onClick={() => setFilters({})}>Réinitialiser les filtres</Button>
+                  </div>
+                </details>
+                <label htmlFor="question">Votre question en français</label>
+                <textarea
+                  id="question"
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                  placeholder="Quelles sont les obligations des établissements de crédit ?"
+                />
+                {errors.question && <p role="alert">{errors.question.message}</p>}
+                <div className="toolbar">
+                  <Button
+                    disabled={busy || question.trim().length < 2}
+                    className="primary"
+                    onClick={() =>
+                      run(async () => {
+                        if (tab === 4) {
+                          const r = await api<{
+                            results: Record<string, Result>;
+                            id: string;
+                            analysis: typeof analysis;
+                          }>('comparisons', { ...payload, generate: generateComparison });
+                          setComparison(r.results);
+                          setAnalysis(r.analysis);
+                          setComparisonExportId(r.id);
+                        } else
+                          setResult(
+                            await api<Result>(
+                              hierarchical ? 'retrieval/hierarchical' : 'retrieval',
+                              payload,
+                            ),
+                          );
+                      })
+                    }
+                  >
+                    <Search size={16} />
+                    {busy
+                      ? 'Traitement…'
+                      : tab === 4
+                        ? 'Comparer les trois méthodes'
+                        : 'Rechercher les passages'}
+                  </Button>
+                  {tab < 4 && (
+                    <Button disabled={busy || question.trim().length < 2} onClick={() => run(chat)}>
+                      Interroger Gemini
+                    </Button>
+                  )}
+                </div>
+              </section>
+              {tab < 4 && (
+                <section>
+                  <h2>Conversations</h2>
+                  <Button
+                    onClick={() => {
+                      setConv('');
+                      setAnswer('');
+                      setResult(undefined);
+                    }}
+                  >
+                    Nouvelle conversation
+                  </Button>
+                  {convs
+                    .filter((c) => c.method === method)
+                    .map((c) => (
+                      <div key={c.id} className="toolbar">
+                        <Button
+                          onClick={() => {
+                            setConv(c.id);
+                            setAnswer('');
+                            const latest = [...c.messages]
+                              .reverse()
+                              .find((m) => m.role === 'assistant');
+                            setResult(latest?.sources);
+                          }}
+                        >
+                          {c.title}
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            run(async () => {
+                              const title = prompt('Nouveau titre', c.title);
+                              if (title) {
+                                await api('conversations/' + c.id, { title, method }, 'PATCH');
+                                setConvs(await api('conversations'));
+                              }
+                            })
+                          }
+                        >
+                          Renommer
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            run(async () => {
+                              await api('conversations/' + c.id, undefined, 'DELETE');
+                              if (conv === c.id) {
+                                setConv('');
+                                setAnswer('');
+                                setResult(undefined);
+                              }
+                              setConvs(await api('conversations'));
+                            })
+                          }
+                        >
+                          Supprimer
+                        </Button>
+                      </div>
+                    ))}
+                </section>
+              )}
+              {tab < 4 &&
+                convs
+                  .find((c) => c.id === conv)
+                  ?.messages.map((message, i) => (
+                    <section
+                      key={`${conv}-${i}`}
+                      aria-label={message.role === 'user' ? 'Votre message' : 'Réponse enregistrée'}
+                    >
+                      <h2>{message.role === 'user' ? 'Vous' : 'Réponse Gemini enregistrée'}</h2>
+                      <div className="answer">
+                        {message.role === 'assistant'
+                          ? cited(message.text, message.sources?.hits || [])
+                          : message.text}
+                      </div>
+                      {message.role === 'assistant' && message.sources && (
+                        <Button onClick={() => setResult(message.sources)}>
+                          Consulter les sources de cette réponse
+                        </Button>
+                      )}
+                      {!!message.invalid_citations?.length && (
+                        <p role="alert">
+                          Certaines citations de cette réponse sont invalides. Vérifiez les sources.
+                        </p>
+                      )}
+                    </section>
+                  ))}
+              {answer && (
+                <section>
+                  <h2>Réponse Gemini</h2>
+                  <div className="answer">{cited(answer, result?.hits || [])}</div>
+                  <small>
+                    Vérifiez les sources ; une citation ne prouve pas le support de chaque
+                    affirmation.
+                  </small>
+                </section>
+              )}
+              {result && (
+                <section>
+                  <h2>Sources et détails de recherche</h2>
+                  {hits(result)}
+                  {result.parents && (
+                    <details>
+                      <summary>Nœuds parents récupérés ({result.parents.length})</summary>
+                      {result.parents.filter(Boolean).map((p, i) => (
+                        <article key={i}>
+                          <h3>{p.title}</h3>
+                          <pre>{p.source_text}</pre>
+                          {p.truncated && <small>Passage parent limité à 12 000 caractères.</small>}
+                        </article>
+                      ))}
+                    </details>
+                  )}
+                  {result.neighbors && (
+                    <details>
+                      <summary>Passages voisins ({result.neighbors.length})</summary>
+                      {result.neighbors.map((h) => (
+                        <Button className="source" key={h.id} onClick={() => setSelected(h)}>
+                          {h.source_text.slice(0, 240)}
+                        </Button>
+                      ))}
+                    </details>
+                  )}
+                </section>
+              )}
+              {tab === 4 && comparison && (
+                <>
+                  <div className="grid3">
+                    {methods.map((m, i) => (
+                      <section key={m}>
+                        <h2>{names[i]}</h2>
+                        {comparison[m].answer && (
+                          <>
+                            <p className="answer">
+                              {cited(comparison[m].answer!.text, comparison[m].hits)}
+                            </p>
+                            <small>
+                              Génération : {comparison[m].answer!.generation_ms.toFixed(0)} ms
+                            </small>
+                          </>
+                        )}
+                        {comparison[m].generation_error && (
+                          <p role="alert">{comparison[m].generation_error}</p>
+                        )}
+                        <p>
+                          Temps mesuré de recherche et génération :{' '}
+                          {(
+                            comparison[m].latency_ms + (comparison[m].answer?.generation_ms || 0)
+                          ).toFixed(0)}{' '}
+                          ms
+                        </p>
+                        <p>
+                          Contexte :{' '}
+                          {comparison[m].answer?.context_tokens_embedding_tokenizer ??
+                            comparison[m].hits.reduce((sum, hit) => sum + hit.tokens, 0)}{' '}
+                          tokens du modèle d’embeddings
+                          {comparison[m].answer ? '' : ' retrouvés, sans génération'}
+                        </p>
+                        {!comparison[m].answer && !comparison[m].generation_error && (
+                          <p className="muted">
+                            Comparaison des passages uniquement. Activez la génération si Gemini et
+                            son quota sont disponibles.
+                          </p>
+                        )}
+                        {hits(comparison[m])}
+                      </section>
+                    ))}
+                  </div>
+                  <section>
+                    <h2>Analyse des sources</h2>
+                    {analysis && (
+                      <>
+                        <p>
+                          Caractères source communs aux trois méthodes :{' '}
+                          {analysis.common_source_characters}
+                        </p>
+                        {methods.map((m) => (
+                          <p key={m}>
+                            Caractères source exclusifs · {methodLabel(m)} :{' '}
+                            {analysis.exclusive_source_characters[m]}
+                          </p>
+                        ))}
+                        <p>Pages communes : {analysis.common_pages.join(', ') || 'aucune'}</p>
+                        {methods.map((m, i) => (
+                          <p key={m}>
+                            Pages exclusives · {names[i]} :{' '}
+                            {analysis.exclusive_pages[m].join(', ') || 'aucune'}
+                          </p>
+                        ))}
+                        <p className="muted">{analysis.interpretation}</p>
+                      </>
+                    )}
+                    Résultat non concluant : la similarité ne permet pas de déclarer un gagnant.{' '}
+                    {['json', 'csv', 'html', 'pdf'].map((format) => (
+                      <a
+                        key={format}
+                        href={'/api/v1/exports/' + comparisonExportId + '?format=' + format}
+                      >
+                        Exporter {format.toUpperCase()}{' '}
+                      </a>
+                    ))}
+                  </section>
+                </>
+              )}
+            </>
+          )}
+          {tab === 5 && (
+            <>
+              <section>
+                <div className="toolbar">
+                  <label>
+                    Page
+                    <input
+                      type="number"
+                      min={1}
+                      value={page}
+                      onChange={(e) => setPage(+e.target.value)}
+                    />
+                  </label>
+                  <Button
+                    onClick={() =>
+                      run(async () =>
+                        setPageText((await api<{ text: string }>('documents/pages/' + page)).text),
+                      )
+                    }
+                  >
+                    Charger le texte et les offsets
+                  </Button>
+                  <a target="_blank" href={'/api/v1/documents/pdf#page=' + page}>
+                    Ouvrir le PDF ↗
+                  </a>
+                </div>
+                <div className="toolbar">
+                  <input
+                    aria-label="Mots-clés du document"
+                    value={keywords}
+                    onChange={(e) => setKeywords(e.target.value)}
+                    placeholder="Rechercher dans le texte"
+                  />
+                  <Button
+                    onClick={() =>
+                      run(async () =>
+                        setMatches(
+                          await api<{ page: number; snippet: string }[]>(
+                            'documents/search?q=' + encodeURIComponent(keywords),
+                          ),
+                        ),
+                      )
+                    }
+                  >
+                    Chercher dans le corpus
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      run(async () => setTree(await api<typeof tree>('documents/hierarchy')))
+                    }
+                  >
+                    Afficher la hiérarchie
+                  </Button>
+                </div>
+                {matches.map((m, i) => (
+                  <Button
+                    className="source"
+                    key={i}
+                    onClick={() => {
+                      setPage(m.page);
+                      setPageText('');
+                    }}
+                  >
+                    Page {m.page} · {m.snippet}
+                  </Button>
+                ))}
+                {tree.length > 0 && (
+                  <select
+                    aria-label="Naviguer dans la hiérarchie"
+                    value=""
+                    onChange={(e) => {
+                      setPage(+e.target.value);
+                      setPageText('');
+                    }}
+                  >
+                    <option value="">Choisir un nœud ({tree.length})</option>
+                    {tree.map((n) => (
+                      <option key={n.id} value={n.page_start}>
+                        {'—'.repeat(Math.min(n.level, 6))} {n.title.slice(0, 150)} · p.{' '}
+                        {n.page_start}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <PdfViewer page={page} />
+                <ReadingView page={page} />
+                <pre>{pageText}</pre>
+              </section>
+              <section>
+                <h2>Microscope des chunks</h2>
+                <label>
+                  Périmètre du microscope
+                  <select
+                    aria-label="Périmètre du microscope"
+                    value={microscopeScope}
+                    onChange={(e) => setMicroscopeScope(e.target.value)}
+                  >
+                    <option value="page">Page entière</option>
+                    <option value="range">Plage du texte de cette page</option>
+                    <option value="node">Section ou article détecté</option>
+                  </select>
+                </label>
+                {microscopeScope === 'range' && (
+                  <>
+                    <label>
+                      Début de la plage
+                      <input
+                        type="number"
+                        min={0}
+                        value={refStart}
+                        onChange={(e) => setRefStart(+e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Fin de la plage
+                      <input
+                        type="number"
+                        min={1}
+                        value={refEnd}
+                        onChange={(e) => setRefEnd(+e.target.value)}
+                      />
+                    </label>
+                  </>
+                )}
+                {microscopeScope === 'node' && (
+                  <>
+                    <Button
+                      onClick={() =>
+                        run(async () => setTree(await api<typeof tree>('documents/hierarchy')))
+                      }
+                    >
+                      Charger les sections et articles
+                    </Button>
+                    <select
+                      aria-label="Section ou article du microscope"
+                      value={microscopeNode}
+                      onChange={(e) => setMicroscopeNode(e.target.value)}
+                    >
+                      <option value="">Sélectionner un nœud</option>
+                      {tree.map((n) => (
+                        <option key={n.id} value={n.id}>
+                          {n.title.slice(0, 150)} · page {n.page_start}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
+
+                <p>
+                  Découpage recalculé sur le périmètre sélectionné, avec frontières exactes dans le
+                  texte extrait. Le périmètre local peut différer des chunks de l’index complet.
+                </p>
+                <Button
+                  disabled={busy || (microscopeScope === 'node' && !microscopeNode)}
+                  onClick={() =>
+                    run(async () =>
+                      setMicroscope(
+                        await api<Record<string, Hit[]>>(
+                          'chunks/microscope?page_number=' +
+                            page +
+                            (microscopeScope === 'range'
+                              ? `&start=${refStart}&end=${refEnd}`
+                              : microscopeScope === 'node'
+                                ? '&node_id=' + encodeURIComponent(microscopeNode)
+                                : ''),
+                        ),
+                      ),
+                    )
+                  }
+                >
+                  Comparer les découpages de cette page
+                </Button>
+                {microscope && (
+                  <div className="grid3">
+                    {methods.map((m, i) => (
+                      <div key={m}>
+                        <h3>{names[i]}</h3>
+                        {microscope[m].map((h) => (
+                          <Button className="source" key={h.id} onClick={() => setSelected(h)}>
+                            <b>{h.tokens} tokens</b>
+                            <pre>{JSON.stringify(h.source_offsets)}</pre>
+                            <p>{h.source_text.slice(0, 220)}…</p>
+                          </Button>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+              <section>
+                <h2>{editingQuestion ? 'Corriger une référence' : 'Référence d’évaluation'}</h2>
+                {editingQuestion && (
+                  <Button onClick={() => setEditingQuestion('')}>
+                    Créer une nouvelle question
+                  </Button>
+                )}
+                <label>
+                  Question
+                  <textarea value={question} onChange={(e) => setQuestion(e.target.value)} />
+                </label>
+                <label>
+                  Offset début
+                  <input
+                    type="number"
+                    value={refStart}
+                    onChange={(e) => setRefStart(+e.target.value)}
+                  />
+                </label>
+                <label>
+                  Offset fin
+                  <input
+                    type="number"
+                    value={refEnd}
+                    onChange={(e) => setRefEnd(+e.target.value)}
+                  />
+                </label>
+                <blockquote>{pageText.slice(refStart, refEnd)}</blockquote>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={validated}
+                    onChange={(e) => setValidated(e.target.checked)}
+                  />{' '}
+                  Passage vérifié manuellement dans le PDF
+                </label>
+                <Button
+                  onClick={() =>
+                    run(async () => {
+                      await api(
+                        editingQuestion ? 'questions/' + editingQuestion : 'questions',
+                        {
+                          question,
+                          references: [{ page, start: refStart, end: refEnd }],
+                          validated,
+                        },
+                        editingQuestion ? 'PATCH' : 'POST',
+                      );
+                      setJobState('Question enregistrée');
+                    })
+                  }
+                >
+                  Enregistrer la référence
+                </Button>
+                <p>{jobState}</p>
+              </section>
+            </>
+          )}
+          {tab === 6 && (
+            <>
+              <section>
+                <h2>Protocole reproductible</h2>
+                <label>
+                  Recherche évaluée
+                  <select
+                    value={hierarchical ? 'hierarchical' : 'vector'}
+                    onChange={(e) => setHierarchical(e.target.value === 'hierarchical')}
+                  >
+                    <option value="vector">Vectorielle de référence</option>
+                    <option value="hierarchical">
+                      Parents et voisins · couverture du contexte
+                    </option>
+                  </select>
+                </label>
+                <Button
+                  onClick={() =>
+                    run(async () => {
+                      const history = await api<
+                        {
+                          id: string;
+                          rows: typeof rows;
+                          dataset: EvaluationQuestion[];
+                          top_k: number;
+                          metric_version: string;
+                          retrieval_type?: string;
+                        }[]
+                      >('benchmarks');
+                      const latest = history.find(
+                        (b) =>
+                          b.metric_version === 'source-coverage-v3' &&
+                          b.retrieval_type !== 'hierarchical',
+                      );
+                      if (!latest) throw Error('Aucun benchmark de référence enregistré.');
+                      setRows(latest.rows);
+                      setEvaluationQuestions(latest.dataset);
+                      setExportId(latest.id);
+                      setTop(latest.top_k);
+                      setJobState(
+                        latest.dataset.length +
+                          ' questions · résultats enregistrés · métriques version 3',
+                      );
+                    })
+                  }
+                >
+                  Charger les derniers résultats enregistrés
+                </Button>
+                <Button
+                  onClick={() =>
+                    run(async () =>
+                      setBenchmarkHistory(await api<typeof benchmarkHistory>('benchmarks')),
+                    )
+                  }
+                >
+                  Consulter l’historique des expériences
+                </Button>
+                {!!benchmarkHistory.length && (
+                  <label>
+                    Expérience enregistrée
+                    <select
+                      aria-label="Expérience enregistrée"
+                      value={exportId}
+                      onChange={(event) =>
+                        run(async () => {
+                          const identity = event.target.value;
+                          if (!identity) return;
+                          const selected = await api<{
+                            rows: typeof rows;
+                            dataset: EvaluationQuestion[];
+                            top_k: number;
+                            metric_version: string;
+                          }>('exports/' + identity);
+                          if (!Array.isArray(selected.rows) || !Array.isArray(selected.dataset))
+                            throw Error('Archive incomplète : consultez son export JSON.');
+                          setRows(selected.rows);
+                          setEvaluationQuestions(selected.dataset);
+                          setTop(selected.top_k);
+                          setExportId(identity);
+                          setJobState(
+                            'Résultats historiques · ' +
+                              selected.metric_version +
+                              ' · ' +
+                              selected.dataset.length +
+                              ' questions. Configuration exacte dans les exports.',
+                          );
+                        })
+                      }
+                    >
+                      <option value="">Choisir une expérience historique</option>
+                      {benchmarkHistory.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.indexes?.[0]?.pages ?? '?'} pages · {item.dataset?.length ?? 0}{' '}
+                          questions · {item.metric_version} · {item.id.slice(0, 8)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+
+                <Button
+                  onClick={() =>
+                    run(async () =>
+                      setEvaluationQuestions(await api<EvaluationQuestion[]>('questions')),
+                    )
+                  }
+                >
+                  Consulter et sélectionner les questions
+                </Button>
+                {evaluationQuestions.length > 0 && (
+                  <details open>
+                    <summary>
+                      {evaluationQuestions.length} questions enregistrées ·{' '}
+                      {questionIds.length || 'toutes les références admissibles'} sélectionnées
+                    </summary>
+                    {evaluationQuestions.map((q) => (
+                      <article key={q.id}>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={questionIds.includes(q.id)}
+                            onChange={(e) =>
+                              setQuestionIds((ids) =>
+                                e.target.checked ? [...ids, q.id] : ids.filter((id) => id !== q.id),
+                              )
+                            }
+                          />
+                          {q.question}
+                        </label>
+                        <p className="muted">
+                          {q.validated ? 'Référence relue' : 'Proposition non validée'} ·{' '}
+                          {q.validation_method || 'Méthode non renseignée'}
+                        </p>
+                        <Button
+                          onClick={() => {
+                            const r = q.references[0];
+                            setEditingQuestion(q.id);
+                            setQuestion(q.question);
+                            setValidated(q.validated);
+                            if (r) {
+                              setPage(r.page);
+                              setRefStart(r.start);
+                              setRefEnd(r.end);
+                            }
+                            setTab(5);
+                          }}
+                        >
+                          Examiner ou corriger les références
+                        </Button>
+                      </article>
+                    ))}
+                  </details>
+                )}
+                <p>
+                  Six configurations, mêmes questions validées, mêmes embeddings et même Top-K. Les
+                  passages sources communs définissent la pertinence.
+                </p>
+                <label>
+                  Top-K
+                  <input
+                    type="number"
+                    min={1}
+                    max={20}
+                    value={top}
+                    onChange={(e) => setTop(+e.target.value)}
+                  />
+                </label>
+                <fieldset>
+                  <legend>Méthodes à évaluer</legend>
+                  {methods.map((m) => (
+                    <label key={m}>
+                      <input
+                        type="checkbox"
+                        checked={evaluationMethods.includes(m)}
+                        onChange={(e) =>
+                          setEvaluationMethods((old) =>
+                            e.target.checked ? [...old, m] : old.filter((value) => value !== m),
+                          )
+                        }
+                      />
+                      {methodLabel(m)}
+                    </label>
+                  ))}
+                </fieldset>
+                <fieldset>
+                  <legend>Modes expérimentaux à évaluer</legend>
+                  {['baseline', 'contextualized'].map((m) => (
+                    <label key={m}>
+                      <input
+                        type="checkbox"
+                        checked={evaluationModes.includes(m)}
+                        onChange={(e) =>
+                          setEvaluationModes((old) =>
+                            e.target.checked ? [...old, m] : old.filter((value) => value !== m),
+                          )
+                        }
+                      />
+                      {modeLabel(m)}
+                    </label>
+                  ))}
+                </fieldset>
+                {(!evaluationMethods.length || !evaluationModes.length) && (
+                  <p role="alert">Choisissez au moins une méthode et un mode.</p>
+                )}
+                <Button
+                  disabled={busy || !evaluationMethods.length || !evaluationModes.length}
+                  className="primary"
+                  onClick={() =>
+                    run(async () => {
+                      const r = await api<{ id: string; questions: number; excluded: number }>(
+                        'benchmark-jobs',
+                        {
+                          top_k: top,
+                          methods: evaluationMethods,
+                          modes: evaluationModes,
+                          retrieval_type: hierarchical ? 'hierarchical' : 'vector',
+                          question_ids: questionIds.length ? questionIds : undefined,
+                        },
+                      );
+                      setJob(r.id);
+                      setJobState(
+                        r.questions +
+                          ' questions retenues ; ' +
+                          r.excluded +
+                          ' hors des pages indexées',
+                      );
+                    })
+                  }
+                >
+                  Lancer le benchmark
+                </Button>
+                <p aria-live="polite">{jobState}</p>
+              </section>
+              {rows.length > 0 && (
+                <section>
+                  <h2>Mesures par question et configuration</h2>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={chartRows}>
+                      <XAxis
+                        dataKey="label"
+                        angle={-45}
+                        textAnchor="end"
+                        height={120}
+                        interval={0}
+                        tick={{ fontSize: 10 }}
+                      />
+                      <YAxis domain={[0, 1]} />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="precision_at_k" name="Précision" fill="#287969" />
+                      <Bar dataKey="recall_at_k" name="Rappel" fill="#94bcb2" />
+                      <Bar dataKey="mrr" name="MRR" fill="#546e9c" />
+                      <Bar dataKey="ndcg" name="nDCG" fill="#b2925a" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                  <h3>Latence moyenne du retrieval</h3>
+                  <p className="muted">
+                    Mesures enregistrées pour chaque configuration, en millisecondes. Le cache
+                    d’embeddings est partagé ; ces temps ne mesurent pas un démarrage à froid.
+                  </p>
+                  <ResponsiveContainer width="100%" height={300}>
+                    <BarChart data={chartRows}>
+                      <XAxis
+                        dataKey="label"
+                        angle={-45}
+                        textAnchor="end"
+                        height={120}
+                        interval={0}
+                        tick={{ fontSize: 10 }}
+                      />
+                      <YAxis />
+                      <Tooltip />
+                      <Legend />
+                      <Bar dataKey="latency_ms" name="Latence moyenne (ms)" fill="#287969" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                  <div className="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Question · difficultés en tête</th>
+                          <th>Méthode</th>
+                          <th>Mode</th>
+                          <th>Précision</th>
+                          <th>Rappel</th>
+                          <th>MRR</th>
+                          <th>nDCG</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[...rows]
+                          .sort((a, b) => a.mrr - b.mrr)
+                          .map((r, i) => (
+                            <tr key={i}>
+                              <td>
+                                <Button
+                                  onClick={() => {
+                                    setQuestion(
+                                      evaluationQuestions.find((q) => q.id === r.question_id)
+                                        ?.question || '',
+                                    );
+                                    setMode(r.mode);
+                                    setTab(methods.indexOf(r.method) + 1);
+                                    setAnswer('');
+                                    setResult({ hits: r.hits || [], latency_ms: r.latency_ms });
+                                  }}
+                                >
+                                  {evaluationQuestions.find((q) => q.id === r.question_id)
+                                    ?.question || r.question_id}
+                                </Button>
+                              </td>
+                              <td>{methodLabel(r.method)}</td>
+                              <td>{modeLabel(r.mode)}</td>
+                              <td>{r.precision_at_k.toFixed(3)}</td>
+                              <td>{r.recall_at_k.toFixed(3)}</td>
+                              <td>{r.mrr.toFixed(3)}</td>
+                              <td>{r.ndcg.toFixed(3)}</td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {['csv', 'json', 'html', 'pdf'].map((f) => (
+                    <a key={f} href={'/api/v1/exports/' + exportId + '?format=' + f}>
+                      Exporter {f.toUpperCase()}{' '}
+                    </a>
+                  ))}
+                  <p>Résultats descriptifs ; aucun gagnant statistiquement établi.</p>
+                  <h3>Tailles des chunks des index actifs</h3>
+                  <p className="muted">
+                    Nombre de chunks par tranche de tokens du texte original. Le mode enrichi
+                    conserve les mêmes frontières. Ces index actifs peuvent différer des versions
+                    figées dans un ancien benchmark.
+                  </p>
+                  <ResponsiveContainer width="100%" height={280}>
+                    <BarChart
+                      data={Array.from({ length: 6 }, (_, bucket) => ({
+                        label:
+                          bucket === 5
+                            ? 'Plus de 500'
+                            : `${bucket * 100 + 1}–${(bucket + 1) * 100}`,
+                        ...Object.fromEntries(
+                          methods.map((m) => [
+                            m,
+                            (
+                              status?.indexes.find(
+                                (idx) => idx.active && idx.method === m && idx.mode === 'baseline',
+                              )?.token_distribution || []
+                            ).filter((n) =>
+                              bucket === 5 ? n > 500 : n > bucket * 100 && n <= (bucket + 1) * 100,
+                            ).length,
+                          ]),
+                        ),
+                      }))}
+                    >
+                      <XAxis dataKey="label" />
+                      <YAxis allowDecimals={false} />
+                      <Tooltip />
+                      <Legend />
+                      {methods.map((m, i) => (
+                        <Bar
+                          key={m}
+                          dataKey={m}
+                          name={methodLabel(m)}
+                          fill={['#287969', '#546e9c', '#b2925a'][i]}
+                        />
+                      ))}
+                    </BarChart>
+                  </ResponsiveContainer>
+                  <h3>Volume et durée de construction</h3>
+                  <p className="muted">
+                    Durée enregistrée de la phase embeddings et insertion, avec le cache disponible
+                    lors de l’exécution ; elle exclut l’extraction et le découpage. Une reprise peut
+                    réutiliser des embeddings déjà calculés.
+                  </p>
+                  <div className="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Méthode</th>
+                          <th>Mode</th>
+                          <th>Pages</th>
+                          <th>Chunks</th>
+                          <th>Durée (s)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {status?.indexes
+                          .filter((idx) => idx.active)
+                          .map((idx) => (
+                            <tr key={idx.collection}>
+                              <td>{methodLabel(idx.method)}</td>
+                              <td>{modeLabel(idx.mode)}</td>
+                              <td>{idx.pages}</td>
+                              <td>{idx.count}</td>
+                              <td>{idx.seconds?.toFixed(1) ?? 'Non mesurée'}</td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+            </>
+          )}
+          {tab === 6 && rows.length > 0 && <ScientificSummary benchmarkId={exportId} />}
+          {tab === 6 && <AnswerReview />}
+          {tab === 7 && (
+            <>
+              <JobMonitor />
+              <section>
+                <h2>Indexation explicite</h2>
+                <p>
+                  Chaque lancement construit les six configurations. Le modèle local est chargé à la
+                  demande ; l’opération peut être longue.
+                </p>
+                <label>
+                  Nombre de pages
+                  <input
+                    type="number"
+                    min={1}
+                    max={2000}
+                    value={pages}
+                    onChange={(e) => setPages(+e.target.value)}
+                  />
+                </label>
+                <Button
+                  disabled={busy}
+                  onClick={() =>
+                    run(async () => setJob((await api<{ id: string }>('index', { pages })).id))
+                  }
+                >
+                  Lancer l’indexation
+                </Button>
+                <p aria-live="polite">{jobState}</p>
+              </section>
+              <section>
+                <h2>Modèles et confidentialité</h2>
+                <p>Modèle Gemini configuré : {status?.gemini_model || 'Non disponible'}</p>
+                <p>Embeddings : {status?.embedding_model || 'Non disponible'}</p>
+                <p>
+                  Gemini :{' '}
+                  {status?.gemini_configured
+                    ? 'Clé configurée côté serveur ; appel à vérifier'
+                    : 'Non configuré'}
+                </p>
+                <p>
+                  Mode local mono-utilisateur. Configuration serveur via les variables
+                  d’environnement.
+                </p>
+              </section>
+            </>
+          )}
+        </div>
+      </main>
+      {selected && (
+        <div
+          className="overlay"
+          onClick={() => setSelected(undefined)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setSelected(undefined);
+            if (e.key === 'Tab') {
+              const elements = e.currentTarget.querySelectorAll<HTMLElement>('button,a,summary');
+              const first = elements[0],
+                last = elements[elements.length - 1];
+              if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last?.focus();
+              } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first?.focus();
+              }
+            }
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="source-dialog-title"
+            className="detail"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Button id="close-source" onClick={() => setSelected(undefined)}>
+              Fermer
+            </Button>
+            <h2 id="source-dialog-title">Source · page {selected.pdf_page_start}</h2>
+            <p>{selected.hierarchy_path.join(' › ')}</p>
+            <p>
+              {selected.tokens} tokens · score {selected.score?.toFixed(3) ?? 'non classé'}
+            </p>
+            <h3>Texte original</h3>
+            <pre>{selected.source_text}</pre>
+            <h3>Texte contextualisé</h3>
+            <pre>{selected.contextualized_text}</pre>
+            <details>
+              <summary>Métadonnées complètes</summary>
+              <pre>{JSON.stringify(selected, null, 2)}</pre>
+            </details>
+            <h3>Provenance</h3>
+            <pre>{JSON.stringify(selected.source_offsets, null, 2)}</pre>
+            <a href={'/api/v1/documents/pdf#page=' + selected.pdf_page_start} target="_blank">
+              Consulter la page PDF
+            </a>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

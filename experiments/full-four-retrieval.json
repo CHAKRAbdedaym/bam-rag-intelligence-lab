@@ -1,0 +1,158 @@
+[
+  {
+    "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+    "method": "recursive",
+    "mode": "contextualized",
+    "indexed_pages": 1268,
+    "retrieval_ms": 1427.5310649991297,
+    "hits": [
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "6",
+        "score": 0.8769376
+      },
+      {
+        "page": 515,
+        "legal_text_reference": "14/G/2006",
+        "article_number": "10",
+        "score": 0.86455446
+      },
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "9",
+        "score": 0.8610389
+      },
+      {
+        "page": 22,
+        "legal_text_reference": "40-17",
+        "article_number": "14",
+        "score": 0.85975003
+      },
+      {
+        "page": 23,
+        "legal_text_reference": "40-17",
+        "article_number": "16",
+        "score": 0.85769004
+      }
+    ]
+  },
+  {
+    "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+    "method": "recursive",
+    "mode": "baseline",
+    "indexed_pages": 1268,
+    "retrieval_ms": 86.46138599942788,
+    "hits": [
+      {
+        "page": 516,
+        "legal_text_reference": "14/G/2006",
+        "article_number": "13",
+        "score": 0.87024695
+      },
+      {
+        "page": 559,
+        "legal_text_reference": "1/W/2018",
+        "article_number": "15",
+        "score": 0.8608817
+      },
+      {
+        "page": 706,
+        "legal_text_reference": null,
+        "article_number": "39",
+        "score": 0.8600341
+      },
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "6",
+        "score": 0.8590318
+      },
+      {
+        "page": 20,
+        "legal_text_reference": "40-17",
+        "article_number": "premier",
+        "score": 0.8590178
+      }
+    ]
+  },
+  {
+    "collection": "bam_89df69fdc081749227c74179b054cefc",
+    "method": "fixed",
+    "mode": "contextualized",
+    "indexed_pages": 1268,
+    "retrieval_ms": 74.68873099969642,
+    "hits": [
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "6",
+        "score": 0.8769376
+      },
+      {
+        "page": 515,
+        "legal_text_reference": "14/G/2006",
+        "article_number": "10",
+        "score": 0.86455446
+      },
+      {
+        "page": 722,
+        "legal_text_reference": null,
+        "article_number": "15",
+        "score": 0.86421716
+      },
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "9",
+        "score": 0.8610389
+      },
+      {
+        "page": 22,
+        "legal_text_reference": "40-17",
+        "article_number": "14",
+        "score": 0.85975003
+      }
+    ]
+  },
+  {
+    "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+    "method": "fixed",
+    "mode": "baseline",
+    "indexed_pages": 1268,
+    "retrieval_ms": 405.95254599975306,
+    "hits": [
+      {
+        "page": 516,
+        "legal_text_reference": "14/G/2006",
+        "article_number": "13",
+        "score": 0.87024695
+      },
+      {
+        "page": 84,
+        "legal_text_reference": "51-20",
+        "article_number": "160",
+        "score": 0.8623351
+      },
+      {
+        "page": 21,
+        "legal_text_reference": "40-17",
+        "article_number": "6",
+        "score": 0.8590318
+      },
+      {
+        "page": 20,
+        "legal_text_reference": "40-17",
+        "article_number": "premier",
+        "score": 0.8590178
+      },
+      {
+        "page": 516,
+        "legal_text_reference": "14/G/2006",
+        "article_number": "12",
+        "score": 0.8571961
+      }
+    ]
+  }
+]
