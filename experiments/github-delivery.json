@@ -13,5 +13,9 @@
     "model weights",
     "database volumes"
   ],
-  "note": "Cette preuve vise le commit source initial immuable ; la livraison finale ajoute uniquement les preuves et la documentation."
+  "note": "Cette preuve vise le commit source initial immuable ; la livraison finale ajoute uniquement les preuves et la documentation.",
+  "published_gemini_fix_commit": "237abf5c54c9d35cbba6c458738b1ee66731fb8e",
+  "gemini_fix_remote_commit": "237abf5c54c9d35cbba6c458738b1ee66731fb8e",
+  "gemini_fix_remote_verified": true,
+  "gemini_fix_verified_at": "2026-11-08T18:03:53.904859+00:00"
 }

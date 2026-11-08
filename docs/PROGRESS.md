@@ -243,3 +243,7 @@ Correction des défauts : modèle réel/default/example alignés, diagnostics fr
 96 tests backend réussis en 2,63 s, cinq tests NDJSON ; six erreurs Chromium injectées réussies, sept contrôles erreurs historiques, intégration réelle dix contrôles et suivi avec génération simulée réussis. Régression retrieval/comparaison sans génération rejouée. Builds backend/frontend/worker réussis ; code déployé aligné par SHA-256. Six index inchangés, nombres Qdrant réels et deux benchmarks de 390 lignes conservés : gemini-fix-preservation-check.json.
 
 État : génération réelle opérationnelle sur une question sourcée ; certification générale des réponses et annotations humaines indépendantes toujours non revendiquées. Diagnostic détaillé GEMINI_DIAGNOSTIC.md. Prochaine étape de livraison : vérifier le scan secrets et les derniers retours QA, committer/pousser la correction sur le dépôt privé existant, régénérer l’archive source.
+
+### Livraison du correctif Gemini
+
+Correctif 237abf5c54c9d35cbba6c458738b1ee66731fb8e poussé et vérifié identique à main distant sur le dépôt privé existant. Preuve mise à jour dans experiments/github-delivery.json. Auteur unique CHAKRAbdedaym. La génération réelle est opérationnelle sur le parcours vérifié ; services sains, six index et benchmarks complets préservés. Aucun appel supplémentaire n’est requis pour finaliser cette correction.
