@@ -1,0 +1,172 @@
+{
+  "indexes": [
+    {
+      "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+      "count": 4853,
+      "status": "ready",
+      "active": true,
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "count": 4853,
+      "status": "ready",
+      "active": true,
+      "method": "semantic",
+      "mode": "baseline",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+      "count": 4635,
+      "status": "ready",
+      "active": true,
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+      "count": 4635,
+      "status": "ready",
+      "active": true,
+      "method": "recursive",
+      "mode": "baseline",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_89df69fdc081749227c74179b054cefc",
+      "count": 4565,
+      "status": "ready",
+      "active": true,
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+      "count": 4565,
+      "status": "ready",
+      "active": true,
+      "method": "fixed",
+      "mode": "baseline",
+      "pages": 1268
+    },
+    {
+      "collection": "bam_48767f2f12ef14bf0780459d920c6b23",
+      "count": 84,
+      "status": "ready",
+      "active": false,
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_6c40d20e17b91066181040bd9a589df8",
+      "count": 84,
+      "status": "ready",
+      "active": false,
+      "method": "semantic",
+      "mode": "baseline",
+      "pages": 30
+    },
+    {
+      "collection": "bam_9440f571e0c211b5dc43af36a5746a46",
+      "count": 78,
+      "status": "ready",
+      "active": false,
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_3ecb458b207af2467203374a6d1c6e66",
+      "count": 78,
+      "status": "ready",
+      "active": false,
+      "method": "recursive",
+      "mode": "baseline",
+      "pages": 30
+    },
+    {
+      "collection": "bam_e33314882a68d3a3a46bf688bfd2e6d3",
+      "count": 74,
+      "status": "ready",
+      "active": false,
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_f183344de435b45fafacf3d41441e5c9",
+      "count": 74,
+      "status": "ready",
+      "active": false,
+      "method": "fixed",
+      "mode": "baseline",
+      "pages": 30
+    },
+    {
+      "collection": "bam_3df72c610802185e8186b09bb11fe01b",
+      "count": 84,
+      "status": "superseded",
+      "active": false,
+      "method": "semantic",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_05b702ce46e66952360fac702a2df96c",
+      "count": 84,
+      "status": "superseded",
+      "active": false,
+      "method": "semantic",
+      "mode": "baseline",
+      "pages": 30
+    },
+    {
+      "collection": "bam_0257b1fac4226343bdd5939a43d6c6f9",
+      "count": 78,
+      "status": "superseded",
+      "active": false,
+      "method": "recursive",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_bd14c251a4c124a1e5ea882ba017c177",
+      "count": 78,
+      "status": "superseded",
+      "active": false,
+      "method": "recursive",
+      "mode": "baseline",
+      "pages": 30
+    },
+    {
+      "collection": "bam_a4603e4358cc2513eabbc36e9fa9ce93",
+      "count": 74,
+      "status": "superseded",
+      "active": false,
+      "method": "fixed",
+      "mode": "contextualized",
+      "pages": 30
+    },
+    {
+      "collection": "bam_fcd4ba88a48e0668d7e063f7c980c8dc",
+      "count": 74,
+      "status": "superseded",
+      "active": false,
+      "method": "fixed",
+      "mode": "baseline",
+      "pages": 30
+    }
+  ],
+  "services": {
+    "postgres": "op\u00e9rationnel",
+    "qdrant": "op\u00e9rationnel",
+    "redis": "op\u00e9rationnel",
+    "worker": "op\u00e9rationnel"
+  }
+}

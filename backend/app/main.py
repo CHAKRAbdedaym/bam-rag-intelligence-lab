@@ -16,6 +16,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from . import db
 from . import services as svc
+from .gemini_errors import DEFAULT_MODEL, report_generation_failure
 from .schemas import HierarchicalResponse, JobSummary, RetrievalResponse
 
 
@@ -85,7 +86,7 @@ def status():
     return {
         "services": deps,
         "gemini_configured": bool(os.getenv("GEMINI_API_KEY")),
-        "gemini_model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        "gemini_model": os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
         "embedding_model": os.getenv("EMBEDDING_MODEL", "intfloat/multilingual-e5-base"),
         "documents": documents,
         "indexes": indexes,
@@ -344,17 +345,14 @@ def chat(id: str, q: Query, guard=Depends(conversation_guard)):
                 )
                 + "\n"
             )
-        except Exception:  # noqa: BLE001 — frontière API/SSE : état explicite, erreur sensible masquée.
-            yield (
-                json.dumps(
-                    {
-                        "error": "Génération interrompue : vérifiez la clé, le quota et la disponibilité du modèle."
-                    }
-                )
-                + "\n"
-            )
+        except Exception as exc:  # noqa: BLE001 — message et diagnostic structurés sans secret.
+            yield json.dumps(report_generation_failure(exc), ensure_ascii=False) + "\n"
 
-    return StreamingResponse(stream(), media_type="application/x-ndjson")
+    return StreamingResponse(
+        stream(),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
 
 
 class AnswerReview(BaseModel):
@@ -429,19 +427,26 @@ def compare(q: ComparisonQuery):
         for r in results.values():
             try:
                 r["answer"] = svc.answer(q.question, r["hits"])
-            except Exception:  # noqa: BLE001 — frontière API/SSE : état explicite, erreur sensible masquée.
-                r["generation_error"] = (
-                    "Gemini indisponible : vérifier la clé, le quota et le modèle"
-                )
+            except Exception as exc:  # noqa: BLE001 — diagnostic sans contenu sensible.
+                failure = report_generation_failure(exc)
+                r["generation_error"] = failure["error"]
+                r["generation_failure"] = failure
     data = {
         "question": q.question,
         "configuration": q.model_dump(),
         "generation_configuration": {
-            "model": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+            "model": os.getenv("GEMINI_MODEL", DEFAULT_MODEL),
             "temperature": 0,
             "max_output_tokens": 1500,
             "context_budget_embedding_tokens": 4000,
             "prompt_version": "bam-fr-v1",
+            "thinking_level": (
+                "low"
+                if os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+                .removeprefix("models/")
+                .startswith("gemini-3")
+                else None
+            ),
         },
         "analysis": svc.analyze_comparison(results),
         "results": results,

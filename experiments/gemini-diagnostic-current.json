@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-08T17:47:49.705503+00:00",
+  "key_present": true,
+  "model": "gemini-3.6-flash",
+  "generation_tested": true,
+  "free_tier_confirmed_by_user": true,
+  "billing_activated": false,
+  "attempts": 1,
+  "supported_actions": [
+    "generateContent",
+    "countTokens",
+    "createCachedContent",
+    "batchGenerateContent"
+  ],
+  "text": "Bonjour.",
+  "stream_events": 2,
+  "success": true,
+  "duration_seconds": 1.868,
+  "rag_verification_artifact": "browser-gemini-real-check.json",
+  "root_cause_artifact": "gemini-generation-verification.json"
+}

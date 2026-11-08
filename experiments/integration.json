@@ -7,7 +7,7 @@
       "worker": "op\u00e9rationnel"
     },
     "gemini_configured": true,
-    "gemini_model": "gemini-2.5-flash",
+    "gemini_model": "gemini-3.6-flash",
     "embedding_model": "intfloat/multilingual-e5-base",
     "documents": [
       {

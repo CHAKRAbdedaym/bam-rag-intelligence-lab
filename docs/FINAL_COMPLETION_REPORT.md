@@ -1,6 +1,6 @@
 # Rapport final — BAM RAG Intelligence Lab
 
-**APPLICATION FONCTIONNELLE AVEC LIMITATIONS.** Les trois phases sont implémentées, intégrées et vérifiées sur les données disponibles. La génération Gemini réelle et une validation indépendante des annotations restent non validées ; aucune affirmation de validation intégrale n’est faite.
+**APPLICATION FONCTIONNELLE AVEC LIMITATIONS.** Les trois phases sont implémentées, intégrées et vérifiées sur les données disponibles. La génération Gemini réelle est maintenant vérifiée sur une question sourcée ; une validation indépendante des annotations reste non réalisée ; aucune affirmation de validation intégrale n’est faite.
 
 ## 1. État au début et réalisations de cette session
 
@@ -18,7 +18,7 @@ Le stockage applicatif utilise une table records avec payloads JSON et discrimin
 
 Phase 1 : extraction du PDF, hiérarchie heuristique, trois véritables chunkers, ContextEnricher déterministe, embeddings locaux, six collections isolées, recherche vectorielle et expansion parents/voisins distincte, dashboard et filtres.
 
-Phase 2 : trois assistants séparés, CRUD des conversations PostgreSQL, réouverture avec sources, suivi utilisant les questions utilisateur précédentes, flux NDJSON, contrôle des identifiants de citations ; comparaison à trois retrievals, lecteur PDF réel, microscope par page/plage/section/article et vue de lecture traçable. Les parcours génératifs ont été testés avec génération explicitement simulée ; cela ne valide pas Gemini réel.
+Phase 2 : trois assistants séparés, CRUD des conversations PostgreSQL, réouverture avec sources, suivi utilisant les questions utilisateur précédentes, flux NDJSON, contrôle des identifiants de citations ; comparaison à trois retrievals, lecteur PDF réel, microscope par page/plage/section/article et vue de lecture traçable. Les parcours simulés restent identifiés ; un parcours Gemini réel supplémentaire est désormais vérifié avec streaming et citations.
 
 Phase 3 : références source revues par agent, éditeur/validation de références, benchmarks RQ, métriques par passages communs, graphiques réels, synthèse descriptive, incertitude bootstrap, analyse par type et effet hiérarchique, grilles de jugement séparées, exports CSV/JSON/HTML/PDF.
 
@@ -43,7 +43,7 @@ Preuves : verification-1268-pages.json, provenance-audit-1268-pages.json, curren
 
 ## 5. Gemini
 
-Clé présente seulement côté serveur, ignorée par Git et absente des bundles inspectés. Authentification et disponibilité de gemini-2.5-flash réellement vérifiées. **Aucun appel de génération réel validé.** L’accès disponible ne prouve pas le plan gratuit/quota du projet ; aucun appel susceptible d’être facturé n’a été tenté, aucune facturation activée. Voir gemini-check.json. Les tests avec mocks sont identifiés comme tels.
+Clé présente seulement côté serveur, ignorée par Git et absente des bundles inspectés. Le défaut réel était **404 NOT_FOUND** : gemini-2.5-flash n’est plus accessible aux nouveaux utilisateurs, même si models.list le présente. Projet Free confirmé par utilisateur, tarif officiel vérifié. Le candidat 3.8 a rencontré des ReadTimeout ; **gemini-3.6-flash fonctionne réellement** : Bonjour en 1,868 s, puis question RAG depuis Chromium en 3,418 s, réponse française citant [S3] = loi 40-17/article 6/page 21. Streaming, persistance et réouverture après rechargement vérifiés. Aucune facturation activée. Preuves : gemini-generation-verification.json et GEMINI_DIAGNOSTIC.md. Les mocks restent séparés de cette preuve réelle.
 
 ## 6. Résultats scientifiques réellement calculés
 
@@ -107,4 +107,8 @@ Dépôt privé livré à votre demande : https://github.com/CHAKRAbdedaym/bam-ra
 
 Le dépôt comprend le PDF, le code, le dataset relu et les rapports ; il exclut les clés, modèles, environnements locaux et volumes des bases. Votre ami doit recevoir l’accès au dépôt privé ou une archive source sans secrets. Aucune clé SSH privée ni clé Gemini ne doit lui être transférée. Aucune application n’a été déployée publiquement.
 
-Blocages/limites : gratuité/quota Gemini non établi par les accès actuels ; aucune revue humaine indépendante ; hiérarchie heuristique, césures ambiguës et tableaux conservés avec prudence ; contexte de suivi simple plutôt qu’une reformulation linguistique avancée ; mode local sans authentification publique. Ces limites interdisent de revendiquer une génération Gemini réellement validée, une expertise juridique certifiée ou un gagnant scientifique universel. Toutes les autres fonctionnalités réalisables couvertes ci-dessus disposent de leurs preuves de test.
+Blocages/limites : aucune revue humaine indépendante ; hiérarchie heuristique, césures ambiguës et tableaux conservés avec prudence ; contexte de suivi simple plutôt qu’une reformulation linguistique avancée ; mode local sans authentification publique. Ces limites interdisent de revendiquer une qualité générative générale certifiée, une expertise juridique certifiée ou un gagnant scientifique universel. Toutes les autres fonctionnalités réalisables couvertes ci-dessus disposent de leurs preuves de test.
+
+## Complément de tests après correction Gemini
+
+96 tests backend réussis (2,63 s), cinq tests unitaires frontend NDJSON réussis, six erreurs navigateur injectées correctement distinguées et un véritable parcours RAG Gemini vérifié. Les builds et les régressions ciblées sont consignés dans GEMINI_DIAGNOSTIC.md. Les 76 tests et les onze scripts cités plus haut constituent les preuves de la clôture initiale, conservées historiquement.

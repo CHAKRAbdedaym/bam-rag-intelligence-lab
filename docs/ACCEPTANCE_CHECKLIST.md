@@ -30,14 +30,14 @@
 | Historique, rôles, sources et citations réouvertes | VALIDÉ | browser-history-check.json ; génération synthétique explicitement identifiée |
 | Suivi conversationnel | VALIDÉ | quatre messages persistés, dernières questions utilisateur reprises, réponses antérieures exclues des sources |
 | Reformulation linguistique avancée | PARTIEL | le contexte est une concaténation des questions précédentes ; aucune capacité avancée revendiquée |
-| SDK Gemini, streaming, erreurs, retries | VALIDÉ | tests avec mocks et intégration Redis/PostgreSQL ; NDJSON réel côté application |
-| Authentification/modèle Gemini | VALIDÉ | gemini-check.json : clé acceptée et modèle disponible |
-| Génération Gemini réelle gratuite | BLOQUÉ | plan/quota non établis par les accès disponibles ; aucune génération facturable tentée |
-| Réponses françaises et fidélité Gemini réelle | BLOQUÉ | dépend du test génératif réel ; mocks et contrôle d’IDs ne constituent pas cette preuve |
+| SDK Gemini, streaming, erreurs, retries | VALIDÉ | 20 tests supplémentaires, flux réel Chromium, erreurs injectées et EOF tronqué contrôlé ; retries 5xx limités |
+| Authentification/modèle Gemini | VALIDÉ | gemini-generation-verification.json : génération réelle gemini-3.6-flash ; ancien modèle 2.5 renvoyait 404 malgré models.list |
+| Génération Gemini réelle gratuite | VALIDÉ | projet Free confirmé par utilisateur ; Bonjour réel puis RAG réel, aucune facturation activée |
+| Réponses françaises et fidélité Gemini réelle | VALIDÉ | une question : stabilité des prix, citation [S3] = loi 40-17/article 6/page 21 ; aucune certification générale revendiquée |
 | Citations et alertes de support | VALIDÉ | identifiants effectivement fournis, liens PDF, alertes lexicales ; absence de certification sémantique générale |
 | Comparaison trois pipelines | VALIDÉ | même question/configuration, 15 sources, temps et contexte ; mode sans génération opérationnel |
 | Sources communes/exclusives par offsets | VALIDÉ | test et navigateur ; ne confond pas page commune et passage commun |
-| Réponses Gemini côte à côte réelles | BLOQUÉ | intégration implémentée, service génératif réel non validé |
+| Réponses Gemini côte à côte réelles | IMPLÉMENTÉ NON TESTÉ | générateur commun réel validé ; trois appels distants de comparaison non exécutés pour limiter le quota gratuit |
 | PDF.js, pages, recherche et texte | VALIDÉ | browser-pdf-check.json, PDF original et page 21 |
 | Microscope page/plage/section/article | VALIDÉ | offsets exacts, multipage, recalcul explicitement indiqué |
 | Dataset diversifié et source-grounded | VALIDÉ | dataset-audit.json : 65 questions, 67 références, onze parties, zéro paire proche au seuil 0,85 |
@@ -56,7 +56,7 @@
 | Lancement UI → API → Redis/RQ → SQL → graphiques | VALIDÉ | browser-benchmark-job-check.json : vrai worker, mesure réelle sur index complet, fixture temporaire supprimée |
 | Exports CSV/JSON/HTML/PDF | VALIDÉ | rapports complets, téléchargement navigateur et CSV comparé à PostgreSQL |
 | Grille d’évaluation générative déclarative | VALIDÉ | cinq notes et snapshot enregistrés ; aucune note humaine certifiée inventée |
-| Évaluation réelle de réponses Gemini | BLOQUÉ | dépendance à la génération et à une annotation indépendantes |
+| Évaluation réelle de réponses Gemini | PARTIEL | contrôle source manuel de la question réelle réussi ; évaluation indépendante généralisée non réalisée |
 | Six services et connexions | VALIDÉ | tous healthy ; dix contrôles d’intégration réels |
 | Docker Compose, volumes, Redis AOF | VALIDÉ | restauration réelle sans perte ; redis-migration.json |
 | Alembic | VALIDÉ | 001 (head), migrations au démarrage |
@@ -67,9 +67,11 @@
 | Contrôle de concurrence | VALIDÉ | garde d’indexation, worker séquentiel, verrou de conversation pendant le flux |
 | Validation, erreurs, payloads, secrets | VALIDÉ | tests API, erreurs françaises, 256 Kio, scan des sources/bundles et staging |
 | Authentification publique | NON COMMENCÉ | hors périmètre local autorisé ; aucune application exposée publiquement |
-| Tests backend | VALIDÉ | 76 réussis, zéro échec dans la dernière suite |
+| Tests backend | VALIDÉ | pytest-gemini-fix.log : 96 réussis, zéro échec final |
 | Tests navigateur | VALIDÉ | dix scripts en suite complète + parcours supplémentaire de lancement réel de benchmark ; onze scripts au total |
-| Build/TypeScript strict/Ruff/formatage | VALIDÉ | builds Docker et 20 fichiers Python conformes |
+| Build/TypeScript strict/Ruff/formatage | VALIDÉ | builds Docker, TypeScript strict, cinq tests NDJSON et 22 fichiers Python conformes |
 | Second audit indépendant | VALIDÉ | scientific-independent-audit.json : 780 lignes et exports revérifiés, puis dernier parcours worker/UI |
 | Documentation française et partage | VALIDÉ | guides, architecture, algorithmes, métadonnées, rapport final et installation ami |
 | Push GitHub privé | VALIDÉ | commit source bf28935 identique au SHA distant ; dépôt privé, auteur unique CHAKRAbdedaym ; github-delivery.json |
+
+Complément Gemini : browser-gemini-real-check.json (réel), browser-gemini-stream-check.json (six erreurs injectées, aucun appel fournisseur), frontend-gemini-stream-tests.log (cinq tests). Six index inchangés : gemini-fix-preservation-check.json.

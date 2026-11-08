@@ -1,9 +1,10 @@
 {
   "backend": {
     "command": "PYTHONPATH=backend .venv/bin/python -m pytest backend/tests -q",
-    "passed": 76,
+    "passed": 96,
     "failed": 0,
-    "seconds": 2.42
+    "seconds": 2.63,
+    "artifact": "pytest-gemini-fix.log"
   },
   "browser": {
     "scripts": 10,
@@ -13,5 +14,16 @@
     "total_verified_scripts": 11
   },
   "scientific_rows_independently_checked": 780,
-  "gemini_real_generation_verified": false
+  "gemini_real_generation_verified": true,
+  "gemini_fix": {
+    "model": "gemini-3.6-flash",
+    "real_rag_artifact": "browser-gemini-real-check.json",
+    "frontend_unit_tests_passed": 5,
+    "chromium_injected_error_scenarios_passed": 6,
+    "historical_error_checks_replayed": 7,
+    "retrieval_comparison_regression_checks_replayed": 10,
+    "integration_checks_passed": 10,
+    "indexes_unchanged": true,
+    "previous_full_browser_suite_preserved": true
+  }
 }

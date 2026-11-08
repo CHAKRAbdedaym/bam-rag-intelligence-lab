@@ -1,6 +1,6 @@
 # Vérification finale — 8 novembre 2026
 
-**APPLICATION FONCTIONNELLE AVEC LIMITATIONS.** Aucun test génératif Gemini réel ni certification humaine du dataset n’est revendiqué. Les vérifications historiques et incidents sont conservés dans FINAL_VERIFICATION_HISTORY.md et PROGRESS.md.
+**APPLICATION FONCTIONNELLE AVEC LIMITATIONS.** Gemini réel est désormais vérifié sur une question sourcée ; aucune certification humaine du dataset n’est revendiquée. Les vérifications historiques et incidents sont conservés dans FINAL_VERIFICATION_HISTORY.md et PROGRESS.md.
 
 ## Résultat du corpus complet
 
@@ -23,8 +23,8 @@ MRR descriptif : récursif original 0,6013 ; sémantique enrichi 0,6082. Rappel 
 
 | Vérification | Preuve et résultat |
 |---|---|
-| Backend pytest | pytest.log : **76 réussis en 2,42 s**, zéro échec final |
-| Ruff et formatage | tous contrôles réussis ; 20 fichiers conformes |
+| Backend pytest | pytest-gemini-fix.log : **96 réussis en 2,63 s**, zéro échec final |
+| Ruff et formatage | tous contrôles réussis ; 22 fichiers conformes |
 | Builds et TypeScript strict | images backend/frontend/worker construites ; lint/typages Next.js exécutés |
 | Code déployé | deployed-code-final.json : modules SHA-256 identiques aux sources dans backend/worker |
 | Intégration réelle | integration-final.log : dix contrôles PostgreSQL/Qdrant/Redis/API/PDF/conversations |
@@ -56,4 +56,12 @@ Frontend http://127.0.0.1:3000 ; API http://127.0.0.1:8000/docs. Nouvelle machin
 
 Dépôt privé livré à votre demande sous CHAKRAbdedaym/bam-rag-intelligence-lab. Push SSH réussi : commit source bf2893598a5abb6517b64e908d054fad59374c2f identique à la branche main distante, visibilité privée vérifiée par GitHub CLI. Auteur unique CHAKRAbdedaym, sans co-auteur. Preuve : experiments/github-delivery.json. Le PDF, le dataset et les preuves scientifiques sont partageables sans la clé, les modèles ou les volumes locaux.
 
-Gemini : clé acceptée et modèle disponible, mais plan gratuit/quota non établis avec les accès actuels ; aucune génération réelle ni dépense engagée. Aucune validation humaine indépendante ou certification juridique exhaustive. Hiérarchie heuristique, césures ambiguës et tableaux préservés avec prudence, suivi conversationnel simple, application locale sans authentification publique. Ces limites restent visibles dans le rapport final et la checklist.
+Gemini : génération réelle vérifiée avec gemini-3.6-flash après confirmation utilisateur du plan Free ; aucune facturation activée. Le modèle 2.5 précédent renvoyait 404 NOT_FOUND, retiré pour les nouveaux utilisateurs. Voir GEMINI_DIAGNOSTIC.md et gemini-generation-verification.json. Aucune validation humaine indépendante ou certification juridique exhaustive. Hiérarchie heuristique, césures ambiguës et tableaux préservés avec prudence, suivi conversationnel simple, application locale sans authentification publique. Ces limites restent visibles dans le rapport final et la checklist.
+
+## Correction Gemini et nouvelle vérification réelle
+
+Erreur initiale réelle 404 NOT_FOUND : gemini-2.5-flash retiré pour les nouveaux utilisateurs, malgré les métadonnées accessibles. Remplacement vérifié gemini-3.6-flash ; essai 3.8 non retenu après ReadTimeout. Clé présente dans Docker, .env.local transmis, aucune clé exposée. Erreurs fournisseur structurées et journalisées sans contenu sensible ; httpx et httpx2 pris en compte.
+
+Minimal réel Bonjour en 1,868 s. RAG réel depuis Chromium en 3,418 s : stabilité des prix [S3], loi 40-17/article 6/page PDF 21 vérifiés ; cinq événements NDJSON dont trois textuels, persistance et réouverture après rechargement. browser-gemini-real-check.json et captures associées. Le premier essai navigateur comportait une instruction de forme ajoutée à la question, dégradait le retrieval et obtenait une abstention ; l’outil CDP ne pouvait pas lire le body streamé. Le contrôle corrigé conserve la question canonique et observe une copie du vrai flux avec Response.clone, sans mock fournisseur.
+
+96 tests backend, cinq tests NDJSON, six scénarios Chromium d’erreurs injectées ; tests historiques de retrieval, comparaison sans génération et erreurs rejoués. gemini-fix-preservation-check.json compare les index avant/après et le SHA-256 des modules déployés backend/worker. Les expériences scientifiques antérieures ne sont pas recalculées ni modifiées par ce changement de modèle de génération.

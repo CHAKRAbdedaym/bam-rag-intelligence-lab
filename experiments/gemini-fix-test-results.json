@@ -1,0 +1,35 @@
+{
+  "backend": {
+    "passed": 96,
+    "failed": 0,
+    "seconds": 2.63
+  },
+  "frontend_ndjson_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "chromium": {
+    "gemini_real_rag": "passed",
+    "injected_errors_passed": 6,
+    "historical_errors_passed": 7,
+    "retrieval_comparison_export_checks_passed": 10,
+    "page_errors": []
+  },
+  "integration": {
+    "real_service_checks_passed": 10,
+    "mocked_generation_followup": "passed, not a real Gemini call"
+  },
+  "builds": [
+    "backend",
+    "worker",
+    "frontend, strict TypeScript and lint"
+  ],
+  "ruff": "passed, 22 files already formatted",
+  "deployed_code": "SHA-256 backend/worker match sources",
+  "gemini_real_model": "gemini-3.6-flash",
+  "scientific_results_and_six_indexes_preserved": true,
+  "limits": [
+    "Une question RAG réelle, pas une certification générale des réponses",
+    "Quota, clé invalide, proxy et réseau testés avec erreurs injectées"
+  ]
+}

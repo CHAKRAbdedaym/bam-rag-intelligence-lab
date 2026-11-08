@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-11-08T17:54:32.847343+00:00",
+  "original_error": {
+    "http_code": 404,
+    "status": "NOT_FOUND",
+    "model": "gemini-2.5-flash",
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements."
+  },
+  "root_cause": "Modèle configuré retiré pour ce projet/nouveaux utilisateurs malgré sa présence dans models.list/models.get. Exception masquée par le backend.",
+  "docker": {
+    "env_local_passed_to_backend": true,
+    "key_present_inside_backend": true,
+    "proxy_variables_present": false,
+    "google_genai_version": "3.0.0"
+  },
+  "replacement_candidate": {
+    "model": "gemini-3.8-flash",
+    "result": "ReadTimeout aux délais 30 puis 60 s, y compris httpx2.ReadTimeout ; modèle non retenu. Aucune preuve de quota épuisé."
+  },
+  "selected_model": "gemini-3.6-flash",
+  "free_tier_evidence": "Utilisateur confirme le projet Free dans AI Studio ; documentation officielle tarif gratuit entrée/sortie pour gemini-3.6-flash.",
+  "official_pricing": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.6-flash",
+  "billing_activated": false,
+  "minimal_real_test": {
+    "timestamp": "2026-11-08T17:47:49.705503+00:00",
+    "key_present": true,
+    "model": "gemini-3.6-flash",
+    "generation_tested": true,
+    "free_tier_confirmed_by_user": true,
+    "billing_activated": false,
+    "attempts": 1,
+    "supported_actions": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ],
+    "text": "Bonjour.",
+    "stream_events": 2,
+    "success": true,
+    "duration_seconds": 1.868
+  },
+  "rag_browser_real_test": {
+    "gemini_real_call": true,
+    "free_tier_confirmed_by_user": true,
+    "model": "gemini-3.6-flash",
+    "conversation_id": "f7cf3c01-42b4-4a14-8a45-794b4a80ae18",
+    "question": "Quel est l’objectif principal de Bank Al-Maghrib ?",
+    "duration_seconds": 3.418,
+    "http_status": 200,
+    "event_count": 5,
+    "network_stream_reads": 5,
+    "success": true,
+    "answer": "D'après les sources fournies, l'objectif principal de Bank Al-Maghrib est de maintenir la stabilité des prix [S3].",
+    "citation_ranks": [
+      3
+    ],
+    "source_verification": "Loi 40-17, article 6, page PDF 21 : stabilité des prix",
+    "persisted": true,
+    "reopened_after_reload": true,
+    "page_errors": [],
+    "stream_text_events": 3
+  },
+  "scope": "Une question réelle avec citations vérifiées ; pas de certification générale des réponses générées."
+}

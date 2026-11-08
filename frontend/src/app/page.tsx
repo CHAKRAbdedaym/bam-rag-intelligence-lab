@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { api } from '../lib/api';
+import { readGenerationStream } from '../lib/generation-stream';
 import { ReadingView } from '../features/documents/reading-view';
 import { AnswerReview } from '../features/evaluation/answer-review';
 import { ScientificSummary } from '../features/evaluation/scientific-summary';
@@ -290,24 +291,18 @@ function Home() {
           : 'Le serveur ne peut pas traiter cette demande pour le moment.',
       );
     }
-    const reader = r.body!.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
     setAnswer('');
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const lines = buffer.split('\n');
-      buffer = lines.pop() || '';
-      for (const line of lines) {
-        if (!line) continue;
-        const d = JSON.parse(line);
-        if (d.text) setAnswer((a) => a + d.text);
-        if (d.sources) setResult(d.sources);
-        if (d.error) throw Error(d.error);
-      }
-    }
+    await readGenerationStream<{
+      text?: string;
+      sources?: Result;
+      done?: boolean;
+      error?: string;
+      error_code?: string;
+      provider_http_status?: number;
+    }>(r, (event) => {
+      if (event.text) setAnswer((a) => a + event.text);
+      if (event.sources) setResult(event.sources);
+    });
     setConvs(await api<Conv[]>('conversations'));
     setAnswer('');
   }

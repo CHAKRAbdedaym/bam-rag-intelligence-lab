@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-08T17:42:52.200236+00:00",
+  "key_present": true,
+  "model": "gemini-3.8-flash",
+  "generation_tested": true,
+  "free_tier_confirmed_by_user": true,
+  "billing_activated": false,
+  "attempts": 1,
+  "supported_actions": [
+    "generateContent",
+    "countTokens",
+    "createCachedContent",
+    "batchGenerateContent"
+  ],
+  "success": false,
+  "error": "Le flux de génération Gemini a échoué. Consultez le diagnostic serveur avec le code d’erreur affiché.",
+  "error_code": "GEMINI_STREAM_ERROR",
+  "duration_seconds": 60.873
+}

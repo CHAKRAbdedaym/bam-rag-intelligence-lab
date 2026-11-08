@@ -231,3 +231,15 @@ Contrôle complémentaire final : browser-benchmark-job-check.json vérifie un l
 ## Livraison GitHub privée vérifiée
 
 Push SSH initial terminé avec succès. Commit source bf2893598a5abb6517b64e908d054fad59374c2f identique à `git ls-remote origin refs/heads/main` ; GitHub CLI confirme le dépôt privé CHAKRAbdedaym/bam-rag-intelligence-lab. Auteur unique CHAKRAbdedaym, sans co-auteur. Preuve versionnée : experiments/github-delivery.json. La mise à jour finale ajoute les documents de livraison ; aucun code applicatif ne change après les tests. Archive source contrôlée, sans secrets, modèles ou volumes ; checksum local hors Git pour éviter une référence circulaire. Votre ami peut recevoir cette archive ou accéder au dépôt privé après invitation par le propriétaire. Les limites Gemini/annotations restent inchangées.
+
+## Correction Gemini réelle — 8 novembre 2026
+
+Après confirmation utilisateur du projet Free, reproduction réelle : **404 NOT_FOUND**, gemini-2.5-flash inaccessible aux nouveaux utilisateurs malgré models.get/list. `.env.local` était bien transmis, clé présente et aucune variable proxy dans Docker. Le backend masquait cette cause sans log spécifique. Le candidat 3.8 recommandé a rencontré des ReadTimeout (30/60 s). Modèle stable **gemini-3.6-flash** retenu après Bonjour réel en 1,868 s. Aucune activation de facturation.
+
+Correction des défauts : modèle réel/default/example alignés, diagnostics français structurés et logs sans secrets ; exceptions httpx2 du SDK prises en charge ; clients fermés ; pas de retry 404/429 ; flux vide refusé. Frontend NDJSON robuste aux octets fragmentés, dernière ligne sans saut et arrêt sans done.
+
+**RAG réel Chromium réussi en 3,418 s** : stabilité des prix [S3], loi 40-17/article 6/page PDF 21 ; cinq événements NDJSON dont trois textuels, citation PDF, persistance et réouverture après reload. Preuves gemini-generation-verification.json et browser-gemini-real-check.json ; captures inspectables. Le premier test QA CDP ne pouvait lire le body streamé ; remplacement par observation Response.clone du vrai fetch. Sa question enrichie d’une instruction de forme altérait les passages et obtenait une abstention justifiée. Test final canonique réussi ; aucune génération simulée dans cette preuve.
+
+96 tests backend réussis en 2,63 s, cinq tests NDJSON ; six erreurs Chromium injectées réussies, sept contrôles erreurs historiques, intégration réelle dix contrôles et suivi avec génération simulée réussis. Régression retrieval/comparaison sans génération rejouée. Builds backend/frontend/worker réussis ; code déployé aligné par SHA-256. Six index inchangés, nombres Qdrant réels et deux benchmarks de 390 lignes conservés : gemini-fix-preservation-check.json.
+
+État : génération réelle opérationnelle sur une question sourcée ; certification générale des réponses et annotations humaines indépendantes toujours non revendiquées. Diagnostic détaillé GEMINI_DIAGNOSTIC.md. Prochaine étape de livraison : vérifier le scan secrets et les derniers retours QA, committer/pousser la correction sur le dépôt privé existant, régénérer l’archive source.

@@ -39,3 +39,7 @@ La première commande ne duplique pas un job vivant. La seconde surveille le job
 ## Volume Redis explicite
 
 Avant un premier démarrage sur une nouvelle machine : `docker volume create bam-rag-redis`. Compose référence ce volume externe, conservé indépendamment de la recréation des conteneurs. Redis démarre avec AOF et appendfsync everysec. Sur ce workspace, les données du volume anonyme préexistant ont été copiées à froid et le volume original a été conservé ; voir experiments/redis-migration.json. Ne pas supprimer ce volume pour résoudre un problème de jobs.
+
+## Gemini : modèle et diagnostic
+
+Modèle vérifié : `GEMINI_MODEL=gemini-3.6-flash`. Le modèle 2.5 Flash renvoie désormais 404 NOT_FOUND pour ce projet ; sa présence dans models.list ne suffit pas. Voir [GEMINI_DIAGNOSTIC.md](GEMINI_DIAGNOSTIC.md). `.env.local` surcharge `.env` dans les services backend/worker et reste ignoré par Git. Après modification de ces fichiers, redémarrer uniquement le backend avec `docker compose up -d --no-deps backend` ; actualiser le worker uniquement lorsqu’il est inactif. Un simple `docker compose restart` ne recharge pas les variables d’environnement. Aucun index n’a besoin d’être reconstruit pour changer le modèle de génération. Vérifier le plan Free et le quota dans AI Studio avant tout appel réel.

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "GEMINI_MODEL_UNAVAILABLE",
+    "GEMINI_QUOTA_EXHAUSTED",
+    "GEMINI_AUTHENTICATION",
+    "GEMINI_TIMEOUT",
+    "GEMINI_NETWORK_ERROR",
+    "truncated_stream_detected"
+  ],
+  "page_errors": [],
+  "gemini_called": false,
+  "injected_errors": true
+}
