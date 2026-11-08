@@ -37,5 +37,5 @@ result={'new_rows_independently_checked':130,'metrics_checked':6,'rrf_scores_che
 (ROOT/'experiments/hybrid-independent-audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
 ranking=json.loads((ROOT/'experiments/hybrid-score-ranking.json').read_text())
 with (ROOT/'experiments/hybrid-score-ranking.csv').open('w',newline='') as f:
- w=csv.DictWriter(f,fieldnames=ranking['rows'][0].keys());w.writeheader();w.writerows(ranking['rows'])
+ w=csv.DictWriter(f,fieldnames=ranking['rows'][0].keys(),lineterminator='\n');w.writeheader();w.writerows(ranking['rows'])
 print(json.dumps(result,ensure_ascii=False))

@@ -17,5 +17,8 @@
   "published_gemini_fix_commit": "237abf5c54c9d35cbba6c458738b1ee66731fb8e",
   "gemini_fix_remote_commit": "237abf5c54c9d35cbba6c458738b1ee66731fb8e",
   "gemini_fix_remote_verified": true,
-  "gemini_fix_verified_at": "2026-11-08T18:03:53.904859+00:00"
+  "gemini_fix_verified_at": "2026-11-08T18:03:53.904859+00:00",
+  "published_hybrid_commit": "8b2127483beee0b0b738a5c9d3331564ab31fc16",
+  "hybrid_remote_verified": true,
+  "hybrid_verified_at": "2026-11-08T19:53:34.978626+00:00"
 }

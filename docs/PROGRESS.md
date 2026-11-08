@@ -265,3 +265,5 @@ Documentation mise à jour : README, ARCHITECTURE, RAG_PIPELINE, EVALUATION, HYB
 ## Publication de la mise à jour Hybrid
 
 Après le checkpoint local ci-dessus, l’utilisateur a explicitement demandé le push GitHub. La livraison regroupe Hybrid, la comparaison à quatre avec scores, les correctifs d’historique, les tests et les preuves de benchmark. Destination : dépôt privé CHAKRAbdedaym/bam-rag-intelligence-lab, branche main ; auteur CHAKRAbdedaym. Aucun changement applicatif supplémentaire ni nouvelle indexation pour cette publication.
+
+Push Hybrid réussi : commit source 8b2127483beee0b0b738a5c9d3331564ab31fc16 publié sur main. Dépôt privé confirmé ; preuve dans experiments/github-delivery.json. Normalisation des fins de lignes du CSV sans modification des valeurs scientifiques.

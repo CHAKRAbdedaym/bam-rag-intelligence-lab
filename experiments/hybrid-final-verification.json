@@ -40,10 +40,11 @@
   "browser_rag_regression_checks": 10,
   "gemini_hybrid_real_success": true,
   "gemini_real_artifact": "browser-gemini-hybrid-real-check.json",
-  "github_pushed": false,
+  "github_pushed": true,
   "limitations": [
     "Annotations relues par agent sans validation humaine indépendante",
     "Différences de notes non statistiquement concluantes",
     "Latences historiques et nouvelles issues de sessions distinctes"
-  ]
+  ],
+  "published_source_commit": "8b2127483beee0b0b738a5c9d3331564ab31fc16"
 }
