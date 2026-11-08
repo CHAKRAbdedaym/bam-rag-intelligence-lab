@@ -21,3 +21,6 @@ dist/
 data/transfers/
 *.pid
 .DS_Store
+
+# Contrôle de l’archive locale, régénéré après le dernier commit
+/experiments/source-archive-check.json

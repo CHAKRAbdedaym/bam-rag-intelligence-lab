@@ -54,6 +54,6 @@ docker compose -f docker-compose.yml -f docker-compose.offline.yml up -d --no-bu
 
 Frontend http://127.0.0.1:3000 ; API http://127.0.0.1:8000/docs. Nouvelle machine : INSTALLATION_AMI.md et scripts/start-docker.sh. Le guide réseau sur un autre PC n’est pas présenté comme un test matériel effectué ; le profil local, les images, l’extraction vierge et la commande Docker d’import ont été vérifiés.
 
-Dépôt privé créé à votre demande sous CHAKRAbdedaym/bam-rag-intelligence-lab. L’état de push sera consigné après contrôle du SHA distant. Le PDF, le dataset et les preuves scientifiques sont partageables sans la clé, les modèles ou les volumes locaux.
+Dépôt privé livré à votre demande sous CHAKRAbdedaym/bam-rag-intelligence-lab. Push SSH réussi : commit source bf2893598a5abb6517b64e908d054fad59374c2f identique à la branche main distante, visibilité privée vérifiée par GitHub CLI. Auteur unique CHAKRAbdedaym, sans co-auteur. Preuve : experiments/github-delivery.json. Le PDF, le dataset et les preuves scientifiques sont partageables sans la clé, les modèles ou les volumes locaux.
 
 Gemini : clé acceptée et modèle disponible, mais plan gratuit/quota non établis avec les accès actuels ; aucune génération réelle ni dépense engagée. Aucune validation humaine indépendante ou certification juridique exhaustive. Hiérarchie heuristique, césures ambiguës et tableaux préservés avec prudence, suivi conversationnel simple, application locale sans authentification publique. Ces limites restent visibles dans le rapport final et la checklist.

@@ -1,0 +1,17 @@
+{
+  "repository": "CHAKRAbdedaym/bam-rag-intelligence-lab",
+  "url": "https://github.com/CHAKRAbdedaym/bam-rag-intelligence-lab",
+  "private": true,
+  "published_source_commit": "bf2893598a5abb6517b64e908d054fad59374c2f",
+  "remote_source_commit": "bf2893598a5abb6517b64e908d054fad59374c2f",
+  "source_commit_verified": true,
+  "author": "CHAKRAbdedaym",
+  "verified_at": "2026-11-08T15:15:54.939254+00:00",
+  "excluded": [
+    "server secrets",
+    "SSH private keys",
+    "model weights",
+    "database volumes"
+  ],
+  "note": "Cette preuve vise le commit source initial immuable ; la livraison finale ajoute uniquement les preuves et la documentation."
+}

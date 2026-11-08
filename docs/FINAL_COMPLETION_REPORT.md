@@ -103,7 +103,7 @@ URLs HTTP 200 vérifiées : http://127.0.0.1:3000, http://127.0.0.1:8000/docs, h
 
 ## 10. GitHub, partage et limites restantes
 
-Dépôt privé créé à votre demande : https://github.com/CHAKRAbdedaym/bam-rag-intelligence-lab. Auteur configuré des nouveaux commits : CHAKRAbdedaym, sans co-auteur ajouté. Le push reste à vérifier après le commit de ce rapport ; sa preuve sera enregistrée dans PROGRESS.md.
+Dépôt privé livré à votre demande : https://github.com/CHAKRAbdedaym/bam-rag-intelligence-lab. Push SSH réussi ; commit source bf2893598a5abb6517b64e908d054fad59374c2f vérifié identique à main distant, dépôt privé confirmé. Auteur unique des commits : CHAKRAbdedaym, sans co-auteur ajouté. Preuve : experiments/github-delivery.json. Une archive source locale sans secrets est également fournie dans dist/bam-rag-intelligence-lab-source.zip ; elle permet le transfert à votre ami sans lui transmettre vos identifiants.
 
 Le dépôt comprend le PDF, le code, le dataset relu et les rapports ; il exclut les clés, modèles, environnements locaux et volumes des bases. Votre ami doit recevoir l’accès au dépôt privé ou une archive source sans secrets. Aucune clé SSH privée ni clé Gemini ne doit lui être transférée. Aucune application n’a été déployée publiquement.
 

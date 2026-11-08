@@ -72,4 +72,4 @@
 | Build/TypeScript strict/Ruff/formatage | VALIDÉ | builds Docker et 20 fichiers Python conformes |
 | Second audit indépendant | VALIDÉ | scientific-independent-audit.json : 780 lignes et exports revérifiés, puis dernier parcours worker/UI |
 | Documentation française et partage | VALIDÉ | guides, architecture, algorithmes, métadonnées, rapport final et installation ami |
-| Push GitHub privé | PARTIEL | dépôt créé et auteur configuré ; preuve du SHA distant à enregistrer après push |
+| Push GitHub privé | VALIDÉ | commit source bf28935 identique au SHA distant ; dépôt privé, auteur unique CHAKRAbdedaym ; github-delivery.json |
