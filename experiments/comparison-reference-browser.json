@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "ancienne question date : quatre notes disponibles lors de deux comparaisons successives",
+    "même formulation BAM libre : association confirmée réutilisée, notes répétables, deux modes",
+    "rechargement navigateur : références et notes conservées pour la même formulation",
+    "deux questions concaténées : absence de note inventée, explication et benchmark global conservés"
+  ],
+  "page_errors": [],
+  "gemini_called": false,
+  "retrieval": "real",
+  "synthetic_comparisons_cleaned": true,
+  "backend_tests_passed": 45,
+  "lint": "passed",
+  "backend_build": "passed",
+  "deployed_backend_hash": "5654dbd23d1b9e1c6845c54b6ef08e8c8e11c99f13f0df568d261ba916a0b172",
+  "historical_benchmarks_unchanged": true,
+  "six_indexes_preserved": true
+}

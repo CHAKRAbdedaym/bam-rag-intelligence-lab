@@ -22,7 +22,7 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=str(next((Path.home()/'.cache/ms-playwright').glob('chromium-*/chrome-linux*/chrome'))),headless=True,args=['--no-sandbox'])
   page=browser.new_page(viewport={'width':1440,'height':1050});page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto('http://127.0.0.1:3000',wait_until='domcontentloaded');page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
+  page.goto(os.getenv('UI_BASE_URL','http://127.0.0.1:3000'),wait_until='domcontentloaded');page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
   page.locator('aside').get_by_role('button',name='Comparaison',exact=True).click()
   def compare():
    with page.expect_response(lambda r:r.url.endswith('/comparisons') and r.request.method=='POST',timeout=120000) as pending:
@@ -35,7 +35,11 @@ try:
     label={'fixed':'Fixe','recursive':'Récursif','semantic':'Sémantique','hybrid':'Hybride'}[method]
     row=table.locator('tbody tr').filter(has=page.get_by_role('rowheader',name=label,exact=True))
     assert (f"{v['score']:.2f}" if v['score'] is not None else 'Score non disponible') in row.inner_text()
-    assert row.locator('td').nth(1).inner_text()==(str(v['first_relevant_rank']) if v['first_relevant_rank'] else '—')
+    if v['metrics'] is None:
+     assert row.locator('td[colspan="7"]').count()==1
+     assert 'aucune référence associée' in row.inner_text()
+    else:
+     assert row.locator('td').nth(1).inner_text()==(str(v['first_relevant_rank']) if v['first_relevant_rank'] else 'Non retrouvé')
    return data
   page.get_by_label('Top-K',exact=True).fill('2')
   page.get_by_label('Votre question en français').fill('Question libre sans annotation pour contrôler la comparaison scientifique')

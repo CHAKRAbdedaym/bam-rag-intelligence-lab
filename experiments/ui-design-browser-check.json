@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "dashboard : quatre stratégies, statistiques et meilleure note comparées au backend",
+    "quatre assistants : panneau historique et contrôles conservés",
+    "navigation des écrans comparaison, documents, évaluation et paramètres",
+    "thème persistant après reload et navigation rétractable au clavier",
+    "navigation mobile et absence de débordement 768",
+    "navigation mobile et absence de débordement 390",
+    "dashboard, explorateur, évaluation et paramètres responsive 390",
+    "dashboard, explorateur, évaluation et paramètres responsive 768",
+    "dashboard, explorateur, évaluation et paramètres responsive 1440",
+    "présentation : métriques et quatre notes réellement enregistrées",
+    "neuf écrans de présentation et exemple persistant dans les deux modes",
+    "présentation : navigation clavier et plein écran",
+    "présentation responsive 1440",
+    "présentation responsive 768",
+    "présentation responsive 390",
+    "liens de démonstration directs et thème partagé avec l’application"
+  ],
+  "page_errors": [],
+  "provider_called": false,
+  "benchmark_started": false
+}

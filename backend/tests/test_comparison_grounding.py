@@ -489,3 +489,78 @@ def test_quota_failure_not_repeated_for_the_other_three_methods(monkeypatch):
         r["hits"] and r["generation_failure"]["error_code"] == "GEMINI_QUOTA_EXHAUSTED"
         for r in result["results"].values()
     )
+
+
+def setup_reference_reuse(monkeypatch, previous=None, questions=None):
+    import app.scientific_scores as sc
+
+    q = {"id": "q", "question": "Question annotée", "validated": True, "references": [REF]}
+    collections = {
+        "question": questions if questions is not None else [q],
+        "comparison": previous or [],
+    }
+    monkeypatch.setattr(db, "listing", lambda kind: collections.get(kind, []))
+    monkeypatch.setattr(sc, "reference_details", lambda *args: [dict(REF, text="Passage")])
+    monkeypatch.setattr(sc, "ranking", lambda: {"rows": [], "top_k": 5})
+    return {"hybrid": {"hits": [hit()], "index": {"document_id": "doc"}, "latency_ms": 1}}
+
+
+def confirmed_comparison(identity="q", confirmed=True):
+    return {
+        "question": "Même formulation",
+        "configuration": {"reference_question_id": identity, "reference_confirmed": confirmed},
+        "scientific_scores": {
+            "reference_question_id": identity,
+            "question": {"hybrid": {"metrics": {"mrr": 1}}},
+        },
+    }
+
+
+def test_repeated_confirmed_formulation_keeps_reference(monkeypatch):
+    results = setup_reference_reuse(monkeypatch, [confirmed_comparison()])
+    result = question_scores("  même formulation  ", results, 5)
+    assert result["reference_question_id"] == "q"
+    assert result["question"]["hybrid"]["score"] == pytest.approx(84)
+    assert "déjà explicitement confirmée" in result["reference_association"]
+
+
+@pytest.mark.parametrize("confirmed", [False, None])
+def test_unconfirmed_formulation_never_reuses_reference(monkeypatch, confirmed):
+    results = setup_reference_reuse(monkeypatch, [confirmed_comparison(confirmed=confirmed)])
+    assert question_scores("Même formulation", results, 5)["question"]["hybrid"]["score"] is None
+
+
+def test_alias_requires_same_question_and_successful_evaluation(monkeypatch):
+    prior = confirmed_comparison()
+    prior["scientific_scores"]["question"]["hybrid"]["metrics"] = None
+    results = setup_reference_reuse(monkeypatch, [prior])
+    assert question_scores("Même formulation", results, 5)["reference_question_id"] is None
+    prior["scientific_scores"]["question"]["hybrid"]["metrics"] = {"mrr": 1}
+    assert question_scores("Autre formulation", results, 5)["reference_question_id"] is None
+
+
+def test_conflicting_confirmed_associations_require_explicit_selection(monkeypatch):
+    questions = [
+        {"id": i, "question": "Annotée " + i, "validated": True, "references": [REF]}
+        for i in ["q", "other"]
+    ]
+    results = setup_reference_reuse(
+        monkeypatch, [confirmed_comparison(), confirmed_comparison("other")], questions
+    )
+    assert question_scores("Même formulation", results, 5)["reference_question_id"] is None
+
+
+def test_legacy_duplicate_cannot_mask_valid_document_reference(monkeypatch):
+    questions = [
+        {
+            "id": "legacy",
+            "question": "Question annotée",
+            "validated": True,
+            "references": [{"page": 21, "start": 0, "end": 100}],
+        },
+        {"id": "q", "question": "Question annotée", "validated": True, "references": [REF]},
+    ]
+    results = setup_reference_reuse(monkeypatch, questions=questions)
+    assert question_scores("Question annotée", results, 5)["reference_question_id"] == "q"
+    with pytest.raises(ValueError, match="n’est pas reliée"):
+        question_scores("Question annotée", results, 5, reference_question_id="legacy")

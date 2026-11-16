@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "question libre : explication explicite, quatre temps réels, aucune série de tirets, benchmark conservé et accès au sélecteur",
+    "baseline : quatre notes et rangs conformes aux valeurs API",
+    "contextualized : quatre notes et rangs conformes aux valeurs API",
+    "responsive 390/768/1440 ; aucune exception JavaScript"
+  ],
+  "page_errors": [],
+  "gemini_called": false,
+  "real_retrieval": true,
+  "synthetic_comparisons_cleaned": true,
+  "typecheck": "passed",
+  "lint": "passed",
+  "build": "passed",
+  "backend_changed": false,
+  "deployed_hashes": {
+    "src/app/page.tsx": "6d8a8cf59efab2d40e5bfe003a213bd90f15536309aa56d174c6848f1fcf421c",
+    "src/features/comparison/scientific-scoreboard.tsx": "137b950ac93fdc5540efc5b5afa2cb6b20705c14de52e85a9b1472163e2291ed"
+  }
+}

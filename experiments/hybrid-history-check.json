@@ -10,5 +10,6 @@
   "qdrant": "real",
   "redis": "real",
   "gemini": "mocked",
+  "retrieval": "real backend HTTP; existing model reused",
   "synthetic_records_cleaned": true
 }

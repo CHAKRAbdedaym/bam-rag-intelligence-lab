@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
+import Link from 'next/link';
+import { ResearchOverview } from '../features/dashboard/research-overview';
 import { api } from '../lib/api';
 import { AnswerQualityDetails, type AnswerQuality } from '../features/comparison/answer-quality';
 import {
@@ -23,14 +25,15 @@ const PdfViewer = dynamic(() => import('../components/pdf-viewer'), {
 });
 import {
   BookOpen,
-  FlaskConical,
   LayoutDashboard,
-  MessageSquare,
   Settings,
   Search,
   Menu,
   Moon,
-  ArrowUpRight,
+  BarChart3,
+  GitMerge,
+  Presentation,
+  Sun,
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 type Hit = {
@@ -38,6 +41,10 @@ type Hit = {
   source_text: string;
   contextualized_text: string;
   pdf_page_start: number;
+  pdf_page_end?: number;
+  legal_text_reference?: string;
+  article_number?: string;
+  rank?: number;
   score: number;
   tokens: number;
   hierarchy_path: string[];
@@ -147,6 +154,9 @@ function Home() {
   const [tab, setTab] = useState(0),
     [collapsed, setCollapsed] = useState(false),
     [dark, setDark] = useState(false),
+    [mobile, setMobile] = useState(false),
+    [themeReady, setThemeReady] = useState(false),
+    [historyOpen, setHistoryOpen] = useState(false),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     [mode, setMode] = useState('baseline'),
@@ -220,6 +230,59 @@ function Home() {
       exclusive_pages: Record<string, number[]>;
       interpretation: string;
     }>();
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 900px)');
+    const adapt = () => {
+      setMobile(media.matches);
+      setCollapsed(media.matches);
+    };
+    adapt();
+    media.addEventListener('change', adapt);
+    setDark(localStorage.getItem('bam-theme') === 'dark');
+    setThemeReady(true);
+    const view = new URLSearchParams(window.location.search).get('view');
+    const tabs: Record<string, number> = {
+      dashboard: 0,
+      fixed: 1,
+      recursive: 2,
+      semantic: 3,
+      hybrid: 4,
+      comparison: 5,
+      documents: 6,
+      evaluation: 7,
+      settings: 8,
+    };
+    if (view && view in tabs) setTab(tabs[view]);
+    return () => media.removeEventListener('change', adapt);
+  }, []);
+  useEffect(() => {
+    if (!themeReady) return;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem('bam-theme', dark ? 'dark' : 'light');
+  }, [dark, themeReady]);
+  useEffect(() => {
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setHistoryOpen(false);
+        if (mobile) setCollapsed(true);
+      }
+    };
+    window.addEventListener('keydown', escape);
+    return () => window.removeEventListener('keydown', escape);
+  }, [mobile]);
+  function navigate(next: number) {
+    setTab(next);
+    setResult(undefined);
+    setAnswer('');
+    setConv('');
+    setQuestion('');
+    setError('');
+    setSelected(undefined);
+    setHierarchical(false);
+    setHistoryOpen(false);
+    if (mobile) setCollapsed(true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
   const method = assistantMethods[Math.min(3, Math.max(0, tab - 1))];
   useEffect(() => {
     if (!selected) return;
@@ -379,23 +442,44 @@ function Home() {
           {r.hits.length} passages · {r.latency_ms.toFixed(0)} ms
         </p>
         {r.hits.map((h) => (
-          <Button className="source" key={h.id} onClick={() => setSelected(h)}>
-            <div>
-              <b>Page {h.pdf_page_start}</b>
-              <span>
-                {h.score_type === 'rrf' ? 'Fusion RRF : ' : 'Cosinus : '}
-                {h.score.toFixed(4)}
-              </span>
-            </div>
-            <p>{h.source_text.slice(0, 320)}…</p>
-            <small>{h.hierarchy_path.join(' › ') || 'Structure non identifiée'}</small>
-            {h.provenance && (
-              <small>
-                Retrouvé par :{' '}
-                {h.provenance.map((p) => `${methodLabel(p.method)} rang ${p.rank}`).join(' · ')}
-              </small>
-            )}
-          </Button>
+          <article className="source-card" key={h.id}>
+            <Button className="source" onClick={() => setSelected(h)}>
+              <div className="source-head">
+                <b>
+                  Page {h.pdf_page_start}
+                  {h.pdf_page_end && h.pdf_page_end !== h.pdf_page_start
+                    ? `–${h.pdf_page_end}`
+                    : ''}
+                </b>
+                <span>
+                  Rang {h.rank ?? '—'} · {h.score_type === 'rrf' ? 'RRF' : 'Cosinus'}{' '}
+                  {h.score.toFixed(4)}
+                </span>
+              </div>
+              {(h.legal_text_reference || h.article_number) && (
+                <small className="source-reference">
+                  {h.legal_text_reference ? `Réf. ${h.legal_text_reference}` : ''}
+                  {h.article_number ? ` · Article ${h.article_number}` : ''}
+                </small>
+              )}
+              <p>{h.source_text.slice(0, 210)}…</p>
+              <small>{h.hierarchy_path.join(' › ') || 'Structure non identifiée'}</small>
+              {h.provenance && (
+                <small>
+                  Retrouvé par :{' '}
+                  {h.provenance.map((p) => `${methodLabel(p.method)} rang ${p.rank}`).join(' · ')}
+                </small>
+              )}
+            </Button>
+            <a
+              className="pdf-link"
+              href={'/api/v1/documents/pdf#page=' + h.pdf_page_start}
+              target="_blank"
+              rel="noreferrer"
+            >
+              PDF · page {h.pdf_page_start} ↗
+            </a>
+          </article>
         ))}
       </>
     );
@@ -437,133 +521,224 @@ function Home() {
             )}
           </strong>
         </div>
-        {nav.map((n, i) => (
-          <Button
-            disabled={busy}
-            title={n}
-            key={n}
-            className={tab === i ? 'active' : ''}
-            onClick={() => {
-              setTab(i);
-              setResult(undefined);
-              setAnswer('');
-              setConv('');
-              setQuestion('');
-              setError('');
-              setSelected(undefined);
-              setHierarchical(false);
-            }}
-          >
-            {i === 0 ? (
-              <LayoutDashboard size={18} />
-            ) : i < 5 ? (
-              <MessageSquare size={18} />
-            ) : i === 8 ? (
-              <Settings size={18} />
-            ) : (
-              <FlaskConical size={18} />
-            )}
-            <span>{!collapsed && n}</span>
-          </Button>
+        {[
+          { title: 'Explorer', items: [0, 6] },
+          { title: 'Interroger', items: [1, 2, 3, 4] },
+          { title: 'Analyser', items: [5, 7] },
+          { title: 'Configuration', items: [8] },
+        ].map((group) => (
+          <div className="nav-group" key={group.title}>
+            <div className="nav-group-label">{group.title}</div>
+            {group.items.map((i) => (
+              <Button
+                disabled={busy}
+                title={nav[i]}
+                aria-label={nav[i]}
+                aria-current={tab === i ? 'page' : undefined}
+                key={i}
+                className={tab === i ? 'nav-link active' : 'nav-link'}
+                onClick={() => navigate(i)}
+              >
+                {i >= 1 && i <= 4 ? (
+                  <span className="nav-order" aria-hidden="true">
+                    0{i}
+                  </span>
+                ) : i === 0 ? (
+                  <LayoutDashboard size={17} />
+                ) : i === 6 ? (
+                  <BookOpen size={17} />
+                ) : i === 5 ? (
+                  <GitMerge size={17} />
+                ) : i === 7 ? (
+                  <BarChart3 size={17} />
+                ) : (
+                  <Settings size={17} />
+                )}
+                <span className="nav-link-label">{nav[i]}</span>
+              </Button>
+            ))}
+          </div>
         ))}
+        <Link className="presentation-link" title="Mode Présentation" href="/presentation">
+          <Presentation size={17} />
+          <span>Mode Présentation</span>
+        </Link>
         <footer>
           Édition du corpus · fin 2023
           <br />
           Recherche académique
         </footer>
       </aside>
+      {mobile && !collapsed && (
+        <button
+          className="nav-backdrop"
+          aria-label="Fermer la navigation"
+          onClick={() => setCollapsed(true)}
+        />
+      )}
       <main>
         <header>
-          <Button aria-label="Réduire la navigation" onClick={() => setCollapsed(!collapsed)}>
+          <Button
+            aria-label={
+              mobile
+                ? collapsed
+                  ? 'Ouvrir la navigation'
+                  : 'Fermer la navigation'
+                : 'Réduire la navigation'
+            }
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+          >
             <Menu />
           </Button>
           <span>ESPACE DE RECHERCHE / {nav[tab]}</span>
-          <Button aria-label="Changer le thème" onClick={() => setDark(!dark)}>
-            <Moon />
-          </Button>
+          <div className="header-actions">
+            <Link className="text-link" href="/presentation">
+              Présentation <Presentation size={15} />
+            </Link>
+            <Button aria-label="Changer le thème" onClick={() => setDark(!dark)}>
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
+            </Button>
+          </div>
         </header>
         <div className="content">
-          <div className="eyebrow">BANK AL-MAGHRIB · INTELLIGENCE DOCUMENTAIRE</div>
-          <h1>{nav[tab]}</h1>
-          <p className="intro">
-            Explorez les textes. Comparez les approches. Mesurez les résultats.
-          </p>
+          <div className="page-heading">
+            <div className="eyebrow">BANK AL-MAGHRIB / LABORATOIRE DE RECHERCHE</div>
+            <h1 className={tab === 0 ? 'dashboard-title' : ''}>
+              {tab === 0 ? 'BAM RAG Intelligence Lab' : nav[tab]}
+            </h1>
+            <p className="intro">
+              {tab === 0
+                ? 'Plateforme d’exploration réglementaire et d’évaluation des stratégies RAG.'
+                : tab === 5
+                  ? 'Comparer la pertinence des passages, distinguer les résultats par question et les observations globales.'
+                  : tab >= 1 && tab <= 4
+                    ? 'Une question, des passages traçables et une réponse documentée.'
+                    : tab === 6
+                      ? 'Du document original aux frontières des chunks : suivre chaque passage jusqu’à sa source.'
+                      : tab === 7
+                        ? 'Des configurations reproductibles, des mesures enregistrées et des conclusions prudentes.'
+                        : 'Configuration locale, index et traitements du laboratoire.'}
+            </p>
+            {tab === 0 && (
+              <p className="intro intro-secondary">
+                Étudier l’effet du découpage et du contexte sur la recherche dans un corpus
+                réglementaire.
+              </p>
+            )}
+          </div>
+          {busy && (
+            <div className="busy-note" role="status">
+              Traitement en cours. Les résultats seront affichés dès leur réception.
+            </div>
+          )}
           {error && (
             <div role="alert" className="error">
               {error}
             </div>
           )}
-          {tab === 0 && (
-            <>
-              <div className="stats">
-                {[
-                  ['Pages du corpus', status?.documents[0]?.pages ?? '—'],
-                  ['Pages traitées', status?.documents[0]?.processed_pages ?? '—'],
-                  [
-                    'Index disponibles',
-                    status?.indexes.filter((i) => i.active === true).length ?? '—',
-                  ],
-                  ['Génération IA', status?.gemini_configured ? 'Configurée' : 'Non configurée'],
-                ].map(([n, v]) => (
-                  <article key={n}>
-                    <small>{n}</small>
-                    <h2>{v}</h2>
-                  </article>
-                ))}
-              </div>
-              <section>
-                <h2>Votre corpus réglementaire</h2>
-                <p>
-                  {status?.documents[0]?.name ||
-                    'PDF fourni · ingestion à lancer dans les paramètres'}
-                </p>
-                <p className="muted">
-                  Le corpus correspond à l’édition fin 2023. Il ne garantit pas l’état actuel du
-                  droit.
-                </p>
-              </section>
-              <div className="grid3">
-                {names.slice(0, 3).map((n, i) => (
-                  <article key={n}>
-                    <div className="tag">MÉTHODE 0{i + 1}</div>
-                    <h2>{n}</h2>
-                    <p>
-                      {
-                        [
-                          'Fenêtres de tokens et chevauchement contrôlé.',
-                          'Séparateurs successifs et frontières documentaires.',
-                          'Ruptures fondées sur les similarités entre phrases.',
-                        ][i]
-                      }
-                    </p>
-                    {status?.indexes
-                      .filter((idx) => idx.method === methods[i] && idx.active === true)
-                      .map((idx) => (
-                        <p key={idx.collection}>
-                          <b>{idx.count}</b> chunks ·{' '}
-                          {idx.mode === 'baseline' ? 'Original' : 'Enrichi'} · {idx.pages} pages
-                        </p>
-                      ))}
-                    <Button className="primary" onClick={() => setTab(i + 1)}>
-                      Explorer <ArrowUpRight size={16} />
-                    </Button>
-                  </article>
-                ))}
-              </div>
-              <section>
-                <h2>État des services</h2>
-                {Object.entries(status?.services || {}).map(([k, v]) => (
-                  <p key={k}>
-                    {k} <b className="badge">{v}</b>
-                  </p>
-                ))}
-              </section>
-            </>
-          )}
+          {tab === 0 && <ResearchOverview status={status} onNavigate={navigate} />}
           {tab >= 1 && tab <= 5 && (
-            <>
+            <div className={tab < 5 ? 'assistant-workspace' : 'comparison-workspace'}>
+              {tab < 5 && (
+                <Button
+                  className="history-toggle"
+                  aria-expanded={historyOpen}
+                  onClick={() => setHistoryOpen(!historyOpen)}
+                >
+                  Historique des conversations
+                </Button>
+              )}
+              {tab < 5 && (
+                <section
+                  className={
+                    historyOpen ? 'conversation-history history-visible' : 'conversation-history'
+                  }
+                  aria-label="Historique des conversations"
+                >
+                  <h2>Conversations</h2>
+                  <Button
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        const c = await api<{ id: string }>('conversations', { method, mode });
+                        setConvs(await api<Conv[]>('conversations'));
+                        setConv(c.id);
+                        setQuestion('');
+                        setAnswer('');
+                        setResult(undefined);
+                        setError('');
+                        setSelected(undefined);
+                      })
+                    }
+                  >
+                    Nouvelle conversation
+                  </Button>
+                  {convs
+                    .filter((c) => c.method === method)
+                    .map((c) => (
+                      <div key={c.id} className="toolbar">
+                        <Button
+                          disabled={busy}
+                          onClick={() => {
+                            setMode(
+                              c.mode ||
+                                [...c.messages].reverse().find((m) => m.sources)?.sources?.index
+                                  ?.mode ||
+                                'baseline',
+                            );
+                            setQuestion('');
+                            setError('');
+                            setSelected(undefined);
+                            setConv(c.id);
+                            setAnswer('');
+                            const latest = [...c.messages]
+                              .reverse()
+                              .find((m) => m.role === 'assistant');
+                            setResult(latest?.sources);
+                          }}
+                        >
+                          {c.title}
+                        </Button>
+                        <Button
+                          disabled={busy}
+                          onClick={() =>
+                            run(async () => {
+                              const title = prompt('Nouveau titre', c.title);
+                              if (title) {
+                                await api('conversations/' + c.id, { title, method }, 'PATCH');
+                                setConvs(await api('conversations'));
+                              }
+                            })
+                          }
+                        >
+                          Renommer
+                        </Button>
+                        <Button
+                          disabled={busy}
+                          onClick={() =>
+                            run(async () => {
+                              await api('conversations/' + c.id, undefined, 'DELETE');
+                              if (conv === c.id) {
+                                setConv('');
+                                setQuestion('');
+                                setSelected(undefined);
+                                setAnswer('');
+                                setResult(undefined);
+                              }
+                              setConvs(await api('conversations'));
+                            })
+                          }
+                        >
+                          Supprimer
+                        </Button>
+                      </div>
+                    ))}
+                </section>
+              )}
+
               {method === 'hybrid' && tab === 4 && (
-                <section>
+                <section className="method-guide">
                   <h2>Fusion des trois segmentations</h2>
                   <p>
                     Cette méthode combine les résultats des découpages fixe, récursif et sémantique
@@ -573,7 +748,7 @@ function Home() {
                   </p>
                 </section>
               )}
-              <section>
+              <section className="composer">
                 <div className="toolbar">
                   <label>
                     Contexte
@@ -685,6 +860,7 @@ function Home() {
                     <label>
                       Question du jeu d’évaluation
                       <select
+                        id="reference-question"
                         value={referenceQuestion}
                         onChange={(e) => {
                           setReferenceQuestion(e.target.value);
@@ -703,6 +879,11 @@ function Home() {
                           ))}
                       </select>
                     </label>
+                    <p className="muted">
+                      Pour obtenir les notes /100 de votre comparaison, sélectionnez une question
+                      évaluée. Une question libre conserve ses résultats de recherche, mais ne peut
+                      pas recevoir de note scientifique sans référence de pertinence.
+                    </p>
                     {referenceQuestion &&
                       question !==
                         evaluationQuestions.find((q) => q.id === referenceQuestion)?.question && (
@@ -792,93 +973,45 @@ function Home() {
                   )}
                 </div>
               </section>
-              {tab < 5 && (
-                <section>
-                  <h2>Conversations</h2>
-                  <Button
-                    disabled={busy}
-                    onClick={() =>
-                      run(async () => {
-                        const c = await api<{ id: string }>('conversations', { method, mode });
-                        setConvs(await api<Conv[]>('conversations'));
-                        setConv(c.id);
-                        setQuestion('');
-                        setAnswer('');
-                        setResult(undefined);
-                        setError('');
-                        setSelected(undefined);
-                      })
-                    }
-                  >
-                    Nouvelle conversation
-                  </Button>
-                  {convs
-                    .filter((c) => c.method === method)
-                    .map((c) => (
-                      <div key={c.id} className="toolbar">
-                        <Button
-                          disabled={busy}
-                          onClick={() => {
-                            setMode(
-                              c.mode ||
-                                [...c.messages].reverse().find((m) => m.sources)?.sources?.index
-                                  ?.mode ||
-                                'baseline',
-                            );
-                            setQuestion('');
-                            setError('');
-                            setSelected(undefined);
-                            setConv(c.id);
-                            setAnswer('');
-                            const latest = [...c.messages]
-                              .reverse()
-                              .find((m) => m.role === 'assistant');
-                            setResult(latest?.sources);
-                          }}
-                        >
-                          {c.title}
-                        </Button>
-                        <Button
-                          disabled={busy}
-                          onClick={() =>
-                            run(async () => {
-                              const title = prompt('Nouveau titre', c.title);
-                              if (title) {
-                                await api('conversations/' + c.id, { title, method }, 'PATCH');
-                                setConvs(await api('conversations'));
-                              }
-                            })
-                          }
-                        >
-                          Renommer
-                        </Button>
-                        <Button
-                          disabled={busy}
-                          onClick={() =>
-                            run(async () => {
-                              await api('conversations/' + c.id, undefined, 'DELETE');
-                              if (conv === c.id) {
-                                setConv('');
-                                setQuestion('');
-                                setSelected(undefined);
-                                setAnswer('');
-                                setResult(undefined);
-                              }
-                              setConvs(await api('conversations'));
-                            })
-                          }
-                        >
-                          Supprimer
-                        </Button>
-                      </div>
-                    ))}
-                </section>
-              )}
+              {tab < 5 &&
+                !convs.find((c) => c.id === conv)?.messages.length &&
+                !answer &&
+                !result && (
+                  <section className="assistant-empty">
+                    <span className="kicker">Espace de recherche</span>
+                    <h2>Commencer par une question précise.</h2>
+                    <p>
+                      Recherchez les passages pour examiner les sources, ou interrogez Gemini pour
+                      en obtenir une synthèse citée. Vos conversations restent propres à cet
+                      assistant.
+                    </p>
+                    <Button
+                      onClick={() =>
+                        setQuestion('Quel est l’objectif principal de Bank Al-Maghrib ?')
+                      }
+                    >
+                      Exemple : l’objectif de Bank Al-Maghrib
+                    </Button>
+                    <details>
+                      <summary>Original ou contexte enrichi ?</summary>
+                      <p>
+                        Le mode original utilise le texte des chunks pour la recherche. Le mode
+                        enrichi ajoute un contexte documentaire déterministe aux embeddings ; le
+                        passage juridique original reste conservé.
+                      </p>
+                    </details>
+                  </section>
+                )}
               {tab < 5 &&
                 convs
                   .find((c) => c.id === conv)
                   ?.messages.map((message, i) => (
                     <section
+                      className={
+                        message.role === 'user'
+                          ? 'message message-user'
+                          : 'message message-assistant'
+                      }
                       key={`${conv}-${i}`}
                       aria-label={message.role === 'user' ? 'Votre message' : 'Réponse enregistrée'}
                     >
@@ -907,7 +1040,7 @@ function Home() {
                     </section>
                   ))}
               {answer && (
-                <section>
+                <section className="message message-assistant streaming" aria-live="polite">
                   <h2>Réponse Gemini</h2>
                   <div className="answer">{cited(answer, result?.hits || [])}</div>
                   <small>
@@ -917,7 +1050,7 @@ function Home() {
                 </section>
               )}
               {result && (
-                <section>
+                <section className="retrieval-results">
                   <h2>Sources et détails de recherche</h2>
                   {hits(result)}
                   {result.parents && (
@@ -957,6 +1090,8 @@ function Home() {
                     </p>
                   </section>
                   <ScientificScoreboard
+                    scope="question"
+                    onChooseReference={() => document.getElementById('reference-question')?.focus()}
                     key={comparisonSnapshot?.mode}
                     scores={comparisonScores}
                     initialMode={comparisonSnapshot?.mode || mode}
@@ -1013,7 +1148,13 @@ function Home() {
                       </section>
                     ))}
                   </div>
-                  <section>
+                  <ScientificScoreboard
+                    scope="historical"
+                    key={'global-' + comparisonSnapshot?.mode}
+                    scores={comparisonScores}
+                    initialMode={comparisonSnapshot?.mode || mode}
+                  />
+                  <section className="export-links">
                     <details>
                       <summary>Analyse technique des sources communes et exclusives</summary>
                       {analysis && (
@@ -1051,7 +1192,7 @@ function Home() {
                   </section>
                 </>
               )}
-            </>
+            </div>
           )}
           {tab === 6 && (
             <>
@@ -1302,6 +1443,23 @@ function Home() {
           )}
           {tab === 7 && (
             <>
+              <section className="experiment-overview">
+                <span className="kicker">Expériences et preuves</span>
+                <h2>
+                  {rows.length
+                    ? `${rows.length.toLocaleString('fr-FR')} mesures affichées`
+                    : 'Choisir une expérience pour lire ses résultats'}
+                </h2>
+                <p>
+                  {rows.length
+                    ? 'Les tableaux et graphiques ci-dessous représentent les résultats chargés, avec leur configuration enregistrée.'
+                    : 'Consultez les expériences enregistrées ou configurez une nouvelle évaluation. La consultation ne relance aucun benchmark.'}
+                </p>
+                <small>
+                  Le classement global et les notes par question sont des observations distinctes.
+                  Les annotations ne sont pas certifiées par une revue humaine indépendante.
+                </small>
+              </section>
               <section>
                 <h2>Protocole reproductible</h2>
                 <label>

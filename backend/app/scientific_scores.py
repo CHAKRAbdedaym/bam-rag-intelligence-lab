@@ -171,10 +171,25 @@ def question_scores(
     def normalize(value):
         return " ".join(value.replace("’", "'").casefold().split())
 
+    document_ids = {r["index"]["document_id"] for r in results.values()}
+
+    def compatible(q):
+        return (
+            q.get("validated")
+            and q.get("references")
+            and all(ref.get("document_id") in document_ids for ref in q["references"])
+        )
+
+    reused_association = False
     if reference_question_id:
         match = next((q for q in questions if q["id"] == reference_question_id), None)
         if not match or not match.get("validated") or not match.get("references"):
             raise ValueError("La référence sélectionnée est absente ou non validée.")
+        if not compatible(match):
+            raise ValueError(
+                "La référence sélectionnée n’est pas reliée au document interrogé. "
+                "Réenregistrez ses références dans le laboratoire d’évaluation."
+            )
         if normalize(match["question"]) != normalize(question) and not reference_confirmed:
             raise ValueError(
                 "Confirmez explicitement l’association de cette référence à la nouvelle formulation."
@@ -184,12 +199,30 @@ def question_scores(
             (
                 q
                 for q in questions
-                if q.get("validated")
-                and q.get("references")
-                and normalize(q["question"]) == normalize(question)
+                if compatible(q) and normalize(q["question"]) == normalize(question)
             ),
             None,
         )
+        if match is None:
+            # Une formulation différente reste sans vérité terrain, sauf si son
+            # association exacte a déjà été explicitement confirmée et évaluée.
+            confirmed_ids = set()
+            for previous in db.listing("comparison"):
+                config = previous.get("configuration", {})
+                science = previous.get("scientific_scores", {})
+                identity = config.get("reference_question_id")
+                if (
+                    config.get("reference_confirmed") is True
+                    and normalize(previous.get("question", "")) == normalize(question)
+                    and identity
+                    and science.get("reference_question_id") == identity
+                    and any(v.get("metrics") for v in science.get("question", {}).values())
+                ):
+                    confirmed_ids.add(identity)
+            candidates = [q for q in questions if q.get("id") in confirmed_ids and compatible(q)]
+            if len(candidates) == 1:
+                match = candidates[0]
+                reused_association = True
     out = {}
     references = []
     for method, result in results.items():
@@ -248,9 +281,15 @@ def question_scores(
         "annotation_status": match.get("validation_method", "Validation déclarée, non certifiée")
         if match
         else None,
-        "reference_association": "Association explicite à cette formulation"
-        if reference_question_id and reference_confirmed
-        else "Correspondance exacte avec la question de référence",
+        "reference_association": (
+            "Association déjà explicitement confirmée pour cette même formulation"
+            if reused_association
+            else "Association explicite à cette formulation"
+            if reference_question_id and reference_confirmed
+            else "Correspondance exacte avec la question de référence"
+            if match
+            else "Aucune référence associée"
+        ),
         "leaders": leaders,
         "conclusion": conclusion,
         "weights": WEIGHTS,

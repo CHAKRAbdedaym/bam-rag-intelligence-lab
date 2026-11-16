@@ -1,0 +1,29 @@
+{
+  "id": "85fa71a1-071f-47e7-8df1-542d418d14b2",
+  "before": {
+    "question": "À quelle date le recueil est-il mis à jour ?",
+    "references": [
+      {
+        "page": 1,
+        "start": 406,
+        "end": 435
+      }
+    ],
+    "validated": true
+  },
+  "after": {
+    "question": "À quelle date le recueil est-il mis à jour ?",
+    "references": [
+      {
+        "page": 1,
+        "start": 406,
+        "end": 435,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130"
+      }
+    ],
+    "validated": true
+  },
+  "pdf_page_checked": 1,
+  "pdf_text_verified": true,
+  "validation_status_unchanged": true
+}

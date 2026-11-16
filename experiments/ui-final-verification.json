@@ -1,0 +1,242 @@
+{
+  "ui": {
+    "checks": [
+      "dashboard : quatre stratégies, statistiques et meilleure note comparées au backend",
+      "quatre assistants : panneau historique et contrôles conservés",
+      "navigation des écrans comparaison, documents, évaluation et paramètres",
+      "thème persistant après reload et navigation rétractable au clavier",
+      "navigation mobile et absence de débordement 768",
+      "navigation mobile et absence de débordement 390",
+      "dashboard, explorateur, évaluation et paramètres responsive 390",
+      "dashboard, explorateur, évaluation et paramètres responsive 768",
+      "dashboard, explorateur, évaluation et paramètres responsive 1440",
+      "présentation : métriques et quatre notes réellement enregistrées",
+      "neuf écrans de présentation et exemple persistant dans les deux modes",
+      "présentation : navigation clavier et plein écran",
+      "présentation responsive 1440",
+      "présentation responsive 768",
+      "présentation responsive 390",
+      "liens de démonstration directs et thème partagé avec l’application"
+    ],
+    "page_errors": [],
+    "provider_called": false,
+    "benchmark_started": false
+  },
+  "comparison": {
+    "checks": [
+      "question libre : aucune note individuelle ni gagnant ; historique K=5 disponible malgré K=2",
+      "question du dataset : texte attendu, loi/article/page et statut des références visibles",
+      "baseline K=2 : scores/rangs API = interface, égalités explicites",
+      "baseline K=5 : scores/rangs API = interface, égalités explicites",
+      "contextualized K=2 : scores/rangs API = interface, égalités explicites",
+      "contextualized K=5 : scores/rangs API = interface, égalités explicites",
+      "exports JSON/CSV/HTML/PDF actuels cohérents avec API et interface",
+      "quatre réponses simulées étiquetées, contrôles séparés du retrieval et citation vers la source réellement transmise",
+      "quota indisponible simulé : quatre retrievals conservés sans fausse réponse",
+      "responsive 1440",
+      "responsive 768",
+      "responsive 390"
+    ],
+    "page_errors": [],
+    "provider_called": false,
+    "generation_ui": "mocked, SDK simulated and labelled",
+    "retrieval_and_scores": "real",
+    "data_exports_verified": true
+  },
+  "history": {
+    "checks": [
+      "fixed: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+      "recursive: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+      "semantic: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression",
+      "hybrid: deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression"
+    ],
+    "page_errors": [],
+    "postgres": "real",
+    "qdrant": "real",
+    "redis": "real",
+    "gemini": "mocked",
+    "retrieval": "real backend HTTP; existing model reused",
+    "synthetic_records_cleaned": true
+  },
+  "pdf": {
+    "pdfjs_page": 21,
+    "text_layer_contains": "Rabat",
+    "keyword_search": true,
+    "page_errors": []
+  },
+  "microscope": {
+    "methods": 3,
+    "chunks_verified": 21,
+    "page": 21,
+    "exact_source_offsets": true,
+    "range_scope_verified": true,
+    "article_scope_verified": true,
+    "keyboard_modal": true,
+    "dark_mode": true,
+    "page_errors": []
+  },
+  "errors": {
+    "checks": [
+      "question vide interdite",
+      "index absent, erreur 409 simulée",
+      "proxy indisponible, erreur HTML 502 simulée",
+      "connexion refusée simulée, message français",
+      "Gemini absent, réponse 409 simulée",
+      "erreur de génération NDJSON simulée",
+      "connexion de chat refusée simulée, message français"
+    ],
+    "injected_errors": true,
+    "gemini_called": false,
+    "page_errors": []
+  },
+  "preservation": {
+    "historical_hashes": {
+      "a4fb4e73-26a3-4c76-ab77-664933344ee7": "e520b6b3f0753274e82ee6108b81be541ce02518228519b14b86f0564935113c",
+      "880a6130-e19b-4840-a46e-e46e0f11f042": "00779fb8344796639ca9d1167e2492b79d244267ff361e32b2fdc4f8b2916984",
+      "c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2": "5ef1b4c3d51b3a52573454170fea3b58bc3f6760eb408cba3f993eae03357b91"
+    },
+    "benchmarks_unchanged": true,
+    "active_indexes": [
+      {
+        "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+        "method": "semantic",
+        "mode": "contextualized",
+        "count": 4853,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4853,
+        "qdrant_status": "green"
+      },
+      {
+        "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+        "method": "semantic",
+        "mode": "baseline",
+        "count": 4853,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4853,
+        "qdrant_status": "green"
+      },
+      {
+        "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+        "method": "recursive",
+        "mode": "contextualized",
+        "count": 4635,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4635,
+        "qdrant_status": "green"
+      },
+      {
+        "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+        "method": "recursive",
+        "mode": "baseline",
+        "count": 4635,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4635,
+        "qdrant_status": "green"
+      },
+      {
+        "collection": "bam_89df69fdc081749227c74179b054cefc",
+        "method": "fixed",
+        "mode": "contextualized",
+        "count": 4565,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4565,
+        "qdrant_status": "green"
+      },
+      {
+        "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+        "method": "fixed",
+        "mode": "baseline",
+        "count": 4565,
+        "pages": 1268,
+        "model": "intfloat/multilingual-e5-base",
+        "dimension": 768,
+        "active": true,
+        "status": "ready",
+        "qdrant_points_count": 4565,
+        "qdrant_status": "green"
+      }
+    ],
+    "total_chunks": 28106,
+    "deployed_frontend_hashes": {
+      "src/app/page.tsx": "6f896b97b2effeb54c7174f65829f1801faf0b5ed28516104b6ca4c51df28976",
+      "src/app/globals.css": "dd1c8ad73d172829c223740b77088165bef012b1ccdfbfc144d2f51c613885ca",
+      "src/app/presentation/page.tsx": "2864aa2400514b96126dd8bd8cbb40508ae1102577e31300ed76c734f70a1931",
+      "src/features/dashboard/research-overview.tsx": "67d876a24846efd94d4eb54bebc026832408161b9ea5d252bb67d5bc72ee4f41",
+      "src/features/comparison/scientific-scoreboard.tsx": "ace19d6d810ac6957ebc3bf90428b5edf5c1b46ca67ab90cf36f8f3b1d53f1bb"
+    },
+    "urls": {
+      "http://127.0.0.1:3000": 200,
+      "http://127.0.0.1:3000/presentation": 200,
+      "http://127.0.0.1:8000/api/v1/health": 200
+    },
+    "backend_source_unchanged": true
+  },
+  "runtime": {
+    "backend": {
+      "state": "running",
+      "health": "healthy"
+    },
+    "frontend": {
+      "state": "running",
+      "health": "healthy"
+    },
+    "postgres": {
+      "state": "running",
+      "health": "healthy"
+    },
+    "qdrant": {
+      "state": "running",
+      "health": "healthy"
+    },
+    "redis": {
+      "state": "running",
+      "health": "healthy"
+    },
+    "worker": {
+      "state": "running",
+      "health": "healthy"
+    }
+  },
+  "verified_at": "2026-11-08T22:34:03.789617+00:00",
+  "frontend_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "frontend_build": "passed",
+  "real_gemini_called": false,
+  "new_benchmark_started": false,
+  "limitations": [
+    "Audit ergonomique ciblé Chromium ; pas de certification WCAG exhaustive ni de test Safari/Firefox.",
+    "Génération simulée pour les régressions ; aucune nouvelle validation du fournisseur Gemini.",
+    "Premier contrôle concurrent ralenti par la pression mémoire ; contrôle historique final via retrieval HTTP réel pour éviter le double chargement du modèle."
+  ],
+  "status": "FRONTEND TERMINÉ ET VÉRIFIÉ — limites de validation précisées",
+  "secret_scan": {
+    "files_checked": 478,
+    "secret_found": false,
+    "env_permissions": "600",
+    "ignored_by_config": true
+  }
+}

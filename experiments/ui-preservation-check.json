@@ -1,0 +1,102 @@
+{
+  "historical_hashes": {
+    "a4fb4e73-26a3-4c76-ab77-664933344ee7": "e520b6b3f0753274e82ee6108b81be541ce02518228519b14b86f0564935113c",
+    "880a6130-e19b-4840-a46e-e46e0f11f042": "00779fb8344796639ca9d1167e2492b79d244267ff361e32b2fdc4f8b2916984",
+    "c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2": "5ef1b4c3d51b3a52573454170fea3b58bc3f6760eb408cba3f993eae03357b91"
+  },
+  "benchmarks_unchanged": true,
+  "active_indexes": [
+    {
+      "collection": "bam_29a0bc5f995bfcda004b04db765aeb4b",
+      "method": "semantic",
+      "mode": "contextualized",
+      "count": 4853,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4853,
+      "qdrant_status": "green"
+    },
+    {
+      "collection": "bam_ecf22621e71bd02ac08c7e7933027e52",
+      "method": "semantic",
+      "mode": "baseline",
+      "count": 4853,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4853,
+      "qdrant_status": "green"
+    },
+    {
+      "collection": "bam_9e51079be3eded857aa679b71a3a2b08",
+      "method": "recursive",
+      "mode": "contextualized",
+      "count": 4635,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4635,
+      "qdrant_status": "green"
+    },
+    {
+      "collection": "bam_0036ea4426c91dd4755495ca78827d29",
+      "method": "recursive",
+      "mode": "baseline",
+      "count": 4635,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4635,
+      "qdrant_status": "green"
+    },
+    {
+      "collection": "bam_89df69fdc081749227c74179b054cefc",
+      "method": "fixed",
+      "mode": "contextualized",
+      "count": 4565,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4565,
+      "qdrant_status": "green"
+    },
+    {
+      "collection": "bam_20e6f5a80f341acb75d5af24a8a63e65",
+      "method": "fixed",
+      "mode": "baseline",
+      "count": 4565,
+      "pages": 1268,
+      "model": "intfloat/multilingual-e5-base",
+      "dimension": 768,
+      "active": true,
+      "status": "ready",
+      "qdrant_points_count": 4565,
+      "qdrant_status": "green"
+    }
+  ],
+  "total_chunks": 28106,
+  "deployed_frontend_hashes": {
+    "src/app/page.tsx": "6f896b97b2effeb54c7174f65829f1801faf0b5ed28516104b6ca4c51df28976",
+    "src/app/globals.css": "dd1c8ad73d172829c223740b77088165bef012b1ccdfbfc144d2f51c613885ca",
+    "src/app/presentation/page.tsx": "2864aa2400514b96126dd8bd8cbb40508ae1102577e31300ed76c734f70a1931",
+    "src/features/dashboard/research-overview.tsx": "67d876a24846efd94d4eb54bebc026832408161b9ea5d252bb67d5bc72ee4f41",
+    "src/features/comparison/scientific-scoreboard.tsx": "ace19d6d810ac6957ebc3bf90428b5edf5c1b46ca67ab90cf36f8f3b1d53f1bb"
+  },
+  "urls": {
+    "http://127.0.0.1:3000": 200,
+    "http://127.0.0.1:3000/presentation": 200,
+    "http://127.0.0.1:8000/api/v1/health": 200
+  },
+  "backend_source_unchanged": true
+}

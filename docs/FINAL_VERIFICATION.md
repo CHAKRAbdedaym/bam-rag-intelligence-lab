@@ -93,3 +93,64 @@ browser-comparison-grounding.json : douze contrôles réels de l’interface, sc
 Un seul nouvel appel réel, Gemini 3.6 Flash : réponse française de stabilité des prix [S2], réellement transmise, loi 40-17/article 6/page 21. Streaming terminé, lien source et sauvegarde SQL contrôlés. Le sélecteur de réouverture du script QA a rencontré des titres identiques ; correction du sélecteur sans modifier l’application. Avant le recontrôle, la conversation a été supprimée par une requête DELETE du frontend (20:53:37 UTC), sans restauration ni nouvel appel. Les nombres de fragments et durée non récupérés ne sont pas inventés. Voir browser-grounded-gemini-real-check.json ; la réouverture est prouvée séparément avec génération simulée.
 
 Aucune certification générale de fidélité Gemini ni annotation humaine indépendante. La comparaison distingue entièrement qualité du retrieval, contrôles génératifs estimés et meilleur score global observé. Documentation : COMPARISON_AND_GROUNDING.md. Modifications locales, aucun push GitHub.
+
+## Livraison UI/UX et soutenance — 8 novembre 2026
+
+Statut : **frontend terminé et vérifié dans Chromium, avec limites de validation documentées**. Backend, corpus, prompts, fusion RRF, métriques et benchmarks préservés.
+
+| Élément | État et preuve |
+|---|---|
+| Design system | VALIDÉ : thèmes vert/ivoire et sombre, typographie système, chiffres tabulaires, focus et mouvement réduit ; captures ui-dashboard-desktop.png et ui-presentation-dark-mobile.png |
+| Navigation | VALIDÉ : groupes Explorer/Interroger/Analyser/Configuration, sidebar rétractable, mobile/Escape et thème persistant |
+| Dashboard | VALIDÉ : pages/index/stratégies/modèle/statut et meilleure note lus depuis les APIs ; vérification numérique avec les réponses serveur |
+| Quatre assistants | VALIDÉ : historique secondaire, mobile repliable, messages et sources compactes ; CRUD, isolation, recharge, rôles et citations régressés |
+| Comparaison | VALIDÉ : verdict individuel, égalités, références/tableau/graphe, réponses et détails ; historique global distinct. Calculs inchangés |
+| Évaluation | VALIDÉ : résumé d’expérience, tableaux et graphiques harmonisés ; affichage/navigation responsive. Aucun benchmark relancé |
+| PDF et microscope | VALIDÉ : PDF.js page 21, texte/recherche, dialogue clavier, 21 chunks reconstruits, plage et article, mode sombre |
+| Mode Présentation | VALIDÉ : neuf écrans, diagrammes explicitement pédagogiques, comparaison persistée et scores serveur, clavier/plein écran/thèmes, trois largeurs |
+| Responsive | VALIDÉ : 390/768/1440 px, navigation/tableaux/graphiques ; pas de débordement de page dans les scénarios contrôlés |
+| Non-régression données | VALIDÉ : six comptes Qdrant (28 106 vecteurs), hashes des trois benchmarks identiques et sources déployées vérifiées |
+
+Commandes réellement exécutées depuis la racine :
+
+```sh
+cd frontend
+npm run typecheck
+npx next lint
+node --experimental-strip-types --test tests/generation-stream.test.ts
+cd ..
+docker compose -f docker-compose.yml -f docker-compose.offline.yml build frontend
+docker compose -f docker-compose.yml -f docker-compose.offline.yml up -d --no-deps --no-build frontend
+.venv/bin/python scripts/browser_ui_design_check.py
+.venv/bin/python scripts/browser_comparison_grounding.py
+OMP_NUM_THREADS=2 .venv/bin/python scripts/check_hybrid_history.py
+.venv/bin/python scripts/browser_pdf_check.py
+.venv/bin/python scripts/browser_microscope_check.py
+.venv/bin/python scripts/browser_errors_check.py
+.venv/bin/python scripts/check_secret_exposure.py
+git diff --check
+```
+
+Résultats : typecheck/lint/build réussis ; 5 tests frontend réussis ; 16 contrôles UI, 12 contrôles comparaison, 4 parcours complets d’historique, 2 parcours documentaires et 7 erreurs injectées réussis. Zéro exception JavaScript. Les exports JSON/CSV/HTML/PDF sont cohérents avec les métriques API. Les services frontend/backend/PostgreSQL/Qdrant/Redis/worker sont sains. URLs frontend / et /presentation, API /api/v1/health : HTTP 200. Manifeste : experiments/ui-final-verification.json ; journaux ui-*-production-check.log et ui-frontend-build.log.
+
+Incidents traités : course d’hydratation de Présentation corrigée avant compilation ; sélecteur de test « Nouvelle conversation » précisé ; délais du lancement concurrent sous pression mémoire, puis validation finale des historiques avec suivi du PATCH et retrieval HTTP réel sans double modèle. Aucune modification applicative de la persistance.
+
+Limites : pas de nouvelle génération réelle Gemini (mocks explicites pour la régression), pas de certification d’accessibilité exhaustive ni d’essai Safari/Firefox. Les anciennes garanties scientifiques restent celles des expériences historiques ; aucune nouvelle expérience n’est revendiquée. Aucun push, déploiement public, suppression de données existantes ou nouvel index.
+
+Démarrage des images locales existantes : `docker compose up -d`. Ouvrir http://127.0.0.1:3000 ; soutenance http://127.0.0.1:3000/presentation ; OpenAPI http://127.0.0.1:8000/docs. La reconstruction ciblée ci-dessus utilise le cache de dépendances local du profil offline.
+
+### Validation du correctif d’affichage — 9 novembre 2026
+
+VALIDÉ sur le frontend compilé localhost:3000 : typecheck, lint et build réussis ; Chromium vérifie la question libre sans tirets ni note inventée, quatre latences réelles, benchmark historique conservé, bouton vers le sélecteur, puis les quatre notes/rangs égaux à l’API pour une question annotée en Baseline et Contextualized. Largeurs 390/768/1440 contrôlées ; zéro exception JavaScript. Les trois comparaisons synthétiques ont été supprimées par leur identifiant ; aucun appel Gemini, aucune modification d’index/benchmark/backend. Hashes des deux modules frontend déployés vérifiés. Preuve : experiments/comparison-empty-check.json ; captures comparison-no-reference-fixed.png et comparison-reference-fixed.png ; journaux comparison-empty-*.log.
+
+Utilisation : pour obtenir des notes individuelles, choisir une « Question du jeu d’évaluation », puis relancer « Comparer les quatre méthodes ». Une reformulation peut être reliée à la référence sélectionnée via la confirmation explicite existante ; elle n’est jamais associée silencieusement. Aucun travail restant pour ce correctif, aucun push effectué.
+
+## Correctif de fond — références perdues entre comparaisons (9 novembre 2026)
+
+Le correctif visuel précédent ne suffisait pas. Diagnostic réel : la question existante 85fa71a1-071f-47e7-8df1-542d418d14b2 (« À quelle date le recueil est-il mis à jour ? ») était marquée validée mais ses offsets ne portaient aucun document_id. Une sélection explicite renvoyait alors quatre métriques nulles. Après contrôle de la page PDF 1 et de ses offsets [406,435[, ajout du seul document_id manquant ; texte et statut de validation conservés. Sauvegarde avant/après : experiments/comparison-reference-repair.json.
+
+Autre cause : une formulation déjà explicitement associée à une question de référence perdait cette association lors d’un nouvel appel sans reference_question_id. Le backend réutilise maintenant une association exacte précédemment confirmée et effectivement évaluée, si la question source est toujours validée et liée au corpus actif. Les associations non confirmées, contradictoires, appartenant à une autre formulation ou à un autre document ne deviennent pas une vérité terrain. Une référence explicitement sélectionnée mais incompatible produit une erreur claire. Les doublons incomplets ne masquent plus une référence exacte complète. Aucune similarité approximative n’attribue une note.
+
+Validation : PYTHONPATH=backend OMP_NUM_THREADS=2 .venv/bin/pytest backend/tests/test_comparison_grounding.py backend/tests/test_hybrid.py -q → 45 réussis ; Ruff/formatage conformes. Image backend reconstruite via le profil offline, seul backend remplacé après confirmation d’absence de jobs actifs. Chromium réel : question date répétée deux fois ; formulation libre BAM déjà confirmée répétée, modes Baseline/Contextualized, rechargement navigateur ; les quatre notes/rangs correspondent à l’API. Deux questions concaténées restent sans note inventée. Zéro exception JavaScript ; aucun appel Gemini. Les comparaisons synthétiques du contrôle sont nettoyées. Preuve : experiments/comparison-reference-browser.json ; capture comparison-reference-repeat.png. Les six index (28 106 vecteurs) et les hashes des trois benchmarks historiques sont inchangés ; hash du module backend déployé vérifié.
+
+Les anciens rapports sont conservés avec leur résultat historique ; relancer la comparaison pour obtenir le résultat corrigé. Aucune réindexation, expérience, modification de formule, modification de prompts ou publication GitHub. Aucun travail restant pour ce correctif.

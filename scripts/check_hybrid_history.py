@@ -1,5 +1,6 @@
 """PostgreSQL/Redis/Qdrant réels, Gemini simulé ; CRUD et navigateur des quatre assistants."""
 import json, os, sys, uuid
+from urllib.request import Request, urlopen
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -10,10 +11,15 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'backend'))
 from app import main, services
 client=TestClient(main.app)
 created=[];checks=[];errors=[]
+def remote_search(**params):
+ # Réutilise le modèle déjà chargé dans le backend, sans deuxième copie en RAM.
+ request=Request('http://127.0.0.1:8000/api/v1/retrieval',data=json.dumps(params).encode(),headers={'Content-Type':'application/json'},method='POST')
+ with urlopen(request,timeout=120) as response:return json.load(response)
+
 prefix='QA-HYB-'+uuid.uuid4().hex[:8]
 labels={'fixed':'Découpage fixe','recursive':'Découpage récursif','semantic':'Découpage sémantique','hybrid':'Assistant hybride'}
 try:
- with patch.dict(os.environ,{'GEMINI_API_KEY':'synthetic-test-only'}):
+ with patch.dict(os.environ,{'GEMINI_API_KEY':'synthetic-test-only'}), patch.object(services,'search',side_effect=remote_search):
   with sync_playwright() as p:
    browser=p.chromium.launch(executable_path=str(next((Path.home()/'.cache/ms-playwright').glob('chromium-*/chrome-linux*/chrome'))),headless=True,args=['--no-sandbox'])
    page=browser.new_page(viewport={'width':1440,'height':1000})
@@ -50,7 +56,9 @@ try:
     page.reload(wait_until='domcontentloaded');page.get_by_text('opérationnel',exact=True).first.wait_for(timeout=60000)
     page.locator('aside').get_by_role('button',name=label,exact=True).click();page.get_by_role('button',name=f'{prefix}-{method}-A',exact=True).click()
     page.once('dialog',lambda d:d.accept(f'{prefix}-{method}-renommée'))
-    page.get_by_role('button',name=f'{prefix}-{method}-A',exact=True).locator('..').get_by_role('button',name='Renommer',exact=True).click()
+    with page.expect_response(lambda r:r.url.endswith('/conversations/'+a) and r.request.method=='PATCH',timeout=60000) as renamed:
+     page.get_by_role('button',name=f'{prefix}-{method}-A',exact=True).locator('..').get_by_role('button',name='Renommer',exact=True).click()
+    assert renamed.value.status==200,renamed.value.text()
     page.get_by_role('button',name=f'{prefix}-{method}-renommée',exact=True).wait_for()
     page.get_by_label('Votre question en français').fill('Brouillon à effacer')
     with page.expect_response(lambda r:r.url.endswith('/conversations') and r.request.method=='POST') as response:
@@ -67,9 +75,10 @@ try:
     page.get_by_role('button',name=f'{prefix}-{method}-B',exact=True).wait_for(state='detached')
     assert page.get_by_role('region',name='Réponse enregistrée',exact=True).count()==0
     checks.append(method+': deux échanges, modes/sources/citations, ordre, erreur atomique, isolation, reload, renommage, nouvelle conversation et suppression')
+    print('Historique vérifié : '+method,flush=True)
    assert not errors,errors
    browser.close()
- Path('experiments/hybrid-history-check.json').write_text(json.dumps({'checks':checks,'page_errors':errors,'postgres':'real','qdrant':'real','redis':'real','gemini':'mocked','synthetic_records_cleaned':True},ensure_ascii=False,indent=2))
+ Path('experiments/hybrid-history-check.json').write_text(json.dumps({'checks':checks,'page_errors':errors,'postgres':'real','qdrant':'real','redis':'real','gemini':'mocked','retrieval':'real backend HTTP; existing model reused','synthetic_records_cleaned':True},ensure_ascii=False,indent=2))
  print(json.dumps({'checks':checks,'gemini_called':False},ensure_ascii=False))
 finally:
  for identity in created: client.delete('/api/v1/conversations/'+identity)
