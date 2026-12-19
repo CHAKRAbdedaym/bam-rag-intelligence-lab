@@ -1,0 +1,70 @@
+{
+  "provider_called": false,
+  "configurations": [
+    {
+      "method": "fixed",
+      "mode": "baseline",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 107.2859089999838,
+      "index": "bam_20e6f5a80f341acb75d5af24a8a63e65"
+    },
+    {
+      "method": "recursive",
+      "mode": "baseline",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 86.41936300000452,
+      "index": "bam_0036ea4426c91dd4755495ca78827d29"
+    },
+    {
+      "method": "semantic",
+      "mode": "baseline",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 110.77874500006146,
+      "index": "bam_ecf22621e71bd02ac08c7e7933027e52"
+    },
+    {
+      "method": "hybrid",
+      "mode": "baseline",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 66.39704200006236,
+      "index": "ensemble:bam_20e6f5a80f341acb75d5af24a8a63e65:bam_0036ea4426c91dd4755495ca78827d29:bam_ecf22621e71bd02ac08c7e7933027e52"
+    },
+    {
+      "method": "fixed",
+      "mode": "contextualized",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 34.976226999788196,
+      "index": "bam_89df69fdc081749227c74179b054cefc"
+    },
+    {
+      "method": "recursive",
+      "mode": "contextualized",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 40.07204299978184,
+      "index": "bam_9e51079be3eded857aa679b71a3a2b08"
+    },
+    {
+      "method": "semantic",
+      "mode": "contextualized",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 75.27567299985094,
+      "index": "bam_29a0bc5f995bfcda004b04db765aeb4b"
+    },
+    {
+      "method": "hybrid",
+      "mode": "contextualized",
+      "hits": 2,
+      "source_provenance_verified": true,
+      "retrieval_ms": 82.57661499965252,
+      "index": "ensemble:bam_89df69fdc081749227c74179b054cefc:bam_9e51079be3eded857aa679b71a3a2b08:bam_29a0bc5f995bfcda004b04db765aeb4b"
+    }
+  ],
+  "new_index_created": false
+}

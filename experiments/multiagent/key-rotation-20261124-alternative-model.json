@@ -1,0 +1,12 @@
+{
+  "run_reference": "713705ad-a067-4cb1-8611-962e961fd478",
+  "agent": "reference_verifier_agent",
+  "model": "gemini-2.5-flash",
+  "execution": "real_provider_diagnostic",
+  "attempts": 1,
+  "success": false,
+  "error": "Le modèle Gemini configuré n’est pas accessible à ce projet ou a été retiré. Corrigez GEMINI_MODEL côté serveur ; la liste des modèles ne garantit pas l’accès à la génération.",
+  "error_code": "GEMINI_MODEL_UNAVAILABLE",
+  "provider_http_status": 404,
+  "provider_status": "NOT_FOUND"
+}

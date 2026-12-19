@@ -64,6 +64,9 @@ def test_comparison_separate_pipelines(monkeypatch):
 
     monkeypatch.setattr(services, "search", fake)
     monkeypatch.setattr(db, "save", lambda *args: None)
+    # Le routage des quatre stratégies se teste sans base locale pour les scores.
+    monkeypatch.setattr(db, "listing", lambda kind: [])
+    monkeypatch.setattr(db, "get", lambda key: None)
     r = client.post(
         "/api/v1/comparisons",
         json={"question": "Question commune", "mode": "contextualized", "top_k": 3},

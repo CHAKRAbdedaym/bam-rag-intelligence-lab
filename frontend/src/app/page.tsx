@@ -559,6 +559,10 @@ function Home() {
             ))}
           </div>
         ))}
+        <Link className="presentation-link" title="Analyse multi-agents" href="/multiagent">
+          <GitMerge size={17} />
+          <span>Analyse multi-agents</span>
+        </Link>
         <Link className="presentation-link" title="Mode Présentation" href="/presentation">
           <Presentation size={17} />
           <span>Mode Présentation</span>

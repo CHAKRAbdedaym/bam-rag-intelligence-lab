@@ -112,6 +112,9 @@ def test_comparison_keeps_retrieval_when_model_refused(monkeypatch):
         services, "answer", lambda *args: (_ for _ in ()).throw(provider_error(404, "NOT_FOUND"))
     )
     monkeypatch.setattr(db, "save", lambda *args: None)
+    # Les scores annexes ne doivent pas solliciter PostgreSQL dans ce test fournisseur.
+    monkeypatch.setattr(db, "listing", lambda kind: [])
+    monkeypatch.setattr(db, "get", lambda key: None)
     response = TestClient(main.app).post(
         "/api/v1/comparisons", json={"question": "Question commune", "generate": True}
     )

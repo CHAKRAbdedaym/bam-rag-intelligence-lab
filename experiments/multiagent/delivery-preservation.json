@@ -1,0 +1,67 @@
+{
+  "benchmark_hashes": {
+    "c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2": "5ef1b4c3d51b3a52573454170fea3b58bc3f6760eb408cba3f993eae03357b91",
+    "880a6130-e19b-4840-a46e-e46e0f11f042": "00779fb8344796639ca9d1167e2492b79d244267ff361e32b2fdc4f8b2916984",
+    "a4fb4e73-26a3-4c76-ab77-664933344ee7": "e520b6b3f0753274e82ee6108b81be541ce02518228519b14b86f0564935113c",
+    "fd45e85a-0b14-4994-8625-ca84c6a1e637": "a0b63ef21010223ed1542cfe8f342dcf467b56aa1e56d8ac782e3bf2500e5d6a",
+    "a456f5fc-6043-4c8d-a1a6-3d1900462055": "89b765a1750c66e82906a682ed4ee7c6c7664fe862382242af19f5a37ba3392f",
+    "736020bb-baf7-4fbd-85d1-45ddce8e7fbd": "345a4efdb54d4663dc110f767a79f4cb6611912c4a9a8a6d5ccc5c99028cc8ff",
+    "5d3fa1f7-c8aa-4374-8909-f2e5271efab0": "24237124d37a1ef408e5e6408dedc46840222a5aca8aa54531b9e6c41addb581"
+  },
+  "historical_benchmarks_unchanged": true,
+  "collections": {
+    "bam_29a0bc5f995bfcda004b04db765aeb4b": 4853,
+    "bam_ecf22621e71bd02ac08c7e7933027e52": 4853,
+    "bam_9e51079be3eded857aa679b71a3a2b08": 4635,
+    "bam_0036ea4426c91dd4755495ca78827d29": 4635,
+    "bam_89df69fdc081749227c74179b054cefc": 4565,
+    "bam_20e6f5a80f341acb75d5af24a8a63e65": 4565
+  },
+  "total_vectors": 28106,
+  "deployed_hashes": {
+    "backend": {
+      "app/main.py": "b9b6ab99e22e81dd3e02997b246f6be8f22ee822d7fa7a019a86525d6925c412",
+      "app/multiagent/__init__.py": "4bb8066931908bd54947dbc01ae982cb8ef9d4d45826dec219cc39b974ef755e",
+      "app/multiagent/schemas.py": "c213cec1dff4dedc9c4f65394c8aa36580d9e5dfb9403e02a4e9e632006904c6",
+      "app/multiagent/store.py": "3254cc553bf8f1d1ec7e1240245ce862979da099c002a08dca5744ac82c58ee0",
+      "app/multiagent/agents.py": "4b32222af3c763afc522b7315b619797c707eb29e54254515b822b964e65648e",
+      "app/multiagent/tools.py": "89836305742ded1226ff5fb9fd79a7c254c20858f43e016c7924e9aa6c1a95b6",
+      "app/multiagent/engine.py": "7a8c82f007e54d28e6963991152311a7882677d21c0484e9210a5d3278b41bb0",
+      "app/multiagent/api.py": "524db8425e734ac431bf97a48dbecc1900b857ebd10f395ebda1bd4edd877130",
+      "app/multiagent/reports.py": "a624f1d4f4c0e7f881d4b52ef66ef176819a01ab21e4d7d745848cf3ff84550f",
+      "app/multiagent/evaluation.py": "699435ecac2a5059769c1bd1382c6b23e832ce2a5c524602a97970f9d96aa9bc",
+      "app/multiagent/dataset.json": "09b64134caefa00fe25c6386aaca564d9a83f575af7736b1ba795ec6b455aab5"
+    },
+    "worker": {
+      "app/main.py": "b9b6ab99e22e81dd3e02997b246f6be8f22ee822d7fa7a019a86525d6925c412",
+      "app/multiagent/__init__.py": "4bb8066931908bd54947dbc01ae982cb8ef9d4d45826dec219cc39b974ef755e",
+      "app/multiagent/schemas.py": "c213cec1dff4dedc9c4f65394c8aa36580d9e5dfb9403e02a4e9e632006904c6",
+      "app/multiagent/store.py": "3254cc553bf8f1d1ec7e1240245ce862979da099c002a08dca5744ac82c58ee0",
+      "app/multiagent/agents.py": "4b32222af3c763afc522b7315b619797c707eb29e54254515b822b964e65648e",
+      "app/multiagent/tools.py": "89836305742ded1226ff5fb9fd79a7c254c20858f43e016c7924e9aa6c1a95b6",
+      "app/multiagent/engine.py": "7a8c82f007e54d28e6963991152311a7882677d21c0484e9210a5d3278b41bb0",
+      "app/multiagent/api.py": "524db8425e734ac431bf97a48dbecc1900b857ebd10f395ebda1bd4edd877130",
+      "app/multiagent/reports.py": "a624f1d4f4c0e7f881d4b52ef66ef176819a01ab21e4d7d745848cf3ff84550f",
+      "app/multiagent/evaluation.py": "699435ecac2a5059769c1bd1382c6b23e832ce2a5c524602a97970f9d96aa9bc",
+      "app/multiagent/dataset.json": "09b64134caefa00fe25c6386aaca564d9a83f575af7736b1ba795ec6b455aab5"
+    },
+    "frontend": {
+      "src/app/page.tsx": "1f336b3e7933994999911b8e84b5361ca7a3d8c7070d014855b86bf0e3875ace",
+      "src/app/multiagent/page.tsx": "aaa57576a1d3efd5a0fdce2383acc9ba9ae2d9b09c4ce465386c639bc2f2cb25",
+      "src/app/multiagent/multiagent.css": "53fc1937944583d72dd8021f65dcb9de4dd1788aff5cb95d163f572218b59406",
+      "src/app/multiagent/shared.tsx": "8e48d871b1ac5411115da90d0c018802c056b0066d3ae35eca859451a83fc6ad",
+      "src/app/multiagent/evaluation/page.tsx": "092be41119b88da789aeaef9b2c252b30308a0d7ed252daee862672ec80714a8"
+    }
+  },
+  "production_client_secret_scan": {
+    "files_checked": 28,
+    "secret_found": false
+  },
+  "urls": {
+    "http://127.0.0.1:3000": 200,
+    "http://127.0.0.1:3000/multiagent": 200,
+    "http://127.0.0.1:3000/multiagent/evaluation": 200,
+    "http://127.0.0.1:8000/api/v1/readiness": 200
+  },
+  "provider_called": false
+}

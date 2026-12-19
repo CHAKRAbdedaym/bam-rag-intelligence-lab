@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-19",
+  "repository": "CHAKRAbdedaym/bam-rag-intelligence-lab",
+  "requested_visibility": "PUBLIC",
+  "git_history_commits_scanned": 8,
+  "git_history_gitleaks_findings": 0,
+  "history_key_pattern_scan": {
+    "blobs_scanned": 385,
+    "possible_key_blobs": []
+  },
+  "staged_gitleaks_alerts_manually_reviewed": 5,
+  "staged_alert_classification": {
+    "verified_sha256_of_backend_api": 4,
+    "mock_test_idempotency_uuid": 1
+  },
+  "actual_secrets_detected": 0,
+  "private_runtime_data_included": false,
+  "gemini_api_calls_performed_for_publication": 0,
+  "application_services_started_for_publication": false,
+  "publication_changes": [
+    "Phase multi-agents et interface simplifiée",
+    "Rapport rep/final.md",
+    "Clonage HTTPS public",
+    "Isolation du test de routage de comparaison de PostgreSQL"
+  ],
+  "git_index_files_checked": 381,
+  "git_index_key_pattern_matches": 0,
+  "backend_tests_passed": 191,
+  "backend_tests_failed": 0,
+  "backend_tests_duration_seconds": 9.07,
+  "multiagent_tests_passed": 50,
+  "frontend_typecheck": "passed",
+  "targeted_ruff": "passed",
+  "git_diff_check": "passed",
+  "unit_tests_isolated_from_postgres": [
+    "test_comparison_separate_pipelines",
+    "test_comparison_keeps_retrieval_when_model_refused"
+  ]
+}

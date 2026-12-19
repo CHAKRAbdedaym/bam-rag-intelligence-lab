@@ -1,0 +1,53 @@
+{
+  "status": "FONCTIONNEL AVEC LIMITATIONS",
+  "key_replaced": true,
+  "key_verified_in": [
+    "backend",
+    "worker"
+  ],
+  "secret_printed": false,
+  "free_tier_confirmed_by_user": true,
+  "billing_activated": false,
+  "backend_tests_passed": 191,
+  "minimal_generation_success": true,
+  "rag_browser_success": true,
+  "rag_persisted_and_reopened": true,
+  "retrieval_configurations_verified": 8,
+  "index_count": 6,
+  "vectors_preserved": 28106,
+  "model_retained": "gemini-3.6-flash",
+  "multiagent_run_id": "713705ad-a067-4cb1-8611-962e961fd478",
+  "multiagent_status": "BLOCKED",
+  "multiagent_drafts": 1,
+  "multiagent_reports": 0,
+  "multiagent_error": {
+    "error": "Le service Gemini est temporairement indisponible. Réessayez plus tard.",
+    "error_code": "GEMINI_UNAVAILABLE",
+    "provider_http_status": 503,
+    "provider_status": "UNAVAILABLE"
+  },
+  "fully_validated_multiagent": false,
+  "alternative_model_probe": "gemini-2.5-flash inaccessible, Google 404 ; configuration inchangée",
+  "frontend_rebuild_needed": false,
+  "multiagent_browser": {
+    "run_id": "713705ad-a067-4cb1-8611-962e961fd478",
+    "provider_called_by_browser_test": false,
+    "actual_stored_provider_run": true,
+    "partial_answer_marked": true,
+    "provider_error_visible": true,
+    "pdf_links": true,
+    "exports": [
+      "json",
+      "html",
+      "pdf"
+    ],
+    "reload": true,
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "page_errors": [],
+    "legally_validated": false
+  }
+}

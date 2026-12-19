@@ -1,0 +1,147 @@
+{
+  "run_id": "713705ad-a067-4cb1-8611-962e961fd478",
+  "status": "BLOCKED",
+  "model": "gemini-3.6-flash",
+  "error": {
+    "error": "Le service Gemini est temporairement indisponible. Réessayez plus tard.",
+    "error_code": "GEMINI_UNAVAILABLE",
+    "provider_http_status": 503,
+    "provider_status": "UNAVAILABLE"
+  },
+  "timing": {
+    "total_duration_ms": 73183.29400000001,
+    "retrieval_ms": 14756.589,
+    "initial_analysis_ms": 50712.001000000004,
+    "controls_wall_ms": 3369.19,
+    "revision_ms": null,
+    "finalization_ms": null,
+    "additional_searches": 1
+  },
+  "agent_timeout_seconds": 120,
+  "execution": "real_provider",
+  "drafts": 1,
+  "reports": 0,
+  "findings": [
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "C1"
+      ],
+      "supporting_source_ids": [
+        "E309268dea16da7e7"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "8f9d8f9c-3cd5-5253-b477-55326b32fbad",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "C2"
+      ],
+      "supporting_source_ids": [
+        "Eec34d6a42bc7c581"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "973378da-54ef-5bd9-951e-4ce93bebcdfe",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "C3"
+      ],
+      "supporting_source_ids": [
+        "Eec34d6a42bc7c581"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "a15b54bb-edec-5b1b-b09c-f3049c21730a",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "C4"
+      ],
+      "supporting_source_ids": [
+        "E58a36a34625097a7"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "5aaa2217-19b1-564c-a26f-133c0d5fef68",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "C4"
+      ],
+      "supporting_source_ids": [
+        "E1a8ddce6c5ed9f5f"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "24f428a4-ea31-5687-ae55-156cae66ab7d",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    }
+  ],
+  "attempts": 5,
+  "sources": 8,
+  "calls": {
+    "1:main_synthesis_agent": {
+      "status": "completed",
+      "attempts": 1,
+      "usage": {
+        "model": "gemini-3.6-flash",
+        "duration_ms": 48811.70460800013,
+        "input_tokens": 4752,
+        "output_tokens": 2180,
+        "total_tokens": 6932,
+        "execution": "real_provider"
+      }
+    },
+    "1:reference_verifier_agent": {
+      "status": "started",
+      "attempts": 1,
+      "usage": null
+    },
+    "1:synthesis_reviewer_agent": {
+      "status": "started",
+      "attempts": 1,
+      "usage": null
+    },
+    "1:consistency_verifier_agent": {
+      "status": "started",
+      "attempts": 1,
+      "usage": null
+    },
+    "1:completeness_research_agent": {
+      "status": "started",
+      "attempts": 1,
+      "usage": null
+    }
+  }
+}

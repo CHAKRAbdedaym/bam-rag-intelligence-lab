@@ -4,10 +4,10 @@ Auteur du dépôt : **CHAKRAbdedaym**.
 
 ## Récupérer le code
 
-Le dépôt est privé. Son propriétaire doit donner accès à votre compte GitHub dans les paramètres des collaborateurs, ou vous transmettre une archive source sans secrets. Votre propre clé SSH doit être associée à votre propre compte GitHub ; aucune clé privée ne doit être copiée depuis le PC de l’auteur.
+Le dépôt est public et peut être cloné en HTTPS sans compte GitHub. Les clés Gemini, journaux privés, modèles et volumes de bases de données de l’auteur ne sont pas fournis. Utilisez votre propre configuration sur votre ordinateur.
 
 ```bash
-git clone git@github.com:CHAKRAbdedaym/bam-rag-intelligence-lab.git
+git clone https://github.com/CHAKRAbdedaym/bam-rag-intelligence-lab.git
 cd bam-rag-intelligence-lab
 ```
 
@@ -46,7 +46,7 @@ Les questions et références sont fournies dans experiments/reviewed-questions.
 
 ## Gemini facultatif
 
-Créer .env.local uniquement sur votre ordinateur et y renseigner votre propre GEMINI_API_KEY. Ne jamais copier la clé personnelle de l’auteur, ni committer ce fichier. Vérifier les quotas et la gratuité du compte avant toute génération ; aucune facturation n’est activée par le projet. Redémarrer uniquement le backend pour prendre en compte cette configuration, en préservant le worker si une indexation est active.
+Créer .env.local uniquement sur votre ordinateur et y renseigner votre propre GEMINI_API_KEY. Ne jamais copier la clé personnelle de l’auteur, ni committer ce fichier. Vérifier les quotas et la gratuité du compte avant toute génération ; aucune facturation n’est activée par le projet. Après avoir vérifié qu’aucun traitement utile n’est actif, recréer le backend et le worker pour charger la nouvelle configuration : `docker compose up -d --no-deps --no-build --force-recreate backend worker`. Un simple redémarrage ne recharge pas les variables injectées à la création des conteneurs. Ne pas interrompre une indexation en cours.
 
 Sans clé, la recherche, les sources, le PDF, la comparaison sans génération et l’évaluation du retrieval restent disponibles.
 
@@ -73,3 +73,7 @@ docker compose run --rm --no-deps \
 ```
 
 Le script vérifie l’empreinte du PDF, les pages, les offsets et les passages avant d’importer 65 questions positives et deux défis non validés. Il conserve les statuts de revue agent. Il peut préparer l’extraction brute complète si nécessaire, sans lancer d’indexation ni d’appel Gemini. Une seconde exécution met à jour les mêmes identifiants au lieu de dupliquer les questions.
+
+## Analyse multi-agents
+
+Ouvrir `/multiagent` pour poser une question et `/multiagent/evaluation` pour comparer un assistant seul et cinq agents. Le rapport [rep/final.md](../rep/final.md) décrit les étapes, tests et limitations. Les analyses locales de la machine de l’auteur ne sont pas restaurées par le clonage. Les refus et indisponibilités Google restent possibles ; les preuves historiques distinguent génération réelle, simulation logicielle et validation documentaire incomplète.

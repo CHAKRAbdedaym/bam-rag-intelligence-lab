@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Essai historique réel : un diagnostic utile, seules les configurations commencées sont détaillées ; aucun tableau de 40 lignes non exécutées ni graphique sans qualité",
+    "Checkpoint SQL et journal JSONL réels conservés après redémarrage Docker ; retrieval présent et échec Google 503 clairement enregistré",
+    "Exports réels JSON/CSV/HTML/PDF accessibles et cohérents avec les configurations non exécutées",
+    "Diagnostic compact sans graphique trompeur, responsive 390/768/1440 et thème sombre"
+  ],
+  "page_errors": [],
+  "provider_called": false,
+  "records": "actual_failed_provider_experiment_not_simulated"
+}

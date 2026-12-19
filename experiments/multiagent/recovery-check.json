@@ -1,0 +1,15 @@
+{
+  "run_id": "cf2a5321-8eed-4b40-a0a7-060046770a33",
+  "real_postgres_redis_rq_qdrant": true,
+  "provider": "mocked_software_test",
+  "saved_calls_reused": [
+    "1:main_synthesis_agent",
+    "1:reference_verifier_agent",
+    "1:synthesis_reviewer_agent"
+  ],
+  "drafts": 2,
+  "reports": 8,
+  "deadline_not_extended": true,
+  "duplicate_completed_calls": false,
+  "synthetic_records_cleaned": true
+}

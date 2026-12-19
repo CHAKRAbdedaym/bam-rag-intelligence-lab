@@ -936,3 +936,10 @@ def scientific_scores():
     from .scientific_scores import ranking
 
     return ranking()
+
+# Phase 2 indépendante : cinq rôles spécialisés, checkpoints et expériences séparés.
+from .multiagent.api import router as multiagent_router  # noqa: E402
+from .multiagent.evaluation import router as multiagent_evaluation_router  # noqa: E402
+
+app.include_router(multiagent_router)
+app.include_router(multiagent_evaluation_router)

@@ -36,8 +36,35 @@ Présentation au professeur : [guide académique](docs/GUIDE_ACADEMIQUE.md), dé
 
 Auteur : **CHAKRAbdedaym**.
 
-Pour une installation sur un autre PC, suivre [le guide de votre ami](docs/INSTALLATION_AMI.md). Le dépôt privé ne contient aucune clé Gemini, aucun modèle téléchargé ni volume de base de données. Le PDF source et le dataset relu sont fournis ; les index peuvent être reconstruits localement. Les [résultats scientifiques complets](docs/SCIENTIFIC_RESULTS.md) distinguent mesures réelles et limites d’annotation.
+Pour une installation sur un autre PC, suivre [le guide de votre ami](docs/INSTALLATION_AMI.md). Le dépôt public ne contient aucune clé Gemini, aucun modèle téléchargé ni volume de base de données. Le PDF source et le dataset relu sont fournis ; les index peuvent être reconstruits localement. Les [résultats scientifiques complets](docs/SCIENTIFIC_RESULTS.md) distinguent mesures réelles et limites d’annotation.
 
 Hybrid : quatrième assistant, fusion RRF des trois index existants, comparaison à quatre et scores scientifiques /100. Les deux modes Hybrid ont été évalués sur les 65 questions : 130 nouvelles mesures, sans réindexation. Historique corrigé et testé sur les quatre assistants. Voir [la méthode, les résultats et les limites](docs/HYBRID_RAG.md).
 
 Comparaison pédagogique : score individuel à K variable, référence attendue et conclusion par question, benchmark K=5 séparé. Contexte Gemini structuré et citations limitées aux passages transmis. Voir [la méthode et les preuves](docs/COMPARISON_AND_GROUNDING.md).
+
+## Phase 2 — analyse multi-agents
+
+Ouvrir `/multiagent` pour une analyse avec un principal et quatre contrôleurs, ou `/multiagent/evaluation` pour les expériences appariées.
+
+Pour commencer simplement : ouvrez http://localhost:3000/multiagent, saisissez votre question puis cliquez sur **Lancer l’analyse**. **Utiliser un exemple** remplit la question sans appeler Gemini. Les paramètres et l’historique sont repliés ; les sources et vérifications se consultent sous la réponse. La page **Comparer les résultats** sert à tester les deux configurations sur un scénario, pas à poser une question libre. Un ancien essai en erreur reste conservé ; **Réessayer cette question** crée un nouvel essai. Une réponse provisoire n’est pas une réponse validée.
+
+ L’interface conserve les versions, contrôles, remarques, preuves PDF, logs JSONL et une matrice de décision. Les quatre assistants et benchmarks de retrieval restent indépendants.
+
+Cette phase réutilise PostgreSQL, Redis/RQ et les six index existants ; aucune réindexation n’est requise. Les journaux privés persistent dans `data/agent_logs/` et les expériences locales dans `data/multiagent_experiments/`, tous deux exclus de Git. Les schémas et routes sont documentés dans OpenAPI.
+
+Rapport détaillé de reprise : [rep/final.md](rep/final.md).
+
+Documentation : [architecture](docs/MULTIAGENT_ARCHITECTURE.md), [boucle et statuts](docs/MULTIAGENT_WORKFLOW.md), [évaluation](docs/MULTIAGENT_EVALUATION.md), [optimisation](docs/MULTIAGENT_OPTIMIZATION.md). La validation est logicielle et automatisée, jamais une certification juridique indépendante.
+
+```sh
+# Images locales déjà construites
+docker compose up -d
+# Tests logiciels (Gemini simulé explicitement)
+PYTHONPATH=backend:. OMP_NUM_THREADS=2 HF_HUB_OFFLINE=1 .venv/bin/pytest backend/tests -q
+# Expérience fournisseur réelle : seulement sur un projet Free confirmé, sans facturation
+.venv/bin/python scripts/run_multiagent_experiment.py --confirm-free-tier
+# Relecture/export d'une expérience existante sans relancer les appels
+.venv/bin/python scripts/run_multiagent_experiment.py --evaluation-id IDENTIFIANT
+```
+
+Les vingt scénarios sont sourcés dans le PDF et relus par agent. Si Gemini est indisponible, le banc sauvegarde un rapport partiel avec les configurations non exécutées ; aucun résultat simulé n’est ajouté aux expériences scientifiques. Le score historique de retrieval ne mesure pas cette phase.

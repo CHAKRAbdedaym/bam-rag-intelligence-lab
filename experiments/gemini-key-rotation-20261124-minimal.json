@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-24T08:38:30.860037+00:00",
+  "model": "gemini-3.6-flash",
+  "key_present": true,
+  "execution": "real_provider",
+  "free_tier_confirmed_by_user": true,
+  "billing_activated": false,
+  "generation_attempts": 1,
+  "supported_actions": [
+    "generateContent",
+    "countTokens",
+    "createCachedContent",
+    "batchGenerateContent"
+  ],
+  "answer": "Bonjour.",
+  "stream_events": 2,
+  "success": true,
+  "duration_seconds": 6.279
+}

@@ -1,0 +1,23 @@
+{
+  "gemini_real_call": true,
+  "free_tier_confirmed_by_user": true,
+  "model": "gemini-3.6-flash",
+  "method": "hybrid",
+  "conversation_id": "22a27b47-08cc-49db-ae2c-e04fbf3e4119",
+  "question": "Quel est l’objectif principal de Bank Al-Maghrib ?",
+  "duration_seconds": 88.123,
+  "http_status": 200,
+  "event_count": 5,
+  "network_stream_reads": 5,
+  "success": true,
+  "answer": "L’objectif principal de Bank Al-Maghrib est de **maintenir la stabilité des prix** [S2]. \n\nDans ce cadre, la Banque définit et conduit la politique monétaire en toute transparence, dans le cadre de la politique économique et financière du gouvernement [S2].",
+  "citation_ranks": [
+    2,
+    2
+  ],
+  "source_verification": "Loi 40-17, article 6, page PDF 21 : stabilité des prix",
+  "persisted": true,
+  "reopened_after_reload": true,
+  "page_errors": [],
+  "stream_text_events": 3
+}

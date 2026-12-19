@@ -1,0 +1,17 @@
+{
+  "run_id": "d3ac32ac-ff4e-44f7-9e5b-a24e89735b87",
+  "before": {
+    "total_duration_ms": 29902.204
+  },
+  "after": {
+    "total_duration_ms": 29902.204,
+    "retrieval_ms": 14272.461,
+    "initial_analysis_ms": 15041.92,
+    "controls_wall_ms": null,
+    "revision_ms": null,
+    "finalization_ms": null,
+    "additional_searches": 0
+  },
+  "origin": "Étapes reconstituées depuis les timestamps des transitions persistées ; durée totale et résultats fournisseur inchangés.",
+  "quality_or_duration_changed": false
+}

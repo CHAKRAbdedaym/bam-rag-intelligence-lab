@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "real_provider": true,
+  "code": null,
+  "status": null,
+  "exception_type": "PermissionError",
+  "message": ""
+}

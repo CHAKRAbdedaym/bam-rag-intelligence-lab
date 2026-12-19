@@ -1,0 +1,33 @@
+{
+  "run_id": "16e620f9-cc5a-4f16-81fa-fb21bfc9bb66",
+  "status": "BLOCKED",
+  "model": "gemini-3.6-flash",
+  "stop_reason": "Gemini n’a pas répondu dans le délai prévu. Réessayez plus tard ; vérifiez aussi la connexion réseau du serveur.",
+  "error": {
+    "error": "Gemini n’a pas répondu dans le délai prévu. Réessayez plus tard ; vérifiez aussi la connexion réseau du serveur.",
+    "error_code": "GEMINI_TIMEOUT",
+    "provider_http_status": 504,
+    "provider_status": "DEADLINE_EXCEEDED"
+  },
+  "timing": {
+    "total_duration_ms": 146657.12199999997,
+    "retrieval_ms": 29662.732,
+    "initial_analysis_ms": 19064.318,
+    "controls_wall_ms": 80352.089,
+    "revision_ms": null,
+    "finalization_ms": null,
+    "additional_searches": 1
+  },
+  "execution": "real_provider",
+  "real_provider": true,
+  "drafts": 1,
+  "reports": 2,
+  "agents_executed": [
+    "synthesis_reviewer_agent",
+    "consistency_verifier_agent"
+  ],
+  "attempts": 5,
+  "sources": 5,
+  "generated_answer": true,
+  "schema_errors": []
+}

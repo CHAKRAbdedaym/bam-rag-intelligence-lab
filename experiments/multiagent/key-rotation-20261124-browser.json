@@ -1,0 +1,21 @@
+{
+  "run_id": "713705ad-a067-4cb1-8611-962e961fd478",
+  "provider_called_by_browser_test": false,
+  "actual_stored_provider_run": true,
+  "partial_answer_marked": true,
+  "provider_error_visible": true,
+  "pdf_links": true,
+  "exports": [
+    "json",
+    "html",
+    "pdf"
+  ],
+  "reload": true,
+  "viewports": [
+    390,
+    768,
+    1440
+  ],
+  "page_errors": [],
+  "legally_validated": false
+}

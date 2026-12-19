@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "RQ réel : création/idempotence, retrieval Qdrant réel, draft, quatre contrôles parallèles, correction et nouveau cycle validés avec fournisseur simulé",
+    "Versions, remarques résolues, matrice structurée et citation PDF consultables",
+    "Journal JSONL complet corrélé à PostgreSQL ; téléchargement navigateur et rapports JSON/HTML/PDF réels",
+    "Historique après rechargement, responsive 390/768/1440 et mode sombre",
+    "Annulation réelle via signal durable, sans fausse validation",
+    "Fournisseur indisponible simulé : analyse bloquée et preuves conservées",
+    "Dataset de vingt scénarios, garde de gratuité et page d’évaluation responsive",
+    "Navigation vers la phase 2 et page de comparaison historique préservées"
+  ],
+  "page_errors": [],
+  "gemini": "mocked_software_test_not_a_scientific_experiment",
+  "postgres": "real",
+  "redis_rq": "real_dedicated_queue",
+  "qdrant": "real_existing_indexes",
+  "synthetic_runs_cleaned": true
+}

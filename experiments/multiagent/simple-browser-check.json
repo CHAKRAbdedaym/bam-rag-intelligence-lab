@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "question, exemple et bouton simples ; réglages et historique repliés ; aucun agent fictivement actif",
+    "échec réel expliqué une seule fois, sources conservées, pas de panneaux vides ; relance crée une nouvelle demande (POST intercepté)",
+    "vrai résultat Gemini sauvegardé : réponse provisoire, matrice, deux rapports réels, sources PDF, rechargement et exports JSON/HTML/PDF ; aucun nouvel appel IA",
+    "comparaison : un scénario par défaut, explication sans 40 lignes ni faux graphiques ; détails accessibles ; lancement intercepté limité à une question",
+    "deux pages responsive 390/768/1440, sombre et aucune exception JavaScript"
+  ],
+  "page_errors": [],
+  "provider_called": false,
+  "writes_intercepted": true
+}

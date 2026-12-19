@@ -1,0 +1,66 @@
+{
+  "run_id": "16e620f9-cc5a-4f16-81fa-fb21bfc9bb66",
+  "drafts": 1,
+  "reports": 2,
+  "source_ids": [
+    "E95ac126607571d84",
+    "E9e6117307b6bb878",
+    "Eec34d6a42bc7c581",
+    "Ee63415d3a83e67c2",
+    "E31f4f9e0bfaaa90e"
+  ],
+  "deterministic_findings": [
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "LC001"
+      ],
+      "supporting_source_ids": [
+        "E95ac126607571d84"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "37c7fc9e-7ba1-5f95-a086-d7d0b7f74de5",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "LC002"
+      ],
+      "supporting_source_ids": [
+        "E95ac126607571d84"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "70715c6e-e87e-509d-ba40-a82a6b04661d",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    },
+    {
+      "severity": "CRITIQUE",
+      "verdict": "FAIL",
+      "description": "Preuve absente, citation non littérale, page, article ou loi incompatible.",
+      "affected_claims": [
+        "LC003"
+      ],
+      "supporting_source_ids": [
+        "Eec34d6a42bc7c581"
+      ],
+      "proposed_correction": "Corriger ou retirer cette affirmation ; conserver la preuve exacte.",
+      "requires_new_retrieval": false,
+      "finding_id": "1fda8492-561d-5795-8f48-65bb9ce4b74b",
+      "agent_id": "reference_verifier_agent",
+      "iteration": 1,
+      "resolved": false
+    }
+  ],
+  "note": "Vérification de provenance uniquement ; ne prouve pas le soutien sémantique des affirmations."
+}

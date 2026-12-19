@@ -1,0 +1,13 @@
+# Budgets, parallélisme et délais
+
+Le worker RQ orchestre les quatre contrôleurs via asyncio ; les durées individuelles sont enregistrées et la durée murale totale est mesurée séparément. La lecture documentaire utilise l’API du backend existant pour éviter de charger une seconde copie des embeddings dans chaque worker. Aucune vectorisation du corpus supplémentaire n’est effectuée.
+
+Une analyse conserve ses recherches par empreinte question/filtres/méthode/mode/Top-K et ses appels par cycle/rôle. Les étapes terminées sont relues après interruption. Les budgets par défaut sont trois cycles, seize appels, quatre recherches dont l’initiale, 7 000 tokens documentaires et 900 secondes globales, avec bornes Pydantic. Le contexte conserve des passages entiers : ceux hors budget sont identifiés, sans couper une obligation juridique au milieu.
+
+Pour les nouvelles analyses, les appels GenAI async sont limités individuellement par `MULTIAGENT_AGENT_TIMEOUT_SECONDS` : 120 secondes par défaut, borné entre 10 et 180 secondes, toujours réduit au temps global restant. Cette valeur est conservée dans le checkpoint ; les anciens checkpoints sans cette propriété gardent leur limite de 80 secondes. La garde vérifie l’annulation et la deadline avec une horloge monotone, annule les tâches async et ferme le client fournisseur. Une annulation de requête documentaire interrompt l’attente client ; le backend peut finir une recherche de lecture déjà en cours. Un timeout RQ de secours borne le processus ; une reprise ne prolonge pas la deadline initiale.
+
+Une sortie JSON malformée a au plus une correction de format, comptabilisée. Une erreur fournisseur bloque proprement ; aucune cascade de retries ni bascule silencieuse de modèle. Une tentative interrompue peut avoir consommé des tokens inconnus : cette limite est enregistrée. Les mêmes anomalies bloquantes à deux cycles déclenchent un arrêt de non-progression. Les révisions reçoivent les parties précédentes et les remarques, plutôt que refaire un raisonnement sans historique.
+
+Les événements incluent les durées de recherche et d’agents, et la consommation retournée par le fournisseur. Les gains de latence et de qualité ne sont revendiqués que si une expérience réelle les mesure. Un test fournisseur indisponible ne constitue pas une évaluation réussie de la qualité.
+
+Les exports d’analyse incluent désormais le temps mural par état (`retrieval_ms`, `initial_analysis_ms`, `controls_wall_ms`, `revision_ms`, `finalization_ms`) et le nombre de recherches complémentaires. Une étape non exécutée reste nulle, plutôt qu’une durée inventée. Les instants des transitions permettent d’examiner les phases interrompues ; la limite est vérifiée avec l’horloge monotone et les appels fermés à l’expiration.

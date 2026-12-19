@@ -1,0 +1,22 @@
+{
+  "run_id": "713705ad-a067-4cb1-8611-962e961fd478",
+  "status": "QUEUED",
+  "model": "gemini-3.6-flash",
+  "deadline": "2026-11-24T08:50:51.302297+00:00",
+  "agent_timeout_seconds": 120,
+  "execution": "real_provider",
+  "free_tier_confirmed_by_user": true,
+  "request": {
+    "question": "Une entreprise prépare un dossier d’agrément et envisage de sous-traiter une partie de ses opérations. Comparer la préparation interne et la préparation incluant un prestataire, les pièces à documenter, les contrôles et les informations manquantes.",
+    "context": "Scénario fictif de vérification technique après changement de clé Gemini. Répondre uniquement à partir du corpus et signaler les preuves insuffisantes.",
+    "selected_retrieval_method": "hybrid",
+    "selected_context_mode": "contextualized",
+    "top_k": 5,
+    "max_cycles": 2,
+    "timeout_seconds": 600,
+    "max_llm_calls": 12,
+    "max_searches": 4,
+    "configuration": "multiagent",
+    "idempotency_key": "key-rotation-20261124-real-multiagent-v1"
+  }
+}

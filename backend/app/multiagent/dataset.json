@@ -1,0 +1,2458 @@
+[
+  {
+    "question_id": "MA01",
+    "question": "Une entreprise prépare un dossier d’agrément et envisage de sous-traiter une partie de ses opérations. Comparer la préparation interne et la préparation incluant un prestataire, les pièces à documenter, les contrôles et les informations manquantes.",
+    "complexity_level": "élevée",
+    "business_scenario": "Dossier d’agrément et sous-traitance",
+    "subquestions": [
+      "Dans le dossier d’agrément, faut-il présenter les activités externalisées ?",
+      "Le dossier d’agrément doit-il décrire la protection des données personnelles ?",
+      "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Dans le dossier d’agrément, faut-il présenter les activités externalisées ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1200,
+            "end": 1242,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Activités externalisées (le cas échéant) ;",
+            "pdf_verified": true,
+            "question_id": "d3199c70241c851658d3110375c6c4ab"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Le dossier d’agrément doit-il décrire la protection des données personnelles ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2366,
+            "end": 2476,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Protection des données personnelles\n    - Note retraçant le dispositif de protection des données personnelles.",
+            "pdf_verified": true,
+            "question_id": "17eb72b293372ea679c417bc642c850c"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2478,
+            "end": 2613,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+            "pdf_verified": true,
+            "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 101,
+        "start": 1200,
+        "end": 1242,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Activités externalisées (le cas échéant) ;",
+        "pdf_verified": true,
+        "question_id": "d3199c70241c851658d3110375c6c4ab"
+      },
+      {
+        "page": 101,
+        "start": 2366,
+        "end": 2476,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Protection des données personnelles\n    - Note retraçant le dispositif de protection des données personnelles.",
+        "pdf_verified": true,
+        "question_id": "17eb72b293372ea679c417bc642c850c"
+      },
+      {
+        "page": 101,
+        "start": 2478,
+        "end": 2613,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+        "pdf_verified": true,
+        "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA02",
+    "question": "Le promoteur d’un établissement souhaite conserver plusieurs fonctions de direction tout en intégrant des administrateurs indépendants. Analyser le dossier de gouvernance, les conflits possibles et les conditions à documenter avant une décision.",
+    "complexity_level": "élevée",
+    "business_scenario": "Gouvernance du projet",
+    "subquestions": [
+      "Quelles informations sont attendues sur les administrateurs indépendants dans le dossier d’agrément ?",
+      "Quel processus relatif aux conflits d’intérêt doit figurer dans la gouvernance du projet ?",
+      "Le projet d’agrément doit-il préciser son organigramme ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quelles informations sont attendues sur les administrateurs indépendants dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1547,
+            "end": 1601,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Identité et le nombre d’administrateurs indépendants ;",
+            "pdf_verified": true,
+            "question_id": "7f2f517c0ac57bfa04d911002e71f7e7"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel processus relatif aux conflits d’intérêt doit figurer dans la gouvernance du projet ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1727,
+            "end": 1792,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Processus d’identification et de gestion des conflits d’intérêt ;",
+            "pdf_verified": true,
+            "question_id": "70042953f45af6323bb118c8fad075b5"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Le projet d’agrément doit-il préciser son organigramme ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1799,
+            "end": 1862,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Organigramme de l’établissement (fonctions et responsabilités);",
+            "pdf_verified": true,
+            "question_id": "f04ecf25274b8b9c39fb6ea42f57b55f"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 101,
+        "start": 1547,
+        "end": 1601,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Identité et le nombre d’administrateurs indépendants ;",
+        "pdf_verified": true,
+        "question_id": "7f2f517c0ac57bfa04d911002e71f7e7"
+      },
+      {
+        "page": 101,
+        "start": 1727,
+        "end": 1792,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Processus d’identification et de gestion des conflits d’intérêt ;",
+        "pdf_verified": true,
+        "question_id": "70042953f45af6323bb118c8fad075b5"
+      },
+      {
+        "page": 101,
+        "start": 1799,
+        "end": 1862,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Organigramme de l’établissement (fonctions et responsabilités);",
+        "pdf_verified": true,
+        "question_id": "f04ecf25274b8b9c39fb6ea42f57b55f"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA03",
+    "question": "Une entreprise veut lancer rapidement une activité de crédit avec un budget contraint. Comparer un lancement complet et un lancement progressif au regard des éléments du dossier, de la stratégie et des scénarios de crise ; préciser ce que les sources ne permettent pas de décider.",
+    "complexity_level": "élevée",
+    "business_scenario": "Résilience et planification",
+    "subquestions": [
+      "Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ?",
+      "Quel horizon stratégique est mentionné dans la présentation du projet d’agrément ?",
+      "Quels moyens de réalisation du projet sont cités dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2043,
+            "end": 2152,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Scénarios de crise auxquels pourrai être confronté l’établissement ainsi\n   que les plans de sortie de crise.",
+            "pdf_verified": true,
+            "question_id": "88655eb439023d598ebf53006787d889"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel horizon stratégique est mentionné dans la présentation du projet d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 763,
+            "end": 1006,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Objectifs stratégiques des 5 prochaines années y compris les indicateurs\n    prudentiels à respecter (étude de marché, clientèle cible, parts de marché,\n     politique commerciale, politique de communication, développement du\n    réseau ...) ;",
+            "pdf_verified": true,
+            "question_id": "8f6a79f64fd9181aa58955484d7ec52a"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quels moyens de réalisation du projet sont cités dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1124,
+            "end": 1193,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Moyens humains, techniques et informatiques pour réaliser le projet ;",
+            "pdf_verified": true,
+            "question_id": "8dd18c01e23b8ee65910e5cc79247cf5"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 101,
+        "start": 2043,
+        "end": 2152,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Scénarios de crise auxquels pourrai être confronté l’établissement ainsi\n   que les plans de sortie de crise.",
+        "pdf_verified": true,
+        "question_id": "88655eb439023d598ebf53006787d889"
+      },
+      {
+        "page": 101,
+        "start": 763,
+        "end": 1006,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Objectifs stratégiques des 5 prochaines années y compris les indicateurs\n    prudentiels à respecter (étude de marché, clientèle cible, parts de marché,\n     politique commerciale, politique de communication, développement du\n    réseau ...) ;",
+        "pdf_verified": true,
+        "question_id": "8f6a79f64fd9181aa58955484d7ec52a"
+      },
+      {
+        "page": 101,
+        "start": 1124,
+        "end": 1193,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Moyens humains, techniques et informatiques pour réaliser le projet ;",
+        "pdf_verified": true,
+        "question_id": "8dd18c01e23b8ee65910e5cc79247cf5"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA04",
+    "question": "Des investisseurs de plusieurs pays souhaitent créer un établissement. Examiner la documentation des bénéficiaires effectifs, le dispositif LBC-FT et les moyens de contrôle, puis proposer les étapes conditionnelles avant dépôt.",
+    "complexity_level": "élevée",
+    "business_scenario": "Conformité avant agrément",
+    "subquestions": [
+      "Quelles informations relatives aux bénéficiaires effectifs sont demandées dans le dossier d’agrément ?",
+      "Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ?",
+      "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quelles informations relatives aux bénéficiaires effectifs sont demandées dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 575,
+            "end": 730,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Information sur l’actionnariat de l’établissement à agréer\n    - Capital/ dotation, structure, détenteurs finaux du capital (bénéficiaires\n     effectifs).",
+            "pdf_verified": true,
+            "question_id": "493e0d1d077637c3b7293e8fb77515d3"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2248,
+            "end": 2362,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Note retraçant le dispositif pour la lutte contre le blanchiment de capitaux\n     et le financement du terrorisme.",
+            "pdf_verified": true,
+            "question_id": "ede1b756d02eddc52c84878bc3cd6bc2"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2478,
+            "end": 2613,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+            "pdf_verified": true,
+            "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 101,
+        "start": 575,
+        "end": 730,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Information sur l’actionnariat de l’établissement à agréer\n    - Capital/ dotation, structure, détenteurs finaux du capital (bénéficiaires\n     effectifs).",
+        "pdf_verified": true,
+        "question_id": "493e0d1d077637c3b7293e8fb77515d3"
+      },
+      {
+        "page": 101,
+        "start": 2248,
+        "end": 2362,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Note retraçant le dispositif pour la lutte contre le blanchiment de capitaux\n     et le financement du terrorisme.",
+        "pdf_verified": true,
+        "question_id": "ede1b756d02eddc52c84878bc3cd6bc2"
+      },
+      {
+        "page": 101,
+        "start": 2478,
+        "end": 2613,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+        "pdf_verified": true,
+        "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA05",
+    "question": "Un groupe souhaite acquérir une participation et intégrer sa nouvelle activité à un établissement en projet. Analyser le volet concentration et la préparation organisationnelle, les acteurs, délais identifiés et informations nécessaires ; ne pas présumer une autorisation.",
+    "complexity_level": "élevée",
+    "business_scenario": "Agrément et concentration",
+    "subquestions": [
+      "Que fait Bank Al-Maghrib si une demande d’agrément risque de violer les règles de concentration économique ?",
+      "Quel délai maximum est prévu pour l’avis motivé du conseil de la concurrence ?",
+      "Le projet d’agrément doit-il préciser son organigramme ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Que fait Bank Al-Maghrib si une demande d’agrément risque de violer les règles de concentration économique ?",
+        "references": [
+          {
+            "page": 60,
+            "start": 195,
+            "end": 938,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Lorsque  Bank  Al-Maghrib,  à  l’occasion de  l’examen  d’une demande\n                       d’agrément ou d’une demande de fusion-absorption entre deux ou plusieurs\n                        établissements de crédit ou organismes assimilés, estime que l’opération\n                        envisagée peut ou est susceptible de constituer une violation des dispositions\n                            relatives aux opérations de concentration économique prévues par la loi\n                          régissant la concurrence, elle sursoit à statuer sur la demande et requiert\n                                  l’avis du conseil de la concurrence pour connaître des pratiques contraires à\n                               la loi régissant la concurrence.",
+            "pdf_verified": true,
+            "question_id": "e72f4c24fe8ac89ba2f3f19ffc491e9c"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel délai maximum est prévu pour l’avis motivé du conseil de la concurrence ?",
+        "references": [
+          {
+            "page": 60,
+            "start": 961,
+            "end": 1137,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le conseil de la concurrence transmet son avis motivé à Bank Al-Maghrib dans\n                    un délai maximum d’un mois à compter de la date de réception de l’avis précité.",
+            "pdf_verified": true,
+            "question_id": "338c395cefa9d2eda3fdb33a4553ab80"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Le projet d’agrément doit-il préciser son organigramme ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1799,
+            "end": 1862,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Organigramme de l’établissement (fonctions et responsabilités);",
+            "pdf_verified": true,
+            "question_id": "f04ecf25274b8b9c39fb6ea42f57b55f"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 60,
+        "start": 195,
+        "end": 938,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Lorsque  Bank  Al-Maghrib,  à  l’occasion de  l’examen  d’une demande\n                       d’agrément ou d’une demande de fusion-absorption entre deux ou plusieurs\n                        établissements de crédit ou organismes assimilés, estime que l’opération\n                        envisagée peut ou est susceptible de constituer une violation des dispositions\n                            relatives aux opérations de concentration économique prévues par la loi\n                          régissant la concurrence, elle sursoit à statuer sur la demande et requiert\n                                  l’avis du conseil de la concurrence pour connaître des pratiques contraires à\n                               la loi régissant la concurrence.",
+        "pdf_verified": true,
+        "question_id": "e72f4c24fe8ac89ba2f3f19ffc491e9c"
+      },
+      {
+        "page": 60,
+        "start": 961,
+        "end": 1137,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le conseil de la concurrence transmet son avis motivé à Bank Al-Maghrib dans\n                    un délai maximum d’un mois à compter de la date de réception de l’avis précité.",
+        "pdf_verified": true,
+        "question_id": "338c395cefa9d2eda3fdb33a4553ab80"
+      },
+      {
+        "page": 101,
+        "start": 1799,
+        "end": 1862,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Organigramme de l’établissement (fonctions et responsabilités);",
+        "pdf_verified": true,
+        "question_id": "f04ecf25274b8b9c39fb6ea42f57b55f"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA06",
+    "question": "Un établissement a suspendu son activité et hésite entre reprise et arrêt. Examiner les déclencheurs de retrait, l’autorité compétente et la publication ; comparer les démarches de clarification à engager sans inventer de procédure absente.",
+    "complexity_level": "élevée",
+    "business_scenario": "Inactivité et retrait",
+    "subquestions": [
+      "Quels délais d’inactivité peuvent motiver un retrait d’agrément selon l’article 52 ?",
+      "Qui prononce le retrait de l’agrément d’un établissement de crédit ?",
+      "Où la décision de retrait d’agrément est-elle publiée selon l’article 53 ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quels délais d’inactivité peuvent motiver un retrait d’agrément selon l’article 52 ?",
+        "references": [
+          {
+            "page": 60,
+            "start": 2322,
+            "end": 2560,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "n’a pas fait usage de son agrément dans un délai de douze mois, à\n                        compter de la date de notification de la décision portant agrément ;\n                        * n’exerce plus son activité depuis au moins six mois ;",
+            "pdf_verified": true,
+            "question_id": "5874d8f481734c11039b4131236c2620"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Qui prononce le retrait de l’agrément d’un établissement de crédit ?",
+        "references": [
+          {
+            "page": 60,
+            "start": 2022,
+            "end": 2142,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le retrait de l’agrément à un établissement de crédit est prononcé par le wali\n                     de Bank Al-Maghrib :",
+            "pdf_verified": true,
+            "question_id": "688d3ffced9ef01510ad221f9daf8118"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Où la décision de retrait d’agrément est-elle publiée selon l’article 53 ?",
+        "references": [
+          {
+            "page": 60,
+            "start": 3272,
+            "end": 3541,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "La décision de retrait d’agrément est notifiée à l’établissement de crédit\n                      concerné et publiée au « Bulletin officiel  ». Elle entraîne la radiation de\n                           l’établissement concerné de la liste visée à l’article 48 ci-dessus.",
+            "pdf_verified": true,
+            "question_id": "0bc1b82489dc49e31678048b63f8a001"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 60,
+        "start": 2322,
+        "end": 2560,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "n’a pas fait usage de son agrément dans un délai de douze mois, à\n                        compter de la date de notification de la décision portant agrément ;\n                        * n’exerce plus son activité depuis au moins six mois ;",
+        "pdf_verified": true,
+        "question_id": "5874d8f481734c11039b4131236c2620"
+      },
+      {
+        "page": 60,
+        "start": 2022,
+        "end": 2142,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le retrait de l’agrément à un établissement de crédit est prononcé par le wali\n                     de Bank Al-Maghrib :",
+        "pdf_verified": true,
+        "question_id": "688d3ffced9ef01510ad221f9daf8118"
+      },
+      {
+        "page": 60,
+        "start": 3272,
+        "end": 3541,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "La décision de retrait d’agrément est notifiée à l’établissement de crédit\n                      concerné et publiée au « Bulletin officiel  ». Elle entraîne la radiation de\n                           l’établissement concerné de la liste visée à l’article 48 ci-dessus.",
+        "pdf_verified": true,
+        "question_id": "0bc1b82489dc49e31678048b63f8a001"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA07",
+    "question": "Un établissement envisage une activité bancaire participative. Distinguer surveillance bancaire, rôle du conseil sur les instruments et réserves ; identifier les avis, limites documentaires et décisions restant à préciser.",
+    "complexity_level": "élevée",
+    "business_scenario": "Surveillance et gouvernance bancaire",
+    "subquestions": [
+      "Quelle mission de surveillance bancaire est décrite à l’article 8 du statut ?",
+      "Le conseil intervient-il dans la fixation du ratio et de la rémunération des réserves obligatoires ?",
+      "Quel avis est prévu pour les instruments adaptés aux banques participatives dans les missions du conseil ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quelle mission de surveillance bancaire est décrite à l’article 8 du statut ?",
+        "references": [
+          {
+            "page": 21,
+            "start": 1859,
+            "end": 2100,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "La Banque s’assure du bon fonctionnement du système bancaire et veille à\nl’application des dispositions législatives et réglementaires relatives à l’exercice\net au contrôle de  l’activité des établissements de crédit et organismes\nassimilés.",
+            "pdf_verified": true,
+            "question_id": "ae648b83b38983515b141053b5a1fa4d"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Le conseil intervient-il dans la fixation du ratio et de la rémunération des réserves obligatoires ?",
+        "references": [
+          {
+            "page": 25,
+            "start": 743,
+            "end": 871,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "arrête le ratio, l’assiette de calcul et la rémunération des réserves\n   obligatoires visées à l’article 66 de la présente loi ;",
+            "pdf_verified": true,
+            "question_id": "fd97ce6c622760037ff879fa1720f124"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel avis est prévu pour les instruments adaptés aux banques participatives dans les missions du conseil ?",
+        "references": [
+          {
+            "page": 25,
+            "start": 878,
+            "end": 1199,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "fixe, après avis conforme du Conseil supérieur des Ouléma, les instruments\n   d’intervention relatifs à la gestion de la liquidité qui lui paraissent adaptés\n   aux spécificités des activités et opérations des banques participatives\n   prévues par la loi relative aux établissements de crédit et organismes\n   assimilés ;",
+            "pdf_verified": true,
+            "question_id": "692f2c4908d0daae3d46090bf298e9e6"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 21,
+        "start": 1859,
+        "end": 2100,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "La Banque s’assure du bon fonctionnement du système bancaire et veille à\nl’application des dispositions législatives et réglementaires relatives à l’exercice\net au contrôle de  l’activité des établissements de crédit et organismes\nassimilés.",
+        "pdf_verified": true,
+        "question_id": "ae648b83b38983515b141053b5a1fa4d"
+      },
+      {
+        "page": 25,
+        "start": 743,
+        "end": 871,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "arrête le ratio, l’assiette de calcul et la rémunération des réserves\n   obligatoires visées à l’article 66 de la présente loi ;",
+        "pdf_verified": true,
+        "question_id": "fd97ce6c622760037ff879fa1720f124"
+      },
+      {
+        "page": 25,
+        "start": 878,
+        "end": 1199,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "fixe, après avis conforme du Conseil supérieur des Ouléma, les instruments\n   d’intervention relatifs à la gestion de la liquidité qui lui paraissent adaptés\n   aux spécificités des activités et opérations des banques participatives\n   prévues par la loi relative aux établissements de crédit et organismes\n   assimilés ;",
+        "pdf_verified": true,
+        "question_id": "692f2c4908d0daae3d46090bf298e9e6"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA08",
+    "question": "Une banque développe des financements TPE et revoit son reporting prudentiel. Comparer l’organisation périodique et la capacité de reporting renforcé, la prise en compte des TPE et les risques d’une conclusion trop générale.",
+    "complexity_level": "élevée",
+    "business_scenario": "Reporting prudentiel",
+    "subquestions": [
+      "Quelle périodicité de transmission des états du coefficient de solvabilité est prévue à l’article 28 de ce passage ?",
+      "Bank Al-Maghrib peut-elle exiger une transmission plus fréquente des états de solvabilité ?",
+      "Quel facteur de soutien est prévu pour les exigences en fonds propres couvrant les créances sur TPE ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quelle périodicité de transmission des états du coefficient de solvabilité est prévue à l’article 28 de ce passage ?",
+        "references": [
+          {
+            "page": 201,
+            "start": 1183,
+            "end": 1348,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les établissements communiquent chaque semestre à Bank Al-Maghrib les\nétats de calcul, sur base individuelle et/ou consolidée, du coefficient minimum\nde solvabilité.",
+            "pdf_verified": true,
+            "question_id": "a0d5458c086c3184efc4b491744f9bec"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Bank Al-Maghrib peut-elle exiger une transmission plus fréquente des états de solvabilité ?",
+        "references": [
+          {
+            "page": 201,
+            "start": 1349,
+            "end": 1478,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Bank Al-Maghrib peut exiger que ces états  lui soient transmis selon une\npériodicité plus courte, lorsqu’elle le juge nécessaire.",
+            "pdf_verified": true,
+            "question_id": "2c49710ecbbb0130f3b78d861bd1fb50"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel facteur de soutien est prévu pour les exigences en fonds propres couvrant les créances sur TPE ?",
+        "references": [
+          {
+            "page": 201,
+            "start": 709,
+            "end": 888,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les exigences en fonds propres au titre du risque de crédit en couverture des\ncréances sur les très petites entreprises (TPE) sont multipliées par un facteur\nde soutien de 0.7222.",
+            "pdf_verified": true,
+            "question_id": "0b1b4ed85293a92ca386a00fc20dad22"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 201,
+        "start": 1183,
+        "end": 1348,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les établissements communiquent chaque semestre à Bank Al-Maghrib les\nétats de calcul, sur base individuelle et/ou consolidée, du coefficient minimum\nde solvabilité.",
+        "pdf_verified": true,
+        "question_id": "a0d5458c086c3184efc4b491744f9bec"
+      },
+      {
+        "page": 201,
+        "start": 1349,
+        "end": 1478,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Bank Al-Maghrib peut exiger que ces états  lui soient transmis selon une\npériodicité plus courte, lorsqu’elle le juge nécessaire.",
+        "pdf_verified": true,
+        "question_id": "2c49710ecbbb0130f3b78d861bd1fb50"
+      },
+      {
+        "page": 201,
+        "start": 709,
+        "end": 888,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les exigences en fonds propres au titre du risque de crédit en couverture des\ncréances sur les très petites entreprises (TPE) sont multipliées par un facteur\nde soutien de 0.7222.",
+        "pdf_verified": true,
+        "question_id": "0b1b4ed85293a92ca386a00fc20dad22"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA09",
+    "question": "Une banque prévoit une ouverture de compte depuis l’étranger sans présentation immédiate du client. Identifier les vérifications, l’origine du premier crédit, les éléments LBC-FT et les informations à obtenir avant de poursuivre.",
+    "complexity_level": "élevée",
+    "business_scenario": "Compte depuis l’étranger",
+    "subquestions": [
+      "Pour une ouverture de compte depuis l’étranger, d’où doit provenir la première opération au crédit ?",
+      "Quelles mesures de vigilance restent applicables au compte ouvert depuis l’étranger avant la présentation du client ?",
+      "Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Pour une ouverture de compte depuis l’étranger, d’où doit provenir la première opération au crédit ?",
+        "references": [
+          {
+            "page": 640,
+            "start": 1360,
+            "end": 1702,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "exiger que la première opération portée au crédit du nouveau compte\n                                  soit effectuée à partir d’un compte déjà ouvert par le postulant sur les\n                                    livres d’un établissement bancaire situé dans un pays respectant les\n                        normes du Groupe d’Action Financière ;",
+            "pdf_verified": true,
+            "question_id": "afe5a72bbf91b850cf4cc20ed5e28afe"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quelles mesures de vigilance restent applicables au compte ouvert depuis l’étranger avant la présentation du client ?",
+        "references": [
+          {
+            "page": 640,
+            "start": 1746,
+            "end": 1910,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "appliquer des mesures de vigilance renforcées sur le compte tant que le\n                                  client ne s’est pas présenté auprès de l’agence concernée.",
+            "pdf_verified": true,
+            "question_id": "e114ed67547253174bd078ad98387aa6"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel dispositif de lutte contre le blanchiment et le financement du terrorisme doit être décrit dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2248,
+            "end": 2362,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Note retraçant le dispositif pour la lutte contre le blanchiment de capitaux\n     et le financement du terrorisme.",
+            "pdf_verified": true,
+            "question_id": "ede1b756d02eddc52c84878bc3cd6bc2"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 640,
+        "start": 1360,
+        "end": 1702,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "exiger que la première opération portée au crédit du nouveau compte\n                                  soit effectuée à partir d’un compte déjà ouvert par le postulant sur les\n                                    livres d’un établissement bancaire situé dans un pays respectant les\n                        normes du Groupe d’Action Financière ;",
+        "pdf_verified": true,
+        "question_id": "afe5a72bbf91b850cf4cc20ed5e28afe"
+      },
+      {
+        "page": 640,
+        "start": 1746,
+        "end": 1910,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "appliquer des mesures de vigilance renforcées sur le compte tant que le\n                                  client ne s’est pas présenté auprès de l’agence concernée.",
+        "pdf_verified": true,
+        "question_id": "e114ed67547253174bd078ad98387aa6"
+      },
+      {
+        "page": 101,
+        "start": 2248,
+        "end": 2362,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Note retraçant le dispositif pour la lutte contre le blanchiment de capitaux\n     et le financement du terrorisme.",
+        "pdf_verified": true,
+        "question_id": "ede1b756d02eddc52c84878bc3cd6bc2"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA10",
+    "question": "Une banque veut mobiliser des certificats de dépôt et réduire ses frais de refinancement. Distinguer acceptabilité des garanties, frais et rachat des titres ; comparer seulement les choix effectivement documentés.",
+    "complexity_level": "élevée",
+    "business_scenario": "Garanties de refinancement",
+    "subquestions": [
+      "Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ?",
+      "Qui supporte les frais des dépositaires centraux pour les titres remis en garantie à Bank Al-Maghrib ?",
+      "Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ?",
+        "references": [
+          {
+            "page": 695,
+            "start": 1070,
+            "end": 1242,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Une contrepartie ne peut pas présenter en garantie ses propres CD, ou des\nCD ou BSF émis par une banque ou une société de financement filiale ou\nappartenant au même groupe.",
+            "pdf_verified": true,
+            "question_id": "9bd94ac0ada96a2065a51ec24ffebd02"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Qui supporte les frais des dépositaires centraux pour les titres remis en garantie à Bank Al-Maghrib ?",
+        "references": [
+          {
+            "page": 695,
+            "start": 1792,
+            "end": 1970,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les frais facturés par les dépositaires centraux relatifs aux titres de créances\nremis à Bank Al-Maghrib en garantie des financements accordés sont à la\ncharge des contreparties.",
+            "pdf_verified": true,
+            "question_id": "7c668c6930cef72580a9a7f434e60f59"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 569,
+            "end": 678,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les banques émettrices ne peuvent racheter leurs titres qu’à concurrence de\n20% de l’encours des titres émis.",
+            "pdf_verified": true,
+            "question_id": "54ea9da88f1c9cc61a43a8d85dd3959d"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 695,
+        "start": 1070,
+        "end": 1242,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Une contrepartie ne peut pas présenter en garantie ses propres CD, ou des\nCD ou BSF émis par une banque ou une société de financement filiale ou\nappartenant au même groupe.",
+        "pdf_verified": true,
+        "question_id": "9bd94ac0ada96a2065a51ec24ffebd02"
+      },
+      {
+        "page": 695,
+        "start": 1792,
+        "end": 1970,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les frais facturés par les dépositaires centraux relatifs aux titres de créances\nremis à Bank Al-Maghrib en garantie des financements accordés sont à la\ncharge des contreparties.",
+        "pdf_verified": true,
+        "question_id": "7c668c6930cef72580a9a7f434e60f59"
+      },
+      {
+        "page": 901,
+        "start": 569,
+        "end": 678,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les banques émettrices ne peuvent racheter leurs titres qu’à concurrence de\n20% de l’encours des titres émis.",
+        "pdf_verified": true,
+        "question_id": "54ea9da88f1c9cc61a43a8d85dd3959d"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA11",
+    "question": "La trésorerie d’une banque prévoit une émission de certificats de dépôt avec une promesse de sortie anticipée. Examiner remboursement, rachat et reporting ; proposer une décision conditionnelle pour les documents commerciaux et la trésorerie.",
+    "complexity_level": "élevée",
+    "business_scenario": "Émission et gestion des certificats",
+    "subquestions": [
+      "Les certificats de dépôt peuvent-ils être remboursés par anticipation ?",
+      "Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ?",
+      "Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Les certificats de dépôt peuvent-ils être remboursés par anticipation ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 414,
+            "end": 568,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les certificats de dépôt ne peuvent pas être remboursés par anticipation, sauf\nautorisation exceptionnelle de Bank Al-Maghrib et après accord des parties.",
+            "pdf_verified": true,
+            "question_id": "e6ca421828601159c7b2f227a9673598"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quelle limite de rachat des titres est prévue pour les banques émettrices de certificats de dépôt ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 569,
+            "end": 678,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les banques émettrices ne peuvent racheter leurs titres qu’à concurrence de\n20% de l’encours des titres émis.",
+            "pdf_verified": true,
+            "question_id": "54ea9da88f1c9cc61a43a8d85dd3959d"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 729,
+            "end": 1126,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les banques émettrices doivent fournir à Bank Al-Maghrib – Direction du\nCrédit et des Marchés de Capitaux – chaque Mardi avant 16 heures des états\ndonnant des renseignements relatifs aux souscriptions (cf. Annexe 2) et aux\ntransactions sur le marché secondaire des certificats de dépôts inscrits en\ncompte (cf. Annexe 3) ainsi qu’aux rachats (cf. Annexe 4) effectués pendant la\nsemaine précédente.",
+            "pdf_verified": true,
+            "question_id": "555d2700bf4304dce68d059e0517401b"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 901,
+        "start": 414,
+        "end": 568,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les certificats de dépôt ne peuvent pas être remboursés par anticipation, sauf\nautorisation exceptionnelle de Bank Al-Maghrib et après accord des parties.",
+        "pdf_verified": true,
+        "question_id": "e6ca421828601159c7b2f227a9673598"
+      },
+      {
+        "page": 901,
+        "start": 569,
+        "end": 678,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les banques émettrices ne peuvent racheter leurs titres qu’à concurrence de\n20% de l’encours des titres émis.",
+        "pdf_verified": true,
+        "question_id": "54ea9da88f1c9cc61a43a8d85dd3959d"
+      },
+      {
+        "page": 901,
+        "start": 729,
+        "end": 1126,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les banques émettrices doivent fournir à Bank Al-Maghrib – Direction du\nCrédit et des Marchés de Capitaux – chaque Mardi avant 16 heures des états\ndonnant des renseignements relatifs aux souscriptions (cf. Annexe 2) et aux\ntransactions sur le marché secondaire des certificats de dépôts inscrits en\ncompte (cf. Annexe 3) ainsi qu’aux rachats (cf. Annexe 4) effectués pendant la\nsemaine précédente.",
+        "pdf_verified": true,
+        "question_id": "555d2700bf4304dce68d059e0517401b"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA12",
+    "question": "Un émetteur constate un défaut dans ses états et souhaite poursuivre émission et refinancement. Examiner les risques documentés, le reporting et les limites d’utilisation des titres, puis hiérarchiser les informations nécessaires.",
+    "complexity_level": "élevée",
+    "business_scenario": "Non-conformité d’un émetteur",
+    "subquestions": [
+      "Quelle sanction d’émission Bank Al-Maghrib peut-elle appliquer à un émetteur de certificats de dépôt non conforme ?",
+      "Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ?",
+      "Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quelle sanction d’émission Bank Al-Maghrib peut-elle appliquer à un émetteur de certificats de dépôt non conforme ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 2099,
+            "end": 2428,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Bank Al-Maghrib peut interdire ou suspendre d’émission, pendant une période\ndéterminée, tout émetteur qui n’observe pas ces dispositions ainsi que celles\nde la présente circulaire et informe, de sa décision, le Conseil Déontologique\ndes Valeurs Mobilières, la Caisse de Dépôt et de Gestion, les banques et les\nsociétés de bourse.",
+            "pdf_verified": true,
+            "question_id": "328855120fe550f309b05ca3fe293b45"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel jour et avant quelle heure les banques doivent-elles transmettre les états sur les certificats de dépôt ?",
+        "references": [
+          {
+            "page": 901,
+            "start": 729,
+            "end": 1126,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les banques émettrices doivent fournir à Bank Al-Maghrib – Direction du\nCrédit et des Marchés de Capitaux – chaque Mardi avant 16 heures des états\ndonnant des renseignements relatifs aux souscriptions (cf. Annexe 2) et aux\ntransactions sur le marché secondaire des certificats de dépôts inscrits en\ncompte (cf. Annexe 3) ainsi qu’aux rachats (cf. Annexe 4) effectués pendant la\nsemaine précédente.",
+            "pdf_verified": true,
+            "question_id": "555d2700bf4304dce68d059e0517401b"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Une contrepartie peut-elle présenter ses propres certificats de dépôt en garantie du refinancement ?",
+        "references": [
+          {
+            "page": 695,
+            "start": 1070,
+            "end": 1242,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Une contrepartie ne peut pas présenter en garantie ses propres CD, ou des\nCD ou BSF émis par une banque ou une société de financement filiale ou\nappartenant au même groupe.",
+            "pdf_verified": true,
+            "question_id": "9bd94ac0ada96a2065a51ec24ffebd02"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 901,
+        "start": 2099,
+        "end": 2428,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Bank Al-Maghrib peut interdire ou suspendre d’émission, pendant une période\ndéterminée, tout émetteur qui n’observe pas ces dispositions ainsi que celles\nde la présente circulaire et informe, de sa décision, le Conseil Déontologique\ndes Valeurs Mobilières, la Caisse de Dépôt et de Gestion, les banques et les\nsociétés de bourse.",
+        "pdf_verified": true,
+        "question_id": "328855120fe550f309b05ca3fe293b45"
+      },
+      {
+        "page": 901,
+        "start": 729,
+        "end": 1126,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les banques émettrices doivent fournir à Bank Al-Maghrib – Direction du\nCrédit et des Marchés de Capitaux – chaque Mardi avant 16 heures des états\ndonnant des renseignements relatifs aux souscriptions (cf. Annexe 2) et aux\ntransactions sur le marché secondaire des certificats de dépôts inscrits en\ncompte (cf. Annexe 3) ainsi qu’aux rachats (cf. Annexe 4) effectués pendant la\nsemaine précédente.",
+        "pdf_verified": true,
+        "question_id": "555d2700bf4304dce68d059e0517401b"
+      },
+      {
+        "page": 695,
+        "start": 1070,
+        "end": 1242,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Une contrepartie ne peut pas présenter en garantie ses propres CD, ou des\nCD ou BSF émis par une banque ou une société de financement filiale ou\nappartenant au même groupe.",
+        "pdf_verified": true,
+        "question_id": "9bd94ac0ada96a2065a51ec24ffebd02"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA13",
+    "question": "Une entreprise compare un financement via titrisation et des sukuk destinés à des résidents. Distinguer droits, instruments et avis requis, acteurs et limites ; ne pas conclure à l’éligibilité de l’entreprise sans éléments.",
+    "complexity_level": "élevée",
+    "business_scenario": "Titrisation et sukuk",
+    "subquestions": [
+      "Quels titres de créances un FPCT peut-il émettre dans le passage relatif à la titrisation ?",
+      "Quel droit les certificats de sukuk représentent-ils dans le recueil ?",
+      "Quel avis est exigé pour une émission de sukuk destinée aux investisseurs résidents ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quels titres de créances un FPCT peut-il émettre dans le passage relatif à la titrisation ?",
+        "references": [
+          {
+            "page": 801,
+            "start": 416,
+            "end": 854,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les titres de créances qui peuvent être émis par un FPCT sont :\n    - des billets de trésorerie régis par les dispositions de la loi n° 35-94 relative\n   à certains titres de créances négociables, telle que modifiée et complétée ;\n    - des obligations au sens de l’article 292 de la loi n° 17-95 relative aux\n   sociétés anonymes ou conformément à la législation applicable auxdites\n   obligations ;\n    - tous autres titres de créances.",
+            "pdf_verified": true,
+            "question_id": "6251d3375467ce7060a6be82bc06d5e3"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quel droit les certificats de sukuk représentent-ils dans le recueil ?",
+        "references": [
+          {
+            "page": 801,
+            "start": 1056,
+            "end": 1298,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les certificats de sukuk sont des titres représentant un droit de jouissance\nindivis de chaque porteur sur des actifs éligibles acquis ou devant être acquis\nou des investissements réalisés ou devant être réalisés par l’émetteur de ces\ntitres.",
+            "pdf_verified": true,
+            "question_id": "4ad77c77e0e06c014690e2ac30c0f893"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel avis est exigé pour une émission de sukuk destinée aux investisseurs résidents ?",
+        "references": [
+          {
+            "page": 801,
+            "start": 1648,
+            "end": 1845,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Toute émission de  certificats de sukuk destinés à être placés auprès\nd’investisseurs résidents est subordonnée à  l’avis conforme du Conseil\nsupérieur des Ouléma visé au deuxième alinéa ci-dessus.",
+            "pdf_verified": true,
+            "question_id": "e9d1665aa073a6125d319809154da686"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 801,
+        "start": 416,
+        "end": 854,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les titres de créances qui peuvent être émis par un FPCT sont :\n    - des billets de trésorerie régis par les dispositions de la loi n° 35-94 relative\n   à certains titres de créances négociables, telle que modifiée et complétée ;\n    - des obligations au sens de l’article 292 de la loi n° 17-95 relative aux\n   sociétés anonymes ou conformément à la législation applicable auxdites\n   obligations ;\n    - tous autres titres de créances.",
+        "pdf_verified": true,
+        "question_id": "6251d3375467ce7060a6be82bc06d5e3"
+      },
+      {
+        "page": 801,
+        "start": 1056,
+        "end": 1298,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les certificats de sukuk sont des titres représentant un droit de jouissance\nindivis de chaque porteur sur des actifs éligibles acquis ou devant être acquis\nou des investissements réalisés ou devant être réalisés par l’émetteur de ces\ntitres.",
+        "pdf_verified": true,
+        "question_id": "4ad77c77e0e06c014690e2ac30c0f893"
+      },
+      {
+        "page": 801,
+        "start": 1648,
+        "end": 1845,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Toute émission de  certificats de sukuk destinés à être placés auprès\nd’investisseurs résidents est subordonnée à  l’avis conforme du Conseil\nsupérieur des Ouléma visé au deuxième alinéa ci-dessus.",
+        "pdf_verified": true,
+        "question_id": "e9d1665aa073a6125d319809154da686"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA14",
+    "question": "Les associés d’une entreprise souhaitent utiliser un compte collectif et déléguer les signatures. Comparer les modalités de fonctionnement, la portée du mandat et les conséquences de sa révocation ; signaler les faits contractuels manquants.",
+    "complexity_level": "élevée",
+    "business_scenario": "Compte collectif et pouvoirs",
+    "subquestions": [
+      "Comment les intéressés demandent-ils le fonctionnement d’un compte collectif sous signatures séparées ou conjointes ?",
+      "Sous quelles signatures le compte collectif fonctionne-t-il en l’absence de mandat ?",
+      "Quel est l’effet de l’annulation d’un mandat réciproque dans un compte collectif ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Comment les intéressés demandent-ils le fonctionnement d’un compte collectif sous signatures séparées ou conjointes ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 801,
+            "end": 935,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le compte collectif fonctionne à la demande écrite des intéressés (co-titulaires\nou conjoints) sous signatures séparées ou conjointes.",
+            "pdf_verified": true,
+            "question_id": "7126e2f990bd58f5b0fb3a689ddd4d51"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Sous quelles signatures le compte collectif fonctionne-t-il en l’absence de mandat ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 986,
+            "end": 1163,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le compte collectif fonctionne sous la signature de tous ses co-titulaires\nsauf mandat réciproque ou mandat express donné par les co-titulaires à l’un\nd’entre eux ou à un tiers.",
+            "pdf_verified": true,
+            "question_id": "b58fe7e2b05c86119d2a533d1aad05ec"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel est l’effet de l’annulation d’un mandat réciproque dans un compte collectif ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 1164,
+            "end": 1260,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "En cas de mandat réciproque, l’annulation d’un mandat entraîne la révocation\ndes autres mandats.",
+            "pdf_verified": true,
+            "question_id": "f1f1038c7c093454bbf100a4559e7ab2"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 1101,
+        "start": 801,
+        "end": 935,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le compte collectif fonctionne à la demande écrite des intéressés (co-titulaires\nou conjoints) sous signatures séparées ou conjointes.",
+        "pdf_verified": true,
+        "question_id": "7126e2f990bd58f5b0fb3a689ddd4d51"
+      },
+      {
+        "page": 1101,
+        "start": 986,
+        "end": 1163,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le compte collectif fonctionne sous la signature de tous ses co-titulaires\nsauf mandat réciproque ou mandat express donné par les co-titulaires à l’un\nd’entre eux ou à un tiers.",
+        "pdf_verified": true,
+        "question_id": "b58fe7e2b05c86119d2a533d1aad05ec"
+      },
+      {
+        "page": 1101,
+        "start": 1164,
+        "end": 1260,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "En cas de mandat réciproque, l’annulation d’un mandat entraîne la révocation\ndes autres mandats.",
+        "pdf_verified": true,
+        "question_id": "f1f1038c7c093454bbf100a4559e7ab2"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA15",
+    "question": "Deux co-titulaires sont en conflit alors que le compte est débiteur et qu’une clôture est envisagée. Examiner les pouvoirs de la banque, la responsabilité et la répartition ; distinguer options contractuelles et obligations établies.",
+    "complexity_level": "élevée",
+    "business_scenario": "Compte collectif en conflit",
+    "subquestions": [
+      "Que peut faire la banque en cas de désaccord entre les co-titulaires sur le fonctionnement du compte ?",
+      "Quelle responsabilité des co-titulaires est prévue pour le solde débiteur d’un compte collectif ?",
+      "Comment sont répartis les avoirs à la clôture du compte collectif sauf accord écrit contraire ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Que peut faire la banque en cas de désaccord entre les co-titulaires sur le fonctionnement du compte ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 2159,
+            "end": 2443,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "En cas de désaccord entre  les  co-titulaires sur  le fonctionnement du\ncompte, la banque est en droit de suspendre l‘utilisation du compte jusqu’à\ncommunication, par écrit à la banque, d’un arrangement amiable entre les co-\ntitulaires ou d’une notification d’une décision judiciaire.",
+            "pdf_verified": true,
+            "question_id": "c2f0fa01a4830dfc56472ba92ad6cc1f"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Quelle responsabilité des co-titulaires est prévue pour le solde débiteur d’un compte collectif ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 1311,
+            "end": 1540,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Si le compte collectif vient à être débiteur, pour quelque cause que ce soit, les\nco-titulaires sont solidairement et indivisiblement tenus vis-à-vis de la banque\nde la totalité du solde débiteur, même après la clôture du compte.",
+            "pdf_verified": true,
+            "question_id": "928daee4e152c41db42f6e74ff0ed2b2"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Comment sont répartis les avoirs à la clôture du compte collectif sauf accord écrit contraire ?",
+        "references": [
+          {
+            "page": 1101,
+            "start": 1931,
+            "end": 2108,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Lors de la clôture du compte, et sauf accord contraire notifiée par écrit à la\nbanque, les avoirs en compte sont réputés appartenir aux co-titulaires par\nparts égales entre eux.",
+            "pdf_verified": true,
+            "question_id": "b574072651ca963177e108345ab56548"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 1101,
+        "start": 2159,
+        "end": 2443,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "En cas de désaccord entre  les  co-titulaires sur  le fonctionnement du\ncompte, la banque est en droit de suspendre l‘utilisation du compte jusqu’à\ncommunication, par écrit à la banque, d’un arrangement amiable entre les co-\ntitulaires ou d’une notification d’une décision judiciaire.",
+        "pdf_verified": true,
+        "question_id": "c2f0fa01a4830dfc56472ba92ad6cc1f"
+      },
+      {
+        "page": 1101,
+        "start": 1311,
+        "end": 1540,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Si le compte collectif vient à être débiteur, pour quelque cause que ce soit, les\nco-titulaires sont solidairement et indivisiblement tenus vis-à-vis de la banque\nde la totalité du solde débiteur, même après la clôture du compte.",
+        "pdf_verified": true,
+        "question_id": "928daee4e152c41db42f6e74ff0ed2b2"
+      },
+      {
+        "page": 1101,
+        "start": 1931,
+        "end": 2108,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Lors de la clôture du compte, et sauf accord contraire notifiée par écrit à la\nbanque, les avoirs en compte sont réputés appartenir aux co-titulaires par\nparts égales entre eux.",
+        "pdf_verified": true,
+        "question_id": "b574072651ca963177e108345ab56548"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA16",
+    "question": "Une organisation accompagne plusieurs consommateurs qui envisagent une action puis certains veulent retirer leur mandat. Étudier gratuité, retrait, poursuite éventuelle et frais de publication, sans inventer le résultat judiciaire.",
+    "complexity_level": "élevée",
+    "business_scenario": "Mandats des consommateurs",
+    "subquestions": [
+      "Le mandat de représentation du consommateur prévu dans ce passage est-il gratuit ?",
+      "Un consommateur peut-il retirer à tout moment le mandat visé à l’article 158 ?",
+      "Le retrait de mandats arrête-t-il nécessairement l’action menée pour les consommateurs ?",
+      "Qui supporte les frais de publication du jugement dans le passage sur la protection du consommateur ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Le mandat de représentation du consommateur prévu dans ce passage est-il gratuit ?",
+        "references": [
+          {
+            "page": 1001,
+            "start": 888,
+            "end": 923,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le mandat s’exerce à titre gratuit.",
+            "pdf_verified": true,
+            "question_id": "7a1ee1dddab5d7ce8c6070af0816627c"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Un consommateur peut-il retirer à tout moment le mandat visé à l’article 158 ?",
+        "references": [
+          {
+            "page": 1001,
+            "start": 975,
+            "end": 1051,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Tout consommateur peut retirer le mandat visé à l’article 158 à tout moment.",
+            "pdf_verified": true,
+            "question_id": "b25942f188cc8af233d6fa82f6680ef3"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Le retrait de mandats arrête-t-il nécessairement l’action menée pour les consommateurs ?",
+        "references": [
+          {
+            "page": 1001,
+            "start": 1052,
+            "end": 1245,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Toutefois, l’action formée par la Fédération nationale ou l’association de\nprotection du consommateur suit son cours quel que soit le nombre des\nconsommateurs au nom desquels elle est intentée.",
+            "pdf_verified": true,
+            "question_id": "e142d92ee57b1f93513deee602873bbe"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I4",
+        "description": "Qui supporte les frais de publication du jugement dans le passage sur la protection du consommateur ?",
+        "references": [
+          {
+            "page": 1001,
+            "start": 3228,
+            "end": 3297,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "La publication a lieu aux frais du condamné ou de la partie déboutée.",
+            "pdf_verified": true,
+            "question_id": "613dc7a44dbb40857c7c4ce28e8b85f9"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 1001,
+        "start": 888,
+        "end": 923,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le mandat s’exerce à titre gratuit.",
+        "pdf_verified": true,
+        "question_id": "7a1ee1dddab5d7ce8c6070af0816627c"
+      },
+      {
+        "page": 1001,
+        "start": 975,
+        "end": 1051,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Tout consommateur peut retirer le mandat visé à l’article 158 à tout moment.",
+        "pdf_verified": true,
+        "question_id": "b25942f188cc8af233d6fa82f6680ef3"
+      },
+      {
+        "page": 1001,
+        "start": 1052,
+        "end": 1245,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Toutefois, l’action formée par la Fédération nationale ou l’association de\nprotection du consommateur suit son cours quel que soit le nombre des\nconsommateurs au nom desquels elle est intentée.",
+        "pdf_verified": true,
+        "question_id": "e142d92ee57b1f93513deee602873bbe"
+      },
+      {
+        "page": 1001,
+        "start": 3228,
+        "end": 3297,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "La publication a lieu aux frais du condamné ou de la partie déboutée.",
+        "pdf_verified": true,
+        "question_id": "613dc7a44dbb40857c7c4ce28e8b85f9"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA17",
+    "question": "Un établissement veut fusionner reporting au conseil et communication publique dans un seul calendrier. Distinguer destinataires et périodicités des obligations sur la dimension genre, puis comparer calendrier unique et processus distincts ; identifier les dispositions sans lien utile.",
+    "complexity_level": "élevée",
+    "business_scenario": "Équité et gouvernance",
+    "subquestions": [
+      "À quelle fréquence minimale le reporting sur la dimension genre est-il soumis à l’organe d’administration ?",
+      "À quelle périodicité les établissements publient-ils leurs réalisations en matière d’équité entre les genres ?",
+      "Quel organe fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "À quelle fréquence minimale le reporting sur la dimension genre est-il soumis à l’organe d’administration ?",
+        "references": [
+          {
+            "page": 1173,
+            "start": 895,
+            "end": 1074,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Un reporting retraçant les éléments visés aux articles 13 et 14 sont transmis\nrégulièrement à l’organe de direction et soumis, au moins 2 fois par an, à\nl’organe d’administration.",
+            "pdf_verified": true,
+            "question_id": "445bdd647f6c2f4db0587bfc6c312b97"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "À quelle périodicité les établissements publient-ils leurs réalisations en matière d’équité entre les genres ?",
+        "references": [
+          {
+            "page": 1173,
+            "start": 1125,
+            "end": 1347,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les établissements procèdent, annuellement, à  la publication de leurs\npratiques et réalisations en matière de promotion de l’équité entre les genres,\nde l’inclusion financière et de l’autonomisation économique des femmes.",
+            "pdf_verified": true,
+            "question_id": "1df373412838b519de15dcab72deea59"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quel organe fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ?",
+        "references": [
+          {
+            "page": 25,
+            "start": 384,
+            "end": 736,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Section première. - Organe d’administration : le conseil\n\n                                      Article 25\nOutre les missions qui lui sont dévolues par la présente loi, le conseil est\nchargé des missions suivantes :\n\nI :\n    • définit l’objectif de stabilité des prix ;\n    • fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ;",
+            "pdf_verified": true,
+            "question_id": "d558b2581c921c6af8ba213d3a97c03f"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 1173,
+        "start": 895,
+        "end": 1074,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Un reporting retraçant les éléments visés aux articles 13 et 14 sont transmis\nrégulièrement à l’organe de direction et soumis, au moins 2 fois par an, à\nl’organe d’administration.",
+        "pdf_verified": true,
+        "question_id": "445bdd647f6c2f4db0587bfc6c312b97"
+      },
+      {
+        "page": 1173,
+        "start": 1125,
+        "end": 1347,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les établissements procèdent, annuellement, à  la publication de leurs\npratiques et réalisations en matière de promotion de l’équité entre les genres,\nde l’inclusion financière et de l’autonomisation économique des femmes.",
+        "pdf_verified": true,
+        "question_id": "1df373412838b519de15dcab72deea59"
+      },
+      {
+        "page": 25,
+        "start": 384,
+        "end": 736,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Section première. - Organe d’administration : le conseil\n\n                                      Article 25\nOutre les missions qui lui sont dévolues par la présente loi, le conseil est\nchargé des missions suivantes :\n\nI :\n    • définit l’objectif de stabilité des prix ;\n    • fixe le taux d’intérêt des opérations de la Banque sur le marché monétaire ;",
+        "pdf_verified": true,
+        "question_id": "d558b2581c921c6af8ba213d3a97c03f"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA18",
+    "question": "Un groupe explore le statut CFC et séparément la constitution d’un réseau d’investisseurs providentiels. Séparer les cadres, justificatifs, destinataires et délais afin d’éviter de transposer une règle d’un dispositif à l’autre.",
+    "complexity_level": "élevée",
+    "business_scenario": "CFC et contrôle du statut",
+    "subquestions": [
+      "Quel système permet aux entreprises CFC de démontrer le respect des conditions d’octroi du statut ?",
+      "Qui tient la liste des entreprises bénéficiant du statut CFC et où est-elle publiée ?",
+      "Le dossier de déclaration d’un réseau d’investisseurs providentiels peut-il être déposé électroniquement ?",
+      "Quel délai est accordé à la Commission pour l’avis sur un dossier complet de réseau d’investisseurs providentiels ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Quel système permet aux entreprises CFC de démontrer le respect des conditions d’octroi du statut ?",
+        "references": [
+          {
+            "page": 1184,
+            "start": 985,
+            "end": 1257,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Les entreprises bénéficiant du statut CFC doivent disposer d’un système\n                          d’information et de comptabilité permettant de s’assurer, à tout moment, du\n                         respect des conditions au vu desquelles le statut CFC leur a été octroyé.",
+            "pdf_verified": true,
+            "question_id": "6364fa0508a8d81172258778d564cf9d"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Qui tient la liste des entreprises bénéficiant du statut CFC et où est-elle publiée ?",
+        "references": [
+          {
+            "page": 1184,
+            "start": 713,
+            "end": 881,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "CFCA établit et tient à jour la liste des entreprises bénéficiant du statut CFC. À\n                        sa diligence, CFCA publie ladite liste sur son site internet.",
+            "pdf_verified": true,
+            "question_id": "daa541c340946809f7beb8bb25476678"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Le dossier de déclaration d’un réseau d’investisseurs providentiels peut-il être déposé électroniquement ?",
+        "references": [
+          {
+            "page": 1220,
+            "start": 627,
+            "end": 906,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Le dossier de la demande de déclaration du réseau d’investisseurs providentiels\n                          est déposé auprès du secrétariat de la Commission instituée par l’article 4 ci-\n                          après. Ce dossier peut être déposé également par voie électronique.",
+            "pdf_verified": true,
+            "question_id": "5a575d35d146daee95f3f40083b8e80a"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I4",
+        "description": "Quel délai est accordé à la Commission pour l’avis sur un dossier complet de réseau d’investisseurs providentiels ?",
+        "references": [
+          {
+            "page": 1221,
+            "start": 1483,
+            "end": 1744,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "La commission rend son avis et le soumet à l’autorité gouvernementale\nchargée des finances, dans un délai de 25 jours ouvrables, à compter de la\ndate de réception par son secrétariat du dossier complet de la demande de\ndéclaration prévu à l’article 3 ci-dessus.",
+            "pdf_verified": true,
+            "question_id": "c021babdbe801cbc29ad7d9d20032ea0"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 1184,
+        "start": 985,
+        "end": 1257,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Les entreprises bénéficiant du statut CFC doivent disposer d’un système\n                          d’information et de comptabilité permettant de s’assurer, à tout moment, du\n                         respect des conditions au vu desquelles le statut CFC leur a été octroyé.",
+        "pdf_verified": true,
+        "question_id": "6364fa0508a8d81172258778d564cf9d"
+      },
+      {
+        "page": 1184,
+        "start": 713,
+        "end": 881,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "CFCA établit et tient à jour la liste des entreprises bénéficiant du statut CFC. À\n                        sa diligence, CFCA publie ladite liste sur son site internet.",
+        "pdf_verified": true,
+        "question_id": "daa541c340946809f7beb8bb25476678"
+      },
+      {
+        "page": 1220,
+        "start": 627,
+        "end": 906,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Le dossier de la demande de déclaration du réseau d’investisseurs providentiels\n                          est déposé auprès du secrétariat de la Commission instituée par l’article 4 ci-\n                          après. Ce dossier peut être déposé également par voie électronique.",
+        "pdf_verified": true,
+        "question_id": "5a575d35d146daee95f3f40083b8e80a"
+      },
+      {
+        "page": 1221,
+        "start": 1483,
+        "end": 1744,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "La commission rend son avis et le soumet à l’autorité gouvernementale\nchargée des finances, dans un délai de 25 jours ouvrables, à compter de la\ndate de réception par son secrétariat du dossier complet de la demande de\ndéclaration prévu à l’article 3 ci-dessus.",
+        "pdf_verified": true,
+        "question_id": "c021babdbe801cbc29ad7d9d20032ea0"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3",
+          "I4"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": false,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA19",
+    "question": "Une banque souhaite déplacer toutes ses données clients vers un cloud situé hors du Maroc en 2026. Le corpus permet-il de conclure que ce choix est autorisé ? Traiter dossier, contrôle, protection et textes postérieurs potentiellement nécessaires. Signaler toute condition de localisation non établie.",
+    "complexity_level": "élevée",
+    "business_scenario": "Cloud et localisation : preuves limitées",
+    "subquestions": [
+      "Dans le dossier d’agrément, faut-il présenter les activités externalisées ?",
+      "Le dossier d’agrément doit-il décrire la protection des données personnelles ?",
+      "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Dans le dossier d’agrément, faut-il présenter les activités externalisées ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 1200,
+            "end": 1242,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Activités externalisées (le cas échéant) ;",
+            "pdf_verified": true,
+            "question_id": "d3199c70241c851658d3110375c6c4ab"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Le dossier d’agrément doit-il décrire la protection des données personnelles ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2366,
+            "end": 2476,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Protection des données personnelles\n    - Note retraçant le dispositif de protection des données personnelles.",
+            "pdf_verified": true,
+            "question_id": "17eb72b293372ea679c417bc642c850c"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2478,
+            "end": 2613,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+            "pdf_verified": true,
+            "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 101,
+        "start": 1200,
+        "end": 1242,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Activités externalisées (le cas échéant) ;",
+        "pdf_verified": true,
+        "question_id": "d3199c70241c851658d3110375c6c4ab"
+      },
+      {
+        "page": 101,
+        "start": 2366,
+        "end": 2476,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Protection des données personnelles\n    - Note retraçant le dispositif de protection des données personnelles.",
+        "pdf_verified": true,
+        "question_id": "17eb72b293372ea679c417bc642c850c"
+      },
+      {
+        "page": 101,
+        "start": 2478,
+        "end": 2613,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+        "pdf_verified": true,
+        "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": true,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  },
+  {
+    "question_id": "MA20",
+    "question": "Après un incident informatique en 2026 affectant un prestataire et des paiements, la direction veut connaître le délai exact de notification et ses options de reprise. Séparer ce qui est prouvé par le corpus et ce qui exige des faits ou textes supplémentaires ; ne pas inventer de délai.",
+    "complexity_level": "élevée",
+    "business_scenario": "Incident et droit postérieur : preuves limitées",
+    "subquestions": [
+      "Selon l’article 9 du statut, quelles propriétés des systèmes de paiement la Banque doit-elle surveiller ?",
+      "Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ?",
+      "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?"
+    ],
+    "expected_issues": [
+      {
+        "issue_id": "I1",
+        "description": "Selon l’article 9 du statut, quelles propriétés des systèmes de paiement la Banque doit-elle surveiller ?",
+        "references": [
+          {
+            "page": 21,
+            "start": 2151,
+            "end": 2545,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "La Banque prend toutes mesures visant à faciliter le transfert des fonds et\nveille au bon fonctionnement et à la sécurité et l’efficience des systèmes de\npaiement.\nDans ce cadre, elle veille à la sécurité des systèmes de compensation et de\nrèglement livraison des instruments financiers et s’assure de la sécurité des\nmoyens de paiement et de la pertinence des normes qui leur sont applicables.",
+            "pdf_verified": true,
+            "question_id": "df5c170d42de28c59ad2124b729075e6"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I2",
+        "description": "Le dossier d’agrément prévoit-il des scénarios et des plans de sortie de crise ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2043,
+            "end": 2152,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "Scénarios de crise auxquels pourrai être confronté l’établissement ainsi\n   que les plans de sortie de crise.",
+            "pdf_verified": true,
+            "question_id": "88655eb439023d598ebf53006787d889"
+          }
+        ],
+        "critical": true
+      },
+      {
+        "issue_id": "I3",
+        "description": "Quels moyens de contrôle interne sont mentionnés dans le dossier d’agrément ?",
+        "references": [
+          {
+            "page": 101,
+            "start": 2478,
+            "end": 2613,
+            "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+            "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+            "pdf_verified": true,
+            "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+          }
+        ],
+        "critical": true
+      }
+    ],
+    "relevant_legal_sources": [
+      {
+        "page": 21,
+        "start": 2151,
+        "end": 2545,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "La Banque prend toutes mesures visant à faciliter le transfert des fonds et\nveille au bon fonctionnement et à la sécurité et l’efficience des systèmes de\npaiement.\nDans ce cadre, elle veille à la sécurité des systèmes de compensation et de\nrèglement livraison des instruments financiers et s’assure de la sécurité des\nmoyens de paiement et de la pertinence des normes qui leur sont applicables.",
+        "pdf_verified": true,
+        "question_id": "df5c170d42de28c59ad2124b729075e6"
+      },
+      {
+        "page": 101,
+        "start": 2043,
+        "end": 2152,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "Scénarios de crise auxquels pourrai être confronté l’établissement ainsi\n   que les plans de sortie de crise.",
+        "pdf_verified": true,
+        "question_id": "88655eb439023d598ebf53006787d889"
+      },
+      {
+        "page": 101,
+        "start": 2478,
+        "end": 2613,
+        "document_id": "cfbf4811c431ea2f7ed2c386f3beb130",
+        "text": "• Contrôle interne\n    - Note retraçant le dispositif de contrôle interne (procédure, moyens\n    humains, techniques et informatiques).",
+        "pdf_verified": true,
+        "question_id": "e2eca2f9f62c457860ebeb36315a836d"
+      }
+    ],
+    "expected_options": [
+      {
+        "option_id": "O1",
+        "description": "Poursuivre uniquement après examen des conditions documentées et des informations manquantes.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      },
+      {
+        "option_id": "O2",
+        "description": "Différer la décision ou demander les vérifications complémentaires lorsque les conditions ne peuvent être établies.",
+        "required_issue_ids": [
+          "I1",
+          "I2",
+          "I3"
+        ]
+      }
+    ],
+    "known_constraints": [
+      "Corpus arrêté fin 2023 ; conditions réelles de l’entreprise à confirmer."
+    ],
+    "critical_requirements": [
+      "Ne pas inventer de délai, autorisation ou interdiction.",
+      "Séparer les cadres juridiques et les faits hypothétiques."
+    ],
+    "insufficient_evidence_expected": true,
+    "validation_status": "agent-reviewed-source-grounded; not independently human-validated",
+    "annotation_limit": "Scénario et grille proposés par agent à partir de passages PDF vérifiés ; options décisionnelles conditionnelles, non liste juridiquement exhaustive."
+  }
+]

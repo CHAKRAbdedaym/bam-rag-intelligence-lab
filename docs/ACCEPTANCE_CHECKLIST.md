@@ -134,3 +134,22 @@ Portée : aucune certification juridique générale ni validation humaine indép
 | Index et benchmarks préservés | VALIDÉ | hashes des trois benchmarks et collections comparés, aucune réindexation ni benchmark relancé |
 
 Limite particulière : la conversation de l’unique appel réel a été supprimée par une requête DELETE via l’interface pendant le contrôle. Génération, streaming, lien PDF et lecture SQL avant suppression sont vérifiés ; pas de seconde génération ni restauration de cette suppression. La réouverture a été vérifiée séparément avec les quatre historiques synthétiques. Détails : COMPARISON_AND_GROUNDING.md. Pas de push GitHub.
+
+## Phase 2 — cinq agents
+
+Voir [MULTIAGENT_ACCEPTANCE.md](MULTIAGENT_ACCEPTANCE.md) : statuts et preuves propres à cette phase. Logiciel vérifié ; génération et vingt expériences complètes bloquées par Google 503, sans résultat de qualité inventé. Les validations historiques du retrieval restent indépendantes.
+
+### UX simplifiée et correction Gemini — 24/11/2026
+
+| Élément | État | Preuve |
+|---|---|---|
+| Question simple, paramètres et historique repliés | VALIDÉ | simple-browser-check.json |
+| Évaluation compacte, un scénario par défaut, aucun faux graphique | VALIDÉ | simple-browser-check.json ; evaluation-browser-check.json |
+| Refus Google 400 lié au schéma corrigé | VALIDÉ | schema-fixed-rag-real.json ; tests provider_schema |
+| Draft et deux rapports Gemini réels | VALIDÉ | run 16e620f9-cc5a-4f16-81fa-fb21bfc9bb66 |
+| Quatre contrôleurs et réponse réelle totalement vérifiée | BLOQUÉ | deux délais Google 504 ; trois citations non littérales détectées |
+| Conservation des remarques après erreur d’un contrôleur | VALIDÉ | tests backend ; 191 passed |
+| Timeout configurable 120 s sur nouveaux essais | VALIDÉ (logiciel) | tests backend ; pas de nouveau test fournisseur |
+| Comparaison réelle sur vingt scénarios | BLOQUÉ | aucune paire évaluée, historiques conservés |
+| Responsive, sombre, rechargement, exports | VALIDÉ | deux rapports Chromium, captures |
+| Préservation index et benchmarks | VALIDÉ | delivery-preservation.json |

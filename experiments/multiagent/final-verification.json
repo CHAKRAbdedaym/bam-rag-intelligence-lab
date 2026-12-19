@@ -1,0 +1,178 @@
+{
+  "verified_at": "2026-11-23T23:02:53.615057+00:00",
+  "status": "FONCTIONNEL AVEC LIMITATIONS",
+  "backend_tests": {
+    "passed": 188,
+    "failed": 0,
+    "new_multiagent_tests": 47,
+    "provider": "mocked for deterministic software tests"
+  },
+  "frontend_unit_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "lint": "passed",
+  "frontend_build": "passed",
+  "browser_software_checks": {
+    "checks": [
+      "RQ réel : création/idempotence, retrieval Qdrant réel, draft, quatre contrôles parallèles, correction et nouveau cycle validés avec fournisseur simulé",
+      "Versions, remarques résolues, matrice structurée et citation PDF consultables",
+      "Journal JSONL complet corrélé à PostgreSQL ; téléchargement navigateur et rapports JSON/HTML/PDF réels",
+      "Historique après rechargement, responsive 390/768/1440 et mode sombre",
+      "Annulation réelle via signal durable, sans fausse validation",
+      "Fournisseur indisponible simulé : analyse bloquée et preuves conservées",
+      "Dataset de vingt scénarios, garde de gratuité et page d’évaluation responsive",
+      "Navigation vers la phase 2 et page de comparaison historique préservées"
+    ],
+    "page_errors": [],
+    "gemini": "mocked_software_test_not_a_scientific_experiment",
+    "postgres": "real",
+    "redis_rq": "real_dedicated_queue",
+    "qdrant": "real_existing_indexes",
+    "synthetic_runs_cleaned": true
+  },
+  "browser_real_experiment_checks": {
+    "checks": [
+      "Résultat réel bloqué : 40 configurations visibles, aucune note ni victoire inventée, reprise explicitement disponible",
+      "Checkpoint SQL et journal JSONL réels conservés après redémarrage Docker ; retrieval présent et échec Google 503 clairement enregistré",
+      "Exports réels JSON/CSV/HTML/PDF accessibles et cohérents avec les configurations non exécutées",
+      "Tableaux, graphiques de durées/cycles réels, responsive 390/768/1440 et thème sombre"
+    ],
+    "page_errors": [],
+    "provider_called": false,
+    "records": "actual_failed_provider_experiment_not_simulated"
+  },
+  "recovery": {
+    "run_id": "cf2a5321-8eed-4b40-a0a7-060046770a33",
+    "real_postgres_redis_rq_qdrant": true,
+    "provider": "mocked_software_test",
+    "saved_calls_reused": [
+      "1:main_synthesis_agent",
+      "1:reference_verifier_agent",
+      "1:synthesis_reviewer_agent"
+    ],
+    "drafts": 2,
+    "reports": 8,
+    "deadline_not_extended": true,
+    "duplicate_completed_calls": false,
+    "synthetic_records_cleaned": true
+  },
+  "dataset": {
+    "questions": 20,
+    "source_passages": 62,
+    "all_pdf_verified": true,
+    "human_validated": false,
+    "sha256": "09b64134caefa00fe25c6386aaca564d9a83f575af7736b1ba795ec6b455aab5"
+  },
+  "preservation": {
+    "benchmark_hashes": {
+      "c9d51e5c-23e7-4c44-be5e-11e4ff71a0f2": "5ef1b4c3d51b3a52573454170fea3b58bc3f6760eb408cba3f993eae03357b91",
+      "880a6130-e19b-4840-a46e-e46e0f11f042": "00779fb8344796639ca9d1167e2492b79d244267ff361e32b2fdc4f8b2916984",
+      "a4fb4e73-26a3-4c76-ab77-664933344ee7": "e520b6b3f0753274e82ee6108b81be541ce02518228519b14b86f0564935113c",
+      "fd45e85a-0b14-4994-8625-ca84c6a1e637": "a0b63ef21010223ed1542cfe8f342dcf467b56aa1e56d8ac782e3bf2500e5d6a",
+      "a456f5fc-6043-4c8d-a1a6-3d1900462055": "89b765a1750c66e82906a682ed4ee7c6c7664fe862382242af19f5a37ba3392f",
+      "736020bb-baf7-4fbd-85d1-45ddce8e7fbd": "345a4efdb54d4663dc110f767a79f4cb6611912c4a9a8a6d5ccc5c99028cc8ff",
+      "5d3fa1f7-c8aa-4374-8909-f2e5271efab0": "24237124d37a1ef408e5e6408dedc46840222a5aca8aa54531b9e6c41addb581"
+    },
+    "historical_benchmarks_unchanged": true,
+    "collections": {
+      "bam_29a0bc5f995bfcda004b04db765aeb4b": 4853,
+      "bam_ecf22621e71bd02ac08c7e7933027e52": 4853,
+      "bam_9e51079be3eded857aa679b71a3a2b08": 4635,
+      "bam_0036ea4426c91dd4755495ca78827d29": 4635,
+      "bam_89df69fdc081749227c74179b054cefc": 4565,
+      "bam_20e6f5a80f341acb75d5af24a8a63e65": 4565
+    },
+    "total_vectors": 28106,
+    "deployed_hashes": {
+      "backend": {
+        "app/main.py": "b9b6ab99e22e81dd3e02997b246f6be8f22ee822d7fa7a019a86525d6925c412",
+        "app/multiagent/__init__.py": "4bb8066931908bd54947dbc01ae982cb8ef9d4d45826dec219cc39b974ef755e",
+        "app/multiagent/schemas.py": "c213cec1dff4dedc9c4f65394c8aa36580d9e5dfb9403e02a4e9e632006904c6",
+        "app/multiagent/store.py": "3254cc553bf8f1d1ec7e1240245ce862979da099c002a08dca5744ac82c58ee0",
+        "app/multiagent/agents.py": "9fc0e6827a2f42976539c347a854f1b96283d62efcc77cffcc0565af1507ee09",
+        "app/multiagent/tools.py": "89836305742ded1226ff5fb9fd79a7c254c20858f43e016c7924e9aa6c1a95b6",
+        "app/multiagent/engine.py": "2796beef49622ad695daeb85e5a8f8c80ed059b8c277970d864549824ac682bf",
+        "app/multiagent/api.py": "524db8425e734ac431bf97a48dbecc1900b857ebd10f395ebda1bd4edd877130",
+        "app/multiagent/reports.py": "a624f1d4f4c0e7f881d4b52ef66ef176819a01ab21e4d7d745848cf3ff84550f",
+        "app/multiagent/evaluation.py": "699435ecac2a5059769c1bd1382c6b23e832ce2a5c524602a97970f9d96aa9bc",
+        "app/multiagent/dataset.json": "09b64134caefa00fe25c6386aaca564d9a83f575af7736b1ba795ec6b455aab5"
+      },
+      "worker": {
+        "app/main.py": "b9b6ab99e22e81dd3e02997b246f6be8f22ee822d7fa7a019a86525d6925c412",
+        "app/multiagent/__init__.py": "4bb8066931908bd54947dbc01ae982cb8ef9d4d45826dec219cc39b974ef755e",
+        "app/multiagent/schemas.py": "c213cec1dff4dedc9c4f65394c8aa36580d9e5dfb9403e02a4e9e632006904c6",
+        "app/multiagent/store.py": "3254cc553bf8f1d1ec7e1240245ce862979da099c002a08dca5744ac82c58ee0",
+        "app/multiagent/agents.py": "9fc0e6827a2f42976539c347a854f1b96283d62efcc77cffcc0565af1507ee09",
+        "app/multiagent/tools.py": "89836305742ded1226ff5fb9fd79a7c254c20858f43e016c7924e9aa6c1a95b6",
+        "app/multiagent/engine.py": "2796beef49622ad695daeb85e5a8f8c80ed059b8c277970d864549824ac682bf",
+        "app/multiagent/api.py": "524db8425e734ac431bf97a48dbecc1900b857ebd10f395ebda1bd4edd877130",
+        "app/multiagent/reports.py": "a624f1d4f4c0e7f881d4b52ef66ef176819a01ab21e4d7d745848cf3ff84550f",
+        "app/multiagent/evaluation.py": "699435ecac2a5059769c1bd1382c6b23e832ce2a5c524602a97970f9d96aa9bc",
+        "app/multiagent/dataset.json": "09b64134caefa00fe25c6386aaca564d9a83f575af7736b1ba795ec6b455aab5"
+      },
+      "frontend": {
+        "src/app/page.tsx": "1f336b3e7933994999911b8e84b5361ca7a3d8c7070d014855b86bf0e3875ace",
+        "src/app/multiagent/page.tsx": "3e59b449056d6f792d11e5c57b1d6e364d29799351be0447e286f7e2e3d70bd7",
+        "src/app/multiagent/multiagent.css": "48309d6a43770054d9e2db0279e548fc25efd2a77857e5d1626bfc6536f1ac40",
+        "src/app/multiagent/shared.tsx": "fc269759758627f819a2a45b5098e62c62ceab999273aad73ffc9bbc1c170e79",
+        "src/app/multiagent/evaluation/page.tsx": "1054a7f267855555e0575769118e938726f554a211f6e2c2b142a0226b0b9689"
+      }
+    },
+    "production_client_secret_scan": {
+      "files_checked": 28,
+      "secret_found": false
+    },
+    "urls": {
+      "http://127.0.0.1:3000": 200,
+      "http://127.0.0.1:3000/multiagent": 200,
+      "http://127.0.0.1:3000/multiagent/evaluation": 200,
+      "http://127.0.0.1:8000/api/v1/readiness": 200
+    },
+    "provider_called": false
+  },
+  "scientific_execution": {
+    "questions_prepared": 20,
+    "configurations_planned": 40,
+    "configurations_attempted": 1,
+    "responses_generated": 0,
+    "configurations_not_run": 39,
+    "complete_pairs": 0,
+    "quality_scores_available": 0,
+    "provider_error": {
+      "error": "Le service Gemini est temporairement indisponible. Réessayez plus tard.",
+      "error_code": "GEMINI_UNAVAILABLE",
+      "provider_http_status": 503,
+      "provider_status": "UNAVAILABLE"
+    },
+    "duration_ms": 29902.204,
+    "llm_attempts": 1,
+    "evaluation_id": "cee28ef7-77e3-45ae-ac4e-daa1a97fd7f5"
+  },
+  "software_scenario": {
+    "provider": "mocked_software_test",
+    "drafts": 2,
+    "reports": 8,
+    "calls": 10,
+    "resolved_findings": 3,
+    "duration_seconds": 86.632017,
+    "not_a_scientific_result": true
+  },
+  "limitations": [
+    "Google 503 UNAVAILABLE sur la génération RAG réelle ; test minimal séparé 504.",
+    "Aucune réponse générative réelle validée pour cette phase ; aucune comparaison de qualité scientifique possible.",
+    "Annotations relues par agent, sans validation juridique humaine indépendante.",
+    "QA Chromium ciblée, pas de certification WCAG ni de couverture exhaustive de tous navigateurs."
+  ],
+  "no_push": true,
+  "no_reindex": true,
+  "no_paid_billing_enabled": true,
+  "source_secret_scan": {
+    "files_checked": 591,
+    "secret_found": false,
+    "env_permissions": "600",
+    "ignored_by_config": true
+  },
+  "final_lint": "passed"
+}

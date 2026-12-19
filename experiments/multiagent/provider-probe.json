@@ -1,0 +1,14 @@
+{
+  "test": "minimal_generation",
+  "real_provider": true,
+  "free_tier_confirmed_by_user": true,
+  "model": "gemini-3.6-flash",
+  "success": false,
+  "failure": {
+    "error": "Gemini n’a pas répondu dans le délai prévu. Réessayez plus tard ; vérifiez aussi la connexion réseau du serveur.",
+    "error_code": "GEMINI_TIMEOUT",
+    "provider_http_status": 504,
+    "provider_status": "DEADLINE_EXCEEDED"
+  },
+  "duration_ms": 19549.10683800017
+}
